@@ -55,6 +55,20 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           ./build.ps1 -Version $v -NoInstaller
 
+      - name: Rename internal Windows symbols and verify WPF startup
+        shell: pwsh
+        env:
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          dotnet tool install Obfuscar.GlobalTool --version 2.2.48 --tool-path "$env:RUNNER_TEMP/obfuscar"
+          if ($LASTEXITCODE) { throw "Obfuscar installation failed" }
+          & "$env:RUNNER_TEMP/obfuscar/obfuscar.console.exe" obfuscar.xml
+          if ($LASTEXITCODE) { throw "Obfuscar failed" }
+          if (!(Select-String -Quiet -Path src/OpenSweep/obj/protected/Mapping.txt -Pattern 'OpenSweep.Core.* ->')) { throw "No core symbols renamed" }
+          powershell.exe -NoProfile -STA -File tools/check-protected.ps1
+          if ($LASTEXITCODE) { throw "Protected Windows startup failed" }
+          Copy-Item src/OpenSweep/obj/protected/OpenSweep.exe dist/OpenSweep.exe -Force
+
       - name: Upload unsigned exe
         id: unsigned_exe
         uses: actions/upload-artifact@v7

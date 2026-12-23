@@ -62,3 +62,9 @@ Exposure scores are informational. BLA can report UNPROTECTED because this integ
 To reproduce locally with Python 3 and Node 24, run the following from a temporary output directory using paths to the script and artifacts.
 
     python /path/to/tools/bla-audit.py /path/to/OpenSweep.exe /path/to/app-release-unsigned.apk
+
+## Release symbol renaming
+
+Android release builds use R8 with optimization. Keep the Shizuku service and binder entry points stable. Windows release jobs use Obfuscar 2.2.48 to rename internal symbols while preserving public APIs, WPF pages, binding names and native interop. The pipeline loads the renamed application resources and main window before packaging. Both jobs check that application symbols changed before sending their outputs to the isolated BLA audit. BLA remains informational about exposure. Signing consumes the protected build outputs. Mapping files stay on the build runners.
+
+For local Windows reproduction run build.ps1 -NoInstaller, then obfuscar.console obfuscar.xml from the repository root with the pinned tool and .NET Framework 4.8 installed. The protected executable is under src/OpenSweep/obj/protected. Run tools/check-protected.ps1 with Windows PowerShell in STA mode.
