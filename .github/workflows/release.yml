@@ -24,8 +24,72 @@ jobs:
     with:
       release_version: ${{ inputs.version || github.ref_name }}
 
-  sign-android:
+  windows-build:
     needs: android
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.unsigned_exe.outputs.artifact-id }}
+      version: ${{ steps.version.outputs.version }}
+    runs-on: windows-latest
+    env:
+      SIGNING: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Require Windows regression checks before publishing
+        shell: pwsh
+        run: dotnet run --project tests/OpenSweep.RegressionTests/OpenSweep.RegressionTests.csproj -c Release
+
+      - name: Build portable exe
+        id: version
+        shell: pwsh
+        env:
+          RAW_VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          $v = $env:RAW_VERSION.TrimStart('v')
+          "version=$v" >> $env:GITHUB_OUTPUT
+          ./build.ps1 -Version $v -NoInstaller
+
+      - name: Upload unsigned exe
+        id: unsigned_exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: OpenSweep-unsigned
+          path: dist/OpenSweep.exe
+
+  bla-audit:
+    needs: [android, windows-build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-unsigned
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-Android-unsigned
+      - run: python3 tools/bla-audit.py OpenSweep.exe app-release-unsigned.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BLA-release-audits
+          path: bla-reports/*.json
+          if-no-files-found: error
+
+  sign-android:
+    needs: bla-audit
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -66,36 +130,17 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: sign-android
+    needs: [sign-android, windows-build]
     runs-on: windows-latest
     env:
+      VERSION: ${{ needs.windows-build.outputs.version }}
       SIGNING: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
     steps:
       - uses: actions/checkout@v6
-
-      - uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: '8.0.x'
-
-      - name: Require Windows regression checks before publishing
-        shell: pwsh
-        run: dotnet run --project tests/OpenSweep.RegressionTests/OpenSweep.RegressionTests.csproj -c Release
-
-      - name: Build portable exe
-        shell: pwsh
-        env:
-          RAW_VERSION: ${{ inputs.version || github.ref_name }}
-        run: |
-          $v = $env:RAW_VERSION.TrimStart('v')
-          "VERSION=$v" >> $env:GITHUB_ENV
-          ./build.ps1 -Version $v -NoInstaller
-
-      - name: Upload unsigned exe
-        id: unsigned_exe
-        uses: actions/upload-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: OpenSweep-unsigned
-          path: dist/OpenSweep.exe
+          path: dist
 
       # Signing steps run once the SignPath variables and secret are configured (see SIGNING.md).
       - name: Sign OpenSweep.exe
@@ -106,7 +151,7 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'OpenSweep' }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
-          github-artifact-id: ${{ steps.unsigned_exe.outputs.artifact-id }}
+          github-artifact-id: ${{ needs.windows-build.outputs.artifact }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: signed-exe

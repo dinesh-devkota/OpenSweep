@@ -52,3 +52,13 @@ From the directory containing the keystore, upload it directly to the repository
 ```
 
 In **Settings → Secrets and variables → Actions**, also set `ANDROID_KEY_ALIAS` to the alias you created, `ANDROID_KEYSTORE_PASSWORD` to the keystore password, and `ANDROID_KEY_PASSWORD` to the key password. On a version release the workflow signs and verifies `OpenSweep.apk` and adds it to the same GitHub release as the Windows downloads. An official combined release requires the Android signing secrets. Development APK builds use a separate debug key. Debug APKs from different workflow runs may have different test keys. Uninstall the old debug copy before installing a new one if Android reports a signature conflict.
+
+## BLA release audit
+
+Before signing, a separate read-only GitHub Actions job runs bla-agents 3.10.21 on copies of the unsigned Windows executable and every root classes*.dex file in the unsigned Android APK. Download BLA-release-audits from the release workflow to review the JSON reports. The job checks format recognition and matching SHA-256 hashes. Missing bytecode, a failed audit or a digest mismatch stops publication.
+
+Exposure scores are informational. BLA can report UNPROTECTED because this integration does not obfuscate releases or inject decoys. The signing jobs download the original build artifacts independently. The audit job has no signing credentials.
+
+To reproduce locally with Python 3 and Node 24, run the following from a temporary output directory using paths to the script and artifacts.
+
+    python /path/to/tools/bla-audit.py /path/to/OpenSweep.exe /path/to/app-release-unsigned.apk
