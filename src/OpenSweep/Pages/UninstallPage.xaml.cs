@@ -32,7 +32,7 @@ namespace OpenSweep.Pages
 
         async Task RefreshAsync()
         {
-            CountText.Text = "Loading…";
+            CountText.Text = Loc.T("Loading");
             try
             {
                 _all = await Task.Run(() => InstalledPrograms.Load()
@@ -41,7 +41,7 @@ namespace OpenSweep.Pages
             catch (Exception ex)
             {
                 Log.Write("Program list failed: " + ex);
-                Ui.Error("Could not read the installed programs:\n" + ex.Message);
+                Ui.Error(Loc.F("CouldNotReadTheInstalledPrograms", ex.Message));
             }
             _view = CollectionViewSource.GetDefaultView(_all);
             _view.Filter = Matches;
@@ -62,8 +62,9 @@ namespace OpenSweep.Pages
         {
             var shown = _view?.Cast<InstalledProgram>().ToList() ?? new List<InstalledProgram>();
             var size = shown.Sum(p => p.Size);
-            CountText.Text = (shown.Count == _all.Count ? Fmt.Count(_all.Count, "program") : $"{shown.Count} of {_all.Count} programs") +
-                             (size > 0 ? $" · {Fmt.Bytes(size)}" : "");
+            CountText.Text = (shown.Count == _all.Count ? Fmt.Count(_all.Count, "program")
+                : Loc.F("OfPrograms", shown.Count, _all.Count)) +
+                (size > 0 ? $" · {Fmt.Bytes(size)}" : "");
         }
 
         void Search_TextChanged(object sender, TextChangedEventArgs e)
@@ -76,7 +77,7 @@ namespace OpenSweep.Pages
         InstalledProgram Selected()
         {
             if (ProgramsGrid.SelectedItem is InstalledProgram p) return p;
-            Ui.Info("Select a program in the list first.");
+            Ui.Info(Loc.T("SelectAProgramInTheListFirst"));
             return null;
         }
 
@@ -85,18 +86,18 @@ namespace OpenSweep.Pages
             if (!Ui.IsRowOrButton(ProgramsGrid, e)) return;
             var p = Selected();
             if (p == null) return;
-            if (!Ui.Confirm($"Uninstall {p.Name}?\n\nIts own uninstaller will open – follow its steps.", "Uninstall")) return;
+            if (!Ui.Confirm(Loc.F("UninstallItsOwnUninstallerWillOpenFollow", p.Name), Loc.T("Uninstall2"))) return;
 
             Process proc;
             try { proc = InstalledPrograms.Uninstall(p); }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223) { return; } // UAC prompt cancelled
             catch (Exception ex)
             {
-                Ui.Error($"Could not start the uninstaller:\n{ex.Message}\n\nIf the program is already gone, use Remove entry to tidy up the list.");
+                Ui.Error(Loc.F("CouldNotStartTheUninstallerIfThe", ex.Message));
                 return;
             }
 
-            StatusText.Text = $"Waiting for the {p.Name} uninstaller to finish…";
+            StatusText.Text = Loc.F("WaitingForTheUninstallerToFinish", p.Name);
             using (Ui.Busy())
             {
                 using (proc)
@@ -113,11 +114,11 @@ namespace OpenSweep.Pages
             if (p == null) return;
             if (p.Hive == "HKLM" && !Elevation.IsAdmin)
             {
-                Ui.Warn("This entry is installed for all users and can only be removed after “Restart as administrator”.");
+                Ui.Warn(Loc.T("ThisEntryIsInstalledForAllUsers"));
                 return;
             }
-            if (!Ui.ConfirmWarn($"Remove “{p.Name}” from the list without running its uninstaller?\n\n" +
-                                "Only do this for programs that are already gone. The entry is backed up to a .reg file first.", "Remove entry"))
+            if (!Ui.ConfirmWarn(Loc.F("RemoveFromTheListWithoutRunningIts", p.Name),
+                    Loc.T("RemoveEntry2")))
                 return;
             try
             {
@@ -126,7 +127,7 @@ namespace OpenSweep.Pages
                 _view?.Refresh();
                 UpdateCount();
             }
-            catch (Exception ex) { Ui.Error("Could not remove the entry:\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.F("CouldNotRemoveTheEntry", ex.Message)); }
         }
 
         void OpenFolder_Click(object sender, RoutedEventArgs e)
@@ -141,7 +142,7 @@ namespace OpenSweep.Pages
                     ? Path.GetDirectoryName(exe) : null;
             }
             if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir)) ShellOps.ShowInExplorer(dir);
-            else Ui.Info("This program doesn't record its install folder.");
+            else Ui.Info(Loc.T("ThisProgramDoesnTRecordItsInstall"));
         }
 
         async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();

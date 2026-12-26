@@ -61,11 +61,12 @@ namespace OpenSweep.Pages
                 {
                     var letter = d.Name.TrimEnd('\\');
                     var name = string.IsNullOrWhiteSpace(d.VolumeLabel)
-                        ? (d.DriveType == DriveType.Removable ? "Removable drive" : "Local disk") : d.VolumeLabel;
+                        ? (d.DriveType == DriveType.Removable ? Loc.T("RemovableDrive") : Loc.T("LocalDisk")) : d.VolumeLabel;
                     _targets.Add(new DriveChoice
                     {
                         Path = d.RootDirectory.FullName,
-                        Label = $"{name} ({letter})  ·  {Fmt.Bytes(d.AvailableFreeSpace)} free of {Fmt.Bytes(d.TotalSize)}",
+                        Label = Loc.F("FreeOf",
+                            name, letter, Fmt.Bytes(d.AvailableFreeSpace), Fmt.Bytes(d.TotalSize)),
                     });
                 }
                 catch (Exception ex) { Log.Write($"Drive {d.Name} skipped: {ex.Message}"); }
@@ -78,15 +79,15 @@ namespace OpenSweep.Pages
         async void Analyze_Click(object sender, RoutedEventArgs e)
         {
             if (DriveBox.SelectedItem is DriveChoice target) await AnalyzeAsync(target.Path);
-            else Ui.Info("Pick a drive or folder first.");
+            else Ui.Info(Loc.T("PickADriveOrFolderFirst"));
         }
 
         async void Browse_Click(object sender, RoutedEventArgs e)
         {
-            var dir = Ui.PickFolder("Choose a folder to analyze", (DriveBox.SelectedItem as DriveChoice)?.Path);
+            var dir = Ui.PickFolder(Loc.T("ChooseAFolderToAnalyze"), (DriveBox.SelectedItem as DriveChoice)?.Path);
             if (dir == null) return;
             var choice = _targets.FirstOrDefault(t => string.Equals(t.Path, dir, StringComparison.OrdinalIgnoreCase));
-            if (choice == null) _targets.Insert(0, choice = new DriveChoice { Path = dir, Label = "Folder  ·  " + dir });
+            if (choice == null) _targets.Insert(0, choice = new DriveChoice { Path = dir, Label = Loc.F("Folder3", dir) });
             DriveBox.SelectedItem = choice;
             await AnalyzeAsync(dir);
         }
@@ -96,12 +97,12 @@ namespace OpenSweep.Pages
         async Task AnalyzeAsync(string path)
         {
             if (_cts != null) return;
-            if (!Directory.Exists(path)) { Ui.Warn("That drive or folder isn't available any more."); return; }
+            if (!Directory.Exists(path)) { Ui.Warn(Loc.T("ThatDriveOrFolderIsnTAvailable")); return; }
 
             _cts = new CancellationTokenSource();
             var ct = _cts.Token;
             SetRunning(true);
-            SummaryText.Text = "Analyzing " + path + "…";
+            SummaryText.Text = Loc.F("Analyzing3", path);
             var progress = new Progress<string>(s => SummaryText.Text = s);
             var watch = System.Diagnostics.Stopwatch.StartNew();
             try
@@ -114,12 +115,14 @@ namespace OpenSweep.Pages
             }
             catch (OperationCanceledException)
             {
-                SummaryText.Text = "Analysis cancelled." + (_hasResult ? " Previous results are still shown." : "");
+                SummaryText.Text = Loc.T("AnalysisCancelled3") +
+                    (_hasResult ? Loc.T("PreviousResultsAreStillShown") : "");
             }
             catch (Exception ex)
             {
                 Log.Write("Disk analysis failed: " + ex);
-                SummaryText.Text = "Analysis failed: " + ex.Message + (_hasResult ? " Previous results are still shown." : "");
+                SummaryText.Text = Loc.F("AnalysisFailed", ex.Message) +
+                    (_hasResult ? Loc.T("PreviousResultsAreStillShown") : "");
             }
             finally
             {
@@ -144,9 +147,11 @@ namespace OpenSweep.Pages
             _scanRoot = r.Root.FullPath;
             _scannedAt = DateTimeOffset.Now;
             _unreadableFolders = r.Inaccessible;
-            var text = $"{Fmt.Bytes(r.TotalBytes)} in {Fmt.Count(r.TotalFiles, "file")} and {Fmt.Count(r.Folders, "folder")}  ·  analyzed in {took.TotalSeconds:0.0} s";
+            var text = Loc.F("InAndAnalyzedInS",
+                Fmt.Bytes(r.TotalBytes), Fmt.Count(r.TotalFiles, "file"), Fmt.Count(r.Folders, "folder"), took.TotalSeconds);
             if (r.Inaccessible > 0)
-                text += $"  ·  {Fmt.Count(r.Inaccessible, "folder")} couldn't be read" + (Elevation.IsAdmin ? "" : " (restart as administrator to include them)");
+                text += Loc.F("CouldnTBeRead", Fmt.Count(r.Inaccessible, "folder")) +
+                    (Elevation.IsAdmin ? "" : Loc.T("RestartAsAdministratorToIncludeThem"));
             SummaryText.Text = text;
             CategoryGrid.ItemsSource = r.Categories;
             _files = new ObservableCollection<BigFile>(r.LargestFiles);
@@ -167,7 +172,7 @@ namespace OpenSweep.Pages
                 .ToList();
             if (node.OwnFiles > 0)
             {
-                var own = new FolderRow { Name = "(files in this folder)", Size = node.OwnFilesSize, Files = node.OwnFiles, Percent = node.OwnFilesSize * 100 / total };
+                var own = new FolderRow { Name = Loc.T("FilesInThisFolder"), Size = node.OwnFilesSize, Files = node.OwnFiles, Percent = node.OwnFilesSize * 100 / total };
                 int i = rows.FindIndex(x => x.Size < own.Size);
                 rows.Insert(i < 0 ? rows.Count : i, own);
             }
@@ -201,18 +206,18 @@ namespace OpenSweep.Pages
         {
             if (!Ui.IsRowOrButton(FilesGrid, e)) return;
             if (FilesGrid.SelectedItem is BigFile f) ShellOps.ShowInExplorer(File.Exists(f.FullPath) ? f.FullPath : f.Folder);
-            else if (!(e is MouseButtonEventArgs)) Ui.Info("Select a file in the list first.");
+            else if (!(e is MouseButtonEventArgs)) Ui.Info(Loc.T("SelectAFileInTheListFirst"));
         }
 
         void RecycleFile_Click(object sender, RoutedEventArgs e)
         {
             if (_cts != null) return;
             var files = Ui.Selected<BigFile>(FilesGrid);
-            if (files.Count == 0) { Ui.Info("Select one or more files in the list first (Ctrl+click selects several)."); return; }
+            if (files.Count == 0) { Ui.Info(Loc.T("SelectOneOrMoreFilesInThe")); return; }
             long total = files.Sum(f => f.Size);
-            var what = files.Count == 1 ? $"“{files[0].Name}” ({files[0].SizeText})" : $"{files.Count} files ({Fmt.Bytes(total)})";
-            if (!Ui.ConfirmWarn($"Move {what} to the Recycle Bin?\n\nOnly do this if you are sure you no longer need them. " +
-                                "Windows asks first if something can't be recycled and would be deleted for good.", "Move to Recycle Bin"))
+            var what = files.Count == 1 ? $"“{files[0].Name}” ({files[0].SizeText})" : Loc.F("Files3", files.Count, Fmt.Bytes(total));
+            if (!Ui.ConfirmWarn(Loc.F("MoveToTheRecycleBinOnlyDo", what),
+                    Loc.T("MoveToRecycleBin2")))
                 return;
 
             List<string> gone;
@@ -221,8 +226,8 @@ namespace OpenSweep.Pages
             foreach (var f in removed) _files.Remove(f);
             ExportButton.IsEnabled = _files.Count > 0;
             FileStatus.Text = removed.Count == files.Count
-                ? $"Moved {Fmt.Count(removed.Count, "file")} ({Fmt.Bytes(removed.Sum(f => f.Size))}) to the Recycle Bin. Analyze again to refresh folder sizes."
-                : $"{removed.Count} of {files.Count} files removed – the rest are in use, protected or were skipped.";
+                ? Loc.F("MovedToTheRecycleBinAnalyzeAgain", Fmt.Count(removed.Count, "file"), Fmt.Bytes(removed.Sum(f => f.Size)))
+                : Loc.F("OfFilesRemovedTheRestAreIn", removed.Count, files.Count);
         }
 
         void Export_Click(object sender, RoutedEventArgs e)
@@ -230,29 +235,31 @@ namespace OpenSweep.Pages
             if (_cts != null || !_hasResult || _files.Count == 0) return;
             var dialog = new SaveFileDialog
             {
-                Title = "Export largest files — includes full file paths",
+                Title = Loc.T("ExportLargestFilesIncludesFullFilePaths"),
                 FileName = "OpenSweep-largest-files-" + _scannedAt.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".csv",
-                Filter = "CSV report (*.csv)|*.csv", DefaultExt = ".csv", AddExtension = true,
+                Filter = Loc.T("CSVReportCsvCsv"), DefaultExt = ".csv", AddExtension = true,
             };
             if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
             try
             {
                 var report = new StringBuilder();
                 void Row(params string[] fields) => report.Append(string.Join(",", fields.Select(CsvReport.EncodeCell))).Append("\r\n");
-                Row("Name", "Full path", "Size (bytes)", "Type", "Modified (local)", "Scan completed", "Scan root", "Unreadable folders");
+                Row(Loc.T("Name"), Loc.T("FullPath"), Loc.T("SizeBytes"),
+                    Loc.T("Type"), Loc.T("ModifiedLocal"), Loc.T("ScanCompleted"),
+                    Loc.T("ScanRoot"), Loc.T("UnreadableFolders"));
                 // Export the displayed order, including the user's column sorting.
                 foreach (var file in FilesGrid.Items.OfType<BigFile>())
                     Row(file.Name, file.FullPath, file.Size.ToString(CultureInfo.InvariantCulture), file.Category,
-                        file.Modified == DateTime.MinValue ? "Unknown" : file.Modified.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+                        file.Modified == DateTime.MinValue ? Loc.T("Unknown") : file.Modified.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
                         _scannedAt.ToString("o", CultureInfo.InvariantCulture), _scanRoot,
                         _unreadableFolders.ToString(CultureInfo.InvariantCulture));
                 File.WriteAllText(dialog.FileName, report.ToString(), new UTF8Encoding(true));
-                FileStatus.Text = $"Exported {Fmt.Count(_files.Count, "file")}. The report includes full paths and sizes recorded during the scan.";
+                FileStatus.Text = Loc.F("ExportedTheReportIncludesFullPathsAnd", Fmt.Count(_files.Count, "file"));
             }
             catch (Exception ex)
             {
                 Log.Write("Storage report export failed: " + ex);
-                Ui.Error("Could not save the storage report:\n" + ex.Message);
+                Ui.Error(Loc.F("CouldNotSaveTheStorageReport", ex.Message));
             }
         }
     }

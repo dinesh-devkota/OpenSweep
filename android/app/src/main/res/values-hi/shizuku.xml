@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">कैश की गहरी सफ़ाई</string>
+    <string name="shizuku_description">Shizuku का वैकल्पिक ऐक्सेस Android को पूरे फ़ोन में ऐप कैश घटाने देता है। इससे हर निजी फ़ाइल या सिस्टम फ़ोल्डर का ऐक्सेस नहीं मिलता।</string>
+    <string name="shizuku_not_installed">गहरी सफ़ाई चालू करने के लिए Shizuku इंस्टॉल करके शुरू करें।</string>
+    <string name="shizuku_not_running">Shizuku शुरू करें और यहाँ लौटें। फ़ोन रीस्टार्ट होने पर इसे फिर शुरू करना पड़ सकता है।</string>
+    <string name="shizuku_needs_permission">Shizuku चल रहा है। OpenSweep को इसका इस्तेमाल करने दें।</string>
+    <string name="shizuku_ready">Shizuku का ऐक्सेस तैयार है।</string>
+    <string name="shizuku_working">Android के ऐप कैश घटाने की प्रतीक्षा है…</string>
+    <string name="shizuku_connect">Shizuku का ऐक्सेस दें</string>
+    <string name="shizuku_setup">Shizuku सेट अप करें</string>
+    <string name="shizuku_clean">सभी ऐप का कैश घटाएँ</string>
+    <string name="shizuku_confirm_title">सभी ऐप का कैश घटाएँ?</string>
+    <string name="shizuku_confirm_body">Android तय करेगा कि इंटरनल स्टोरेज से कौन सा कैश हटाना है। इसमें उसके नियंत्रण वाला निजी कैश भी शामिल है। अनुरोध सभी ऐप पर लागू होगा। किसी ऐप को अलग नहीं रखा जा सकता। ऐप को सामग्री फिर डाउनलोड करनी पड़ सकती है। इस कार्रवाई का उद्देश्य सेव किए गए खाते या ऐप डेटा हटाना नहीं है।</string>
+    <string name="shizuku_completed">Android ने अनुरोध पूरा कर दिया। वह नहीं बताता कि सारा कैश हटाया गया या नहीं।</string>
+    <string name="shizuku_space_change">अनुरोध के दौरान उपलब्ध जगह %1$s बढ़ी। फ़ोन की दूसरी गतिविधियाँ भी इस पर असर डाल सकती हैं।</string>
+    <string name="shizuku_space_unchanged">खाली जगह में बढ़ोतरी नहीं मिली। हो सकता है Android ने कुछ कैश रखा हो या दूसरी गतिविधियों ने जगह ली हो।</string>
+    <string name="shizuku_error_denied">Shizuku का ऐक्सेस नहीं मिला। आप साझा फ़ाइलें अब भी स्कैन करके हटा सकते हैं।</string>
+    <string name="shizuku_error_permission_settings">Shizuku में अनुमति वाले ऐप की स्क्रीन पर OpenSweep को अनुमति दें और यहाँ लौटें।</string>
+    <string name="shizuku_error_old_version">Shizuku को वर्शन 13 या नए वर्शन पर अपडेट करें, शुरू करें और यहाँ लौटें।</string>
+    <string name="shizuku_error_unavailable">Shizuku अनुरोध शुरू नहीं कर सका। जाँचें कि वह चल रहा है और OpenSweep को अनुमति मिली है।</string>
+    <string name="shizuku_error_failed">Android ने अनुरोध पूरा होने की पुष्टि नहीं की। कुछ कैश पहले ही हट चुका हो सकता है।</string>
+    <string name="shizuku_error_timeout">अनुरोध का समय खत्म हुआ। Android अब भी काम पूरा कर सकता है। नतीजा अज्ञात है।</string>
+    <string name="shizuku_error_disconnected">Shizuku से कनेक्शन टूट गया। Android अब भी काम पूरा कर सकता है। नतीजा अज्ञात है।</string>
+    <string name="shizuku_error_access_timeout">Shizuku के ऐक्सेस पर कोई जवाब नहीं मिला। अनुमति वाले ऐप की स्क्रीन जाँचकर फिर कोशिश करें।</string>
+</resources>

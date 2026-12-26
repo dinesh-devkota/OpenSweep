@@ -22,6 +22,10 @@ namespace OpenSweep.Core
         bool _checked = true;
         public bool IsChecked { get => _checked; set => Set(ref _checked, value); }
 
+        // Keep program state independent of the translated status text.
+        public bool IsUpdated { get; internal set; }
+        public bool RestartRequired { get; internal set; }
+
         string _status = "";
         public string Status { get => _status; set => Set(ref _status, value); }
     }
@@ -51,12 +55,12 @@ namespace OpenSweep.Core
 
         public static async Task<List<AppUpdate>> ListAsync(bool includeUnknown, CancellationToken ct)
         {
-            if (!IsAvailable) throw new InvalidOperationException("winget (App Installer) is not installed. Install 'App Installer' from the Microsoft Store.");
+            if (!IsAvailable) throw new InvalidOperationException(Loc.T("WingetAppInstallerIsNotInstalledInstall"));
             var args = "upgrade --accept-source-agreements --disable-interactivity" + (includeUnknown ? " --include-unknown" : "");
             var (code, output) = await ProcessRunner.CaptureAsync(Exe, args, ct).ConfigureAwait(false);
             var list = Parse(output);
             if (code != 0 && code != NoPackagesFound)
-                throw new InvalidOperationException(LastLine(output) ?? $"winget exited with code {code}.");
+                throw new InvalidOperationException(LastLine(output) ?? Loc.F("WingetExitedWithCode", code));
             return list;
         }
 
@@ -103,7 +107,7 @@ namespace OpenSweep.Core
                     // A shortened ID is not a usable --exact target. Failing the search
                     // also prevents a table of only truncated rows looking up to date.
                     if (IsTruncated(app.Id) || IsTruncated(app.Source))
-                        throw new InvalidOperationException("Windows Package Manager shortened a package identifier or source name. Review the updates by running winget upgrade in a wider terminal.");
+                        throw new InvalidOperationException(Loc.T("WindowsPackageManagerShortenedAPackageIdentifier"));
                     app.Explicit = table > 0;
                     if (!list.Any(a => a.Id.Equals(app.Id, StringComparison.OrdinalIgnoreCase))) list.Add(app);
                     rows++;
@@ -139,7 +143,7 @@ namespace OpenSweep.Core
             value.EndsWith("...", StringComparison.Ordinal);
 
         static InvalidOperationException UnreadableTable() => new InvalidOperationException(
-            "Windows Package Manager returned an update table that could not be read. Review the updates by running winget upgrade.");
+            Loc.T("WindowsPackageManagerReturnedAnUpdateTable"));
 
         static int DisplayWidth(string text)
         {
@@ -211,8 +215,10 @@ namespace OpenSweep.Core
                 onLine?.Invoke(line);
             }, ct).ConfigureAwait(false);
             Log.Write($"winget upgrade {app.Id}: exit {code} ({last})");
-            if (code == 0) return (true, restart ? "Updated – restart required" : "Updated");
-            return (false, "Failed – " + (last ?? $"exit code 0x{code:X8}"));
+            app.IsUpdated = code == 0;
+            app.RestartRequired = app.IsUpdated && restart;
+            if (app.IsUpdated) return (true, restart ? Loc.T("UpdatedRestartRequired") : Loc.T("Updated"));
+            return (false, Loc.F("Failed3", last ?? Loc.F("ExitCode0x", code)));
         }
     }
 }

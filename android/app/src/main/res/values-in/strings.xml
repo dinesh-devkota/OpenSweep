@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">OpenSweep</string>
+    <string name="storage">Penyimpanan</string>
+    <string name="apps">Aplikasi</string>
+    <string name="device">Perangkat</string>
+    <string name="storage_title">Bersihkan ponsel</string>
+    <string name="storage_free">Tersedia %1$s dari %2$s di penyimpanan internal</string>
+    <string name="storage_unavailable">Informasi penyimpanan tidak tersedia.</string>
+    <string name="storage_scope">Pindai penyimpanan internal bersama dan kartu SD yang bisa diakses. Android melindungi data pribadi aplikasi dan file sistem.</string>
+    <string name="junk">File sementara</string>
+    <string name="junk_description">Tinjau file .tmp, Thumbs.db, dan .DS_Store di penyimpanan bersama.</string>
+    <string name="clear_shared_cache">Hapus cache bersama aplikasi</string>
+    <string name="shared_cache_description">Minta Android menghapus cache eksternal aplikasi di penyimpanan bersama. Android akan meminta konfirmasi. Untuk cache pribadi, buka Aplikasi.</string>
+    <string name="shared_cache_cleared">Cache bersama aplikasi dihapus.</string>
+    <string name="shared_cache_failed">Android tidak dapat menghapus cache bersama aplikasi. Coba lagi atau kelola cache satu per satu di Aplikasi.</string>
+    <string name="manage_app_caches">Kelola cache aplikasi</string>
+    <string name="manual_cache_description">Di versi Android ini, buka Aplikasi untuk mengakses kontrol cache tiap aplikasi di setelan Android.</string>
+    <string name="cache_access_body">Android memerlukan akses file sebelum menawarkan penghapusan cache eksternal aplikasi. Izinkan akses di layar berikutnya, lalu konfirmasi pembersihan di dialog Android.</string>
+    <string name="large">File besar</string>
+    <string name="large_description">Temukan file berukuran minimal 100 MiB dan pilih yang akan dihapus.</string>
+    <string name="duplicates">File duplikat</string>
+    <string name="duplicates_description">Temukan foto, video, dan file lain yang identik di penyimpanan bersama. Pilih salinan ekstra dan sisakan satu per grup.</string>
+    <string name="access_title">Aktifkan akses penuh ke penyimpanan bersama</string>
+    <string name="access_body">Di layar Android berikutnya, izinkan OpenSweep mengelola semua file bersama, termasuk foto, video, unduhan, dokumen, media bersama aplikasi, dan kartu SD yang bisa diakses. Android tetap melindungi data pribadi aplikasi dan file sistem. Tidak ada yang dihapus tanpa konfirmasi Anda.</string>
+    <string name="allow_access">Lanjutkan</string>
+    <string name="access_denied">Akses file tidak diberikan. Ulangi tindakan untuk mengizinkannya.</string>
+    <string name="settings_unavailable">Layar setelan Android ini tidak tersedia.</string>
+    <string name="scan_again">Pindai lagi</string>
+    <string name="scanning">Memindai penyimpanan…</string>
+    <string name="scanning_body">Memeriksa penyimpanan bersama dan kartu SD yang bisa diakses. Pemindaian ini dapat dibatalkan.</string>
+    <string name="hashing_body">Membandingkan isi file. Koleksi besar mungkin perlu beberapa menit.</string>
+    <string name="cancel_scan">Batalkan pemindaian</string>
+    <string name="scan_canceled">Pemindaian dibatalkan</string>
+    <string name="scan_canceled_body">Pindai lagi saat Anda siap.</string>
+    <string name="select_all">Pilih semua</string>
+    <string name="clear_selection">Batalkan pilihan</string>
+    <string name="delete_selected">Hapus file terpilih</string>
+    <string name="review_body">Ditemukan %1$s. Pilih file yang ingin dihapus.</string>
+    <string name="duplicate_review">Total %1$s dalam grup duplikat, termasuk salinan yang dilindungi. Pilih salinan ekstra untuk melihat ruang yang dapat dikosongkan.</string>
+    <string name="no_matches">Tidak ada hasil</string>
+    <string name="no_matches_body">Tidak ada file yang cocok di lokasi yang diizinkan Android untuk dibaca.</string>
+    <plurals name="skipped_folders">
+        <item quantity="other">%1$d lokasi tidak dapat dipindai sepenuhnya.</item>
+    </plurals>
+    <plurals name="skipped_files">
+        <item quantity="other">%1$d file tidak dapat diperiksa sepenuhnya.</item>
+    </plurals>
+    <string name="size_unknown">Ukuran tidak diketahui</string>
+    <string name="keeper">Salinan ini disimpan</string>
+    <string name="duplicate_group">Grup %1$d</string>
+    <string name="confirm_title">Hapus file terpilih?</string>
+    <string name="confirm_body">Hapus %1$s secara permanen dari penyimpanan bersama? Tindakan ini tidak dapat diurungkan.</string>
+    <string name="deleting">Menghapus file…</string>
+    <plurals name="deleting_body">
+        <item quantity="other">%1$d dari %2$d file diproses.</item>
+    </plurals>
+    <string name="done">Pembersihan selesai</string>
+    <string name="partial">Hasil pembersihan</string>
+    <plurals name="removed">
+        <item quantity="other">%1$d dari %2$d file terpilih dihapus.</item>
+    </plurals>
+    <string name="space_reclaimed">%1$s dihapus.</string>
+    <string name="delete_skipped">Beberapa file berubah atau tidak dapat dihapus. Pindai lagi untuk meninjau penyimpanan.</string>
+    <string name="unavailable">Penyimpanan tidak tersedia</string>
+    <string name="unavailable_body">Aplikasi tidak dapat membaca penyimpanan bersama. Periksa akses file dan coba lagi.</string>
+    <plurals name="matches">
+        <item quantity="other">%1$d file ditemukan</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="other">Hapus %1$d file</item>
+    </plurals>
+    <plurals name="select_summary">
+        <item quantity="other">%1$d file dipilih · %2$s</item>
+    </plurals>
+    <string name="apps_title">Aplikasi terinstal</string>
+    <string name="apps_loading">Memuat aplikasi terinstal…</string>
+    <string name="apps_body">Ketuk aplikasi untuk memeriksa update atau menguninstalnya. Untuk menghapus cache, pilih Info aplikasi dan cache, lalu Penyimpanan &amp; cache → Hapus cache di setelan Android.</string>
+    <string name="apps_empty">Tidak ada aplikasi yang cocok.</string>
+    <string name="apps_error">Aplikasi terinstal tidak dapat dimuat. Buka lagi tab ini untuk mencoba kembali.</string>
+    <string name="search_apps">Cari aplikasi</string>
+    <string name="show_system">Sertakan aplikasi sistem</string>
+    <string name="usage_details">Aktifkan detail penggunaan</string>
+    <string name="usage_title">Detail penggunaan dan penyimpanan</string>
+    <string name="usage_body">Akses penggunaan Android menampilkan ukuran penyimpanan aplikasi dan penggunaan terakhir di daftar ini. Anda bisa mengaktifkannya untuk aplikasi ini di Setelan.</string>
+    <string name="app_info">Info aplikasi dan cache</string>
+    <string name="uninstall">Uninstal</string>
+    <string name="app_update">Periksa update</string>
+    <string name="app_apk">APK %1$s</string>
+    <string name="app_storage">Aplikasi %1$s · Data %2$s · Cache %3$s</string>
+    <string name="app_recent">Terakhir digunakan: %1$s</string>
+    <string name="app_not_observed">Waktu penggunaan terakhir tidak tersedia</string>
+    <string name="system_app">Aplikasi sistem</string>
+    <string name="device_title">Perawatan perangkat</string>
+    <string name="device_body">Buka kontrol Android untuk mengelola penyimpanan, daya, keamanan, dan update.</string>
+    <string name="storage_settings">Setelan penyimpanan</string>
+    <string name="battery_settings">Setelan baterai</string>
+    <string name="security_settings">Setelan keamanan</string>
+    <string name="update_settings">Update sistem</string>
+    <string name="appearance">Tampilan</string>
+    <string-array name="appearances">
+        <item>Sistem</item>
+        <item>Terang</item>
+        <item>Gelap</item>
+    </string-array>
+    <string name="daily_scan">Pemindaian harian file sementara</string>
+    <string name="daily_body">Android memindai saat mengisi daya dan mengirim notifikasi untuk meninjau hasil. Penghapusan memerlukan konfirmasi di aplikasi.</string>
+    <string name="daily_failed">Pemindaian harian tidak dapat dijadwalkan.</string>
+    <string name="notification_denied">Izinkan notifikasi di setelan Android untuk menerima pemberitahuan pemindaian harian.</string>
+    <string name="access_missing">Akses penyimpanan diperlukan</string>
+    <string name="access_enabled">Akses penuh ke penyimpanan bersama aktif</string>
+    <string name="access_missing_body">Izinkan akses semua file di Android agar pemindaian mencakup seluruh ponsel, bukan satu folder saja.</string>
+    <string name="access_missing_legacy">Izinkan akses penyimpanan untuk memindai file bersama di ponsel dan kartu SD yang bisa diakses.</string>
+    <string name="access_enabled_body">Foto, video, unduhan, dokumen, dan media bersama aplikasi dapat dipindai. Android tetap melindungi data pribadi aplikasi.</string>
+    <string name="grant_all_files">Izinkan akses semua file</string>
+    <string name="grant_storage">Izinkan akses penyimpanan</string>
+    <string name="review_access">Tinjau akses penyimpanan</string>
+    <string name="later">Lain kali</string>
+    <string name="select_extras">Pilih salinan ekstra</string>
+    <string name="keep_this_copy">Simpan salinan ini sebagai gantinya</string>
+    <string name="keeper_changed">Salinan yang disimpan berubah. Tinjau pilihan Anda.</string>
+    <string name="keeper_failed">Grup ini tidak tersedia lagi. Pindai ulang.</string>
+    <plurals name="duplicate_summary">
+        <item quantity="other">%1$d salinan ekstra · %2$s dapat dihapus. Satu salinan per grup dilindungi.</item>
+    </plurals>
+    <plurals name="duplicate_groups">
+        <item quantity="other">%1$d grup duplikat</item>
+    </plurals>
+    <string name="duplicate_group_details">Grup %1$d · %2$d salinan · %3$s dapat dihapus</string>
+    <string name="duplicate_confirm">Hapus permanen %1$d salinan ekstra terpilih (%2$s)? Satu salinan terverifikasi disimpan per grup. Tindakan ini tidak dapat diurungkan.</string>
+    <string name="scan_details">Detail pemindaian</string>
+    <string name="scan_details_body">%1$d file diperiksa dalam %2$d folder.\n\nPenyimpanan yang dipindai:\n%3$s\n\n%4$d volume penyimpanan tidak tersedia.\n%5$d lokasi dikecualikan atau dilindungi.\n%6$d folder dan %7$d file tidak dapat diperiksa sepenuhnya.\n\nAkses penyimpanan bersama tidak mencakup data pribadi aplikasi dan file sistem.</string>
+    <string name="no_storage_scanned">Tidak ada penyimpanan terbaca yang tercatat</string>
+    <string name="scan_discovering">%1$d file diperiksa · %2$d folder\n%3$s</string>
+    <string name="scan_comparing">Membandingkan isi · %1$s dibaca\n%2$d file ditemukan · %3$s</string>
+    <string name="scan_partial">Beberapa lokasi tidak dapat dibaca. Buka Detail pemindaian untuk melihat cakupannya.</string>
+    <string name="app_version">OpenSweep %1$s</string>
+    <string name="deep_cache_title">Pembersihan cache aplikasi menyeluruh</string>
+    <string name="deep_cache_body">Akses opsional Shizuku memungkinkan Anda meminta Android mengurangi cache aplikasi. Android menentukan cache yang dapat dihapus.</string>
+    <string name="deep_setup">Siapkan Shizuku</string>
+    <string name="deep_connect">Izinkan Shizuku</string>
+    <string name="deep_setup_guide">Panduan penyiapan Shizuku</string>
+    <string name="deep_not_installed">Shizuku belum diinstal.</string>
+    <string name="deep_not_running">Jalankan Shizuku, lalu kembali ke sini.</string>
+    <string name="deep_needs_permission">Shizuku berjalan. Izin Anda diperlukan.</string>
+    <string name="deep_ready">Shizuku terhubung dan diizinkan</string>
+    <string name="deep_busy">Meminta Android mengurangi cache aplikasi…</string>
+    <string name="deep_cache_action">Kurangi cache dengan Shizuku</string>
+    <string name="deep_confirm_title">Kurangi cache semua aplikasi?</string>
+    <string name="deep_confirm_body">Minta Android menghapus cache yang memenuhi syarat di seluruh perangkat? Aplikasi tertentu tidak dapat dikecualikan. Aplikasi mungkin mengunduh ulang konten sementara.</string>
+    <string name="deep_confirm_action">Kurangi cache aplikasi</string>
+    <string name="deep_finished">Permintaan selesai. Ruang tersedia: %1$s sebelumnya, %2$s sesudahnya. Aktivitas perangkat lain juga dapat memengaruhi perubahan ini.</string>
+    <string name="deep_timeout">Waktu permintaan habis. Android mungkin masih memprosesnya. Periksa ruang yang tersedia sebelum mencoba lagi.</string>
+    <string name="deep_failed">Permintaan tidak selesai. Periksa Shizuku beserta izinnya dan coba lagi.</string>
+    <string name="deep_wait">Tunggu hingga pembersihan selesai.</string>
+    <string name="deep_open_manager">Buka Shizuku</string>
+</resources>

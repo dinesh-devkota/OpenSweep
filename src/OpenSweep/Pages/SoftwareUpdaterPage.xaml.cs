@@ -36,7 +36,7 @@ namespace OpenSweep.Pages
             }
         }
 
-        static int Pending => AppState.Instance.AppUpdates.Count(a => !(a.Status ?? "").StartsWith("Updated"));
+        static int Pending => AppState.Instance.AppUpdates.Count(a => !a.IsUpdated);
 
         void UpdateState()
         {
@@ -45,24 +45,24 @@ namespace OpenSweep.Pages
             UpdateButton.IsEnabled = Winget.IsAvailable && AppState.Instance.AppUpdatesChecked && Pending > 0;
             if (!Winget.IsAvailable)
             {
-                StateTitle.Text = "Windows Package Manager is missing";
-                StateText.Text = "Install App Installer from the Microsoft Store to enable software updates.";
+                StateTitle.Text = Loc.T("WindowsPackageManagerIsMissing");
+                StateText.Text = Loc.T("InstallAppInstallerFromTheMicrosoftStore2");
             }
             else if (!AppState.Instance.AppUpdatesChecked)
             {
-                StateTitle.Text = _checkCancelled ? "Update check cancelled" : _checkError != null ? "Couldn't check for updates" : "Not checked yet";
-                StateText.Text = _checkCancelled ? "No results from the cancelled check can be installed. Check again when ready."
-                    : _checkError ?? "Click Check for Updates.";
+                StateTitle.Text = _checkCancelled ? Loc.T("UpdateCheckCancelled") : _checkError != null ? Loc.T("CouldnTCheckForUpdates") : Loc.T("NotCheckedYet");
+                StateText.Text = _checkCancelled ? Loc.T("NoResultsFromTheCancelledCheckCan")
+                    : _checkError ?? Loc.T("ClickCheckForUpdates");
             }
             else if (Pending == 0)
             {
-                StateTitle.Text = "No updates listed";
-                StateText.Text = "The last Windows Package Manager check listed no newer versions for the apps it reports.";
+                StateTitle.Text = Loc.T("NoUpdatesListed");
+                StateText.Text = Loc.T("TheLastWindowsPackageManagerCheckListed2");
             }
             else
             {
-                StateTitle.Text = Fmt.Count(Pending, "update") + " available";
-                StateText.Text = "Untick anything you don't want to update, then click Update selected.";
+                StateTitle.Text = Fmt.Count(Pending, "update") + Loc.T("Available2");
+                StateText.Text = Loc.T("UntickAnythingYouDonTWantTo");
             }
         }
 
@@ -98,8 +98,8 @@ namespace OpenSweep.Pages
             _cts = new CancellationTokenSource();
             var token = _cts.Token;
             SetRunning(true);
-            StateTitle.Text = "Checking for updates…";
-            StateText.Text = "Asking Windows Package Manager which installed programs have newer versions.";
+            StateTitle.Text = Loc.T("CheckingForUpdates");
+            StateText.Text = Loc.T("AskingWindowsPackageManagerWhichInstalledPrograms");
             using (Ui.Busy())
             {
                 try
@@ -130,13 +130,12 @@ namespace OpenSweep.Pages
             if (_running) return;
             if (!AppState.Instance.AppUpdatesChecked)
             {
-                Ui.Info("Complete a successful update check before choosing programs to install.");
+                Ui.Info(Loc.T("CompleteASuccessfulUpdateCheckBeforeChoosing"));
                 return;
             }
-            var apps = AppState.Instance.AppUpdates.Where(a => a.IsChecked && !(a.Status ?? "").StartsWith("Updated")).ToList();
-            if (apps.Count == 0) { Ui.Info("Tick the programs you want to update first."); return; }
-            if (!Ui.Confirm($"Update {Fmt.Count(apps.Count, "program")}?\n\nSave your work first – installers may close the programs they update. " +
-                            "Some installers will ask for administrator permission.", "Update programs"))
+            var apps = AppState.Instance.AppUpdates.Where(a => a.IsChecked && !a.IsUpdated).ToList();
+            if (apps.Count == 0) { Ui.Info(Loc.T("TickTheProgramsYouWantToUpdate")); return; }
+            if (!Ui.Confirm(Loc.F("UpdateSaveYourWorkFirstInstallersMay", Fmt.Count(apps.Count, "program")), Loc.T("UpdatePrograms")))
                 return;
 
             _cts = new CancellationTokenSource();
@@ -158,10 +157,10 @@ namespace OpenSweep.Pages
                 {
                     foreach (var a in apps)
                     {
-                        if (_cts.IsCancellationRequested) { a.Status = "Cancelled"; continue; }
-                        StateTitle.Text = $"Updating {done + 1} of {apps.Count}: {a.Name}";
+                        if (_cts.IsCancellationRequested) { a.Status = Loc.T("Cancelled"); continue; }
+                        StateTitle.Text = Loc.F("UpdatingOf", done + 1, apps.Count, a.Name);
                         StateText.Text = $"{a.Version} → {a.Available}";
-                        a.Status = "Updating…";
+                        a.Status = Loc.T("Updating");
                         log.Report($"=== {a.Name} ({a.Id}) {a.Version} -> {a.Available}");
                         try
                         {
@@ -170,11 +169,11 @@ namespace OpenSweep.Pages
                             if (success)
                             {
                                 ok++;
-                                if (status.IndexOf("restart", StringComparison.OrdinalIgnoreCase) >= 0) restart = true;
+                                if (a.RestartRequired) restart = true;
                             }
                         }
-                        catch (OperationCanceledException) { a.Status = "Cancelled"; }
-                        catch (Exception ex) { a.Status = "Failed – " + ex.Message; }
+                        catch (OperationCanceledException) { a.Status = Loc.T("Cancelled"); }
+                        catch (Exception ex) { a.Status = Loc.T("Failed") + ex.Message; }
                         done++;
                         Progress.Value = done * 100.0 / apps.Count;
                     }
@@ -186,10 +185,10 @@ namespace OpenSweep.Pages
                     SetRunning(false);
                 }
             }
-            StateTitle.Text = $"Updated {ok} of {Fmt.Count(apps.Count, "program")}";
-            StateText.Text = restart ? "Restart your PC to finish some of the updates."
-                : ok < apps.Count ? "See the Status column and the installer output below for details."
-                : "All selected programs were updated.";
+            StateTitle.Text = Loc.F("UpdatedOf", ok, Fmt.Count(apps.Count, "program"));
+            StateText.Text = restart ? Loc.T("RestartYourPCToFinishSomeOf")
+                : ok < apps.Count ? Loc.T("SeeTheStatusColumnAndTheInstaller")
+                : Loc.T("AllSelectedProgramsWereUpdated");
         }
 
         void Cancel_Click(object sender, RoutedEventArgs e)

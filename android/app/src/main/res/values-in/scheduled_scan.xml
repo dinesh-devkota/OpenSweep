@@ -1,0 +1,7 @@
+<resources>
+    <string name="scan_notification_channel">Tinjauan penyimpanan</string>
+    <string name="scan_notification_title">File siap ditinjau</string>
+    <plurals name="scan_notification_files">
+        <item quantity="other">Ditemukan %d file sementara atau metadata. Ketuk untuk meninjau pemindaian baru.</item>
+    </plurals>
+</resources>

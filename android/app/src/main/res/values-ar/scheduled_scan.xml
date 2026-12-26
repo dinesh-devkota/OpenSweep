@@ -1,0 +1,12 @@
+<resources>
+    <string name="scan_notification_channel">مراجعة مساحة التخزين</string>
+    <string name="scan_notification_title">ملفات جاهزة للمراجعة</string>
+    <plurals name="scan_notification_files">
+        <item quantity="zero">عدد الملفات المؤقتة أو ملفات البيانات الوصفية: %d. انقر لمراجعة فحص جديد.</item>
+        <item quantity="one">تم العثور على ملف مؤقت أو ملف بيانات وصفية واحد (%d). انقر لمراجعة فحص جديد.</item>
+        <item quantity="two">تم العثور على ملفين مؤقتين أو لبيانات وصفية (%d). انقر لمراجعة فحص جديد.</item>
+        <item quantity="few">تم العثور على %d ملفات مؤقتة أو ملفات بيانات وصفية. انقر لمراجعة فحص جديد.</item>
+        <item quantity="many">تم العثور على %d ملفًا مؤقتًا أو لبيانات وصفية. انقر لمراجعة فحص جديد.</item>
+        <item quantity="other">تم العثور على %d ملف مؤقت أو لبيانات وصفية. انقر لمراجعة فحص جديد.</item>
+    </plurals>
+</resources>

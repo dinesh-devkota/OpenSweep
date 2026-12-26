@@ -23,14 +23,14 @@ namespace OpenSweep.Pages
         public static Brush BrushFor(Health h) => (Brush)Application.Current.FindResource(BrushKey(h));
         public static Brush SoftFor(Health h) => (Brush)Application.Current.FindResource(SoftKey(h));
 
-        public HealthCard() { ThemeManager.Changed += () => { Raise(nameof(Brush)); Raise(nameof(SoftBrush)); }; }
+        public void RefreshBrushes() { Raise(nameof(Brush)); Raise(nameof(SoftBrush)); }
 
         public string Glyph { get; set; }
         public string Title { get; set; }
         public string Page { get; set; }
         public string LinkText { get; set; }
 
-        string _value = "Not scanned", _detail = "Click Scan PC";
+        string _value = Loc.T("NotScanned"), _detail = Loc.T("ClickScanPC");
         Health _state;
         public string Value { get => _value; set => Set(ref _value, value); }
         public string Detail { get => _detail; set => Set(ref _detail, value); }
@@ -52,11 +52,11 @@ namespace OpenSweep.Pages
 
     public partial class HealthCheckPage : UserControl, IPage
     {
-        readonly HealthCard _junk = new HealthCard { Glyph = "\uEA99", Title = "Cleanup preview", Page = "cleaner", LinkText = "Review cleanup" };
-        readonly HealthCard _startup = new HealthCard { Glyph = "\uE7E8", Title = "Startup programs", Page = "startup", LinkText = "Manage startup" };
-        readonly HealthCard _apps = new HealthCard { Glyph = "\uE896", Title = "App updates", Page = "updater", LinkText = "Open Software Updater" };
-        readonly HealthCard _windows = new HealthCard { Glyph = "\uE895", Title = "Windows Update", Page = "winupdate", LinkText = "Open Windows Update" };
-        readonly HealthCard _disk = new HealthCard { Glyph = "\uEDA2", Title = "Disk space", Page = "disk", LinkText = "Open Disk Analyzer" };
+        readonly HealthCard _junk = new HealthCard { Glyph = "\uEA99", Title = Loc.T("CleanupPreview"), Page = "cleaner", LinkText = Loc.T("ReviewCleanup") };
+        readonly HealthCard _startup = new HealthCard { Glyph = "\uE7E8", Title = Loc.T("StartupPrograms"), Page = "startup", LinkText = Loc.T("ManageStartup") };
+        readonly HealthCard _apps = new HealthCard { Glyph = "\uE896", Title = Loc.T("AppUpdates"), Page = "updater", LinkText = Loc.T("OpenSoftwareUpdater") };
+        readonly HealthCard _windows = new HealthCard { Glyph = "\uE895", Title = Loc.T("WindowsUpdate"), Page = "winupdate", LinkText = Loc.T("OpenWindowsUpdate") };
+        readonly HealthCard _disk = new HealthCard { Glyph = "\uEDA2", Title = Loc.T("DiskSpace"), Page = "disk", LinkText = Loc.T("OpenDiskAnalyzer") };
 
         CancellationTokenSource _cts;
         bool _running, _scanned, _appsChecking, _winChecking, _appsTried, _winTried;
@@ -67,6 +67,8 @@ namespace OpenSweep.Pages
         public HealthCheckPage()
         {
             InitializeComponent();
+            Loaded += (s, e) => { RefreshBrushes(); ThemeManager.Changed += RefreshBrushes; };
+            Unloaded += (s, e) => ThemeManager.Changed -= RefreshBrushes;
             CardsList.ItemsSource = Cards;
             ShowIntro();
             RefreshDisk();
@@ -80,9 +82,13 @@ namespace OpenSweep.Pages
             if (_scanned) ShowSummary();
         }
 
-        void ShowIntro() => SetHeader(Health.Info, "\uE95E", "Review routine maintenance",
-            "Scan your saved cleanup selection, startup entries, updates, and disk space. Saved selections may include categories you previously opted into. " +
-            "The scan is read-only; review cleanup and updates separately before making changes.");
+        void RefreshBrushes()
+        {
+            foreach (var card in Cards) card.RefreshBrushes();
+        }
+
+        void ShowIntro() => SetHeader(Health.Info, "\uE95E", Loc.T("ReviewRoutineMaintenance"),
+            Loc.T("ScanYourSavedCleanupSelectionStartupEntries"));
 
         void SetHeader(Health state, string glyph, string title, string text)
         {
@@ -117,8 +123,8 @@ namespace OpenSweep.Pages
             _scanned = false;
             SetRunning(true);
             ScanProgress.Value = 0;
-            SetHeader(Health.Info, "\uE95E", "Reading maintenance information…",
-                "Previewing your saved cleanup selection without deleting anything. Update checks run separately in the background.");
+            SetHeader(Health.Info, "\uE95E", Loc.T("ReadingMaintenanceInformation"),
+                Loc.T("PreviewingYourSavedCleanupSelectionWithoutDeleting"));
 
             bool cancelled = false;
             string error = null;
@@ -130,7 +136,7 @@ namespace OpenSweep.Pages
                     StartUpdateChecks();
                     await ScanJunkAsync(token);
                     token.ThrowIfCancellationRequested();
-                    CurrentText.Text = "Reading startup entries…";
+                    CurrentText.Text = Loc.T("ReadingStartupEntries");
                     await ScanStartupAsync(token);
                     token.ThrowIfCancellationRequested();
                     RefreshDisk();
@@ -150,10 +156,10 @@ namespace OpenSweep.Pages
                 }
             }
             if (cancelled)
-                SetHeader(Health.Unknown, "\uE95E", "Local scan cancelled",
-                    "Completed results remain below. Update checks may still be running on their own pages.");
+                SetHeader(Health.Unknown, "\uE95E", Loc.T("LocalScanCancelled"),
+                    Loc.T("CompletedResultsRemainBelowUpdateChecksMay"));
             else if (error != null)
-                SetHeader(Health.Unknown, "\uE95E", "Some information could not be read", error + " Completed results remain below.");
+                SetHeader(Health.Unknown, "\uE95E", Loc.T("SomeInformationCouldNotBeRead"), error + Loc.T("CompletedResultsRemainBelow"));
             else ShowSummary();
         }
 
@@ -162,15 +168,15 @@ namespace OpenSweep.Pages
             _junkItems = AppState.Instance.CheckedItems;
             if (_junkItems.Count == 0)
             {
-                _junk.Update("Nothing selected", "Tick items on the Custom Clean page to include them", Health.Unknown);
+                _junk.Update(Loc.T("NothingSelected"), Loc.T("TickItemsOnTheCustomCleanPage"), Health.Unknown);
                 return;
             }
-            _junk.Update("Analyzing…", "", Health.Unknown);
+            _junk.Update(Loc.T("Analyzing"), "", Health.Unknown);
             int done = 0, total = _junkItems.Count;
             var progress = new Progress<(CleanerItem Item, bool Done)>(p =>
             {
                 if (_cts == null || _cts.Token != token || token.IsCancellationRequested) return;
-                if (!p.Done) { CurrentText.Text = "Analyzing: " + p.Item.Group + " – " + p.Item.Name; return; }
+                if (!p.Done) { CurrentText.Text = Loc.T("Analyzing2") + p.Item.Group + " – " + p.Item.Name; return; }
                 done++;
                 ScanProgress.Value = done * 85.0 / total;
             });
@@ -181,12 +187,12 @@ namespace OpenSweep.Pages
             }
             catch (OperationCanceledException)
             {
-                _junk.Update("Cancelled", "Scan again to finish checking the selected items", Health.Unknown);
+                _junk.Update(Loc.T("Cancelled"), Loc.T("ScanAgainToFinishCheckingTheSelected"), Health.Unknown);
                 throw;
             }
             catch
             {
-                _junk.Update("Couldn't analyze", "Scan again or open Custom Clean for details", Health.Unknown);
+                _junk.Update(Loc.T("CouldnTAnalyze"), Loc.T("ScanAgainOrOpenCustomCleanFor"), Health.Unknown);
                 throw;
             }
         }
@@ -196,39 +202,37 @@ namespace OpenSweep.Pages
             var completed = _junkItems.Where(i => i.HasResult).ToList();
             var found = completed.Where(i => i.Bytes > 0).ToList();
             long bytes = found.Sum(i => i.Bytes), files = found.Sum(i => i.Files);
-            bool incomplete = completed.Count != _junkItems.Count || completed.Any(i =>
-                (i.Status ?? "").StartsWith("Error:", StringComparison.Ordinal) ||
-                (i.Status ?? "").StartsWith("Skipped:", StringComparison.Ordinal));
+            bool incomplete = completed.Count != _junkItems.Count || completed.Any(i => i.HasWarning);
             _junk.Update(Fmt.Bytes(bytes),
-                (bytes == 0 ? "No removable files found in the scanned selection."
-                    : $"{Fmt.Count(files, "file")} in {Fmt.Count(found.Count, "selected category")}. Review before removing anything.") +
-                (incomplete ? " Some categories could not be checked." : " Cached files alone do not mean your PC is unhealthy."),
+                (bytes == 0 ? Loc.T("NoRemovableFilesFoundInTheScanned")
+                    : Loc.F("InReviewBeforeRemovingAnything", Fmt.Count(files, "file"), Fmt.Count(found.Count, "selected category"))) +
+                (incomplete ? Loc.T("SomeCategoriesCouldNotBeChecked") : Loc.T("CachedFilesAloneDoNotMeanYour")),
                 incomplete ? Health.Unknown : Health.Info);
         }
 
         async Task ScanStartupAsync(CancellationToken token)
         {
-            _startup.Update("Reading…", "", Health.Unknown);
+            _startup.Update(Loc.T("Reading"), "", Health.Unknown);
             try
             {
                 var result = await Task.Run(() => StartupManager.LoadDetailed());
                 token.ThrowIfCancellationRequested();
                 int enabled = result.Entries.Count(x => x.State == StartupState.Enabled);
                 int unknown = result.Entries.Count(x => x.State == StartupState.Unknown);
-                string detail = $"{Fmt.Count(result.Entries.Count, "entry")} listed. Review apps you do not need at sign-in; the count alone does not measure startup performance.";
-                if (unknown > 0) detail += $" {Fmt.Count(unknown, "entry")} with unknown enabled state.";
-                if (!result.IsComplete) detail += " Some startup locations could not be read. Open Startup for details.";
-                _startup.Update($"{enabled} enabled", detail, result.IsComplete && unknown == 0 ? Health.Info : Health.Unknown);
+                string detail = Loc.F("ListedReviewAppsYouDoNotNeed", Fmt.Count(result.Entries.Count, "entry"));
+                if (unknown > 0) detail += Loc.F("WithUnknownEnabledState", Fmt.Count(unknown, "entry"));
+                if (!result.IsComplete) detail += Loc.T("SomeStartupLocationsCouldNotBeRead");
+                _startup.Update(Loc.F("Enabled2", enabled), detail, result.IsComplete && unknown == 0 ? Health.Info : Health.Unknown);
                 ScanProgress.Value = 100;
             }
             catch (OperationCanceledException)
             {
-                _startup.Update("Cancelled", "Scan again to read startup entries", Health.Unknown);
+                _startup.Update(Loc.T("Cancelled"), Loc.T("ScanAgainToReadStartupEntries"), Health.Unknown);
                 throw;
             }
             catch
             {
-                _startup.Update("Unavailable", "Open Startup for details", Health.Unknown);
+                _startup.Update(Loc.T("Unavailable"), Loc.T("OpenStartupForDetails"), Health.Unknown);
                 throw;
             }
         }
@@ -241,14 +245,14 @@ namespace OpenSweep.Pages
                 long free = d.AvailableFreeSpace, total = d.TotalSize;
                 if (total <= 0 || free < 0 || free > total)
                 {
-                    _disk.Update("Unknown", "Windows did not report a usable capacity for the system drive", Health.Unknown);
+                    _disk.Update(Loc.T("Unknown"), Loc.T("WindowsDidNotReportAUsableCapacity"), Health.Unknown);
                     return;
                 }
                 double pct = free * 100.0 / total;
-                _disk.Update(Fmt.Bytes(free) + " free", $"of {Fmt.Bytes(total)} on drive {d.Name.TrimEnd('\\')} ({pct:0}% free)",
+                _disk.Update(Fmt.Bytes(free) + Loc.T("Free"), Loc.F("OfOnDriveFree", Fmt.Bytes(total), d.Name.TrimEnd('\\'), pct),
                     free < 1024L * 1024 * 1024 && pct < 10 ? Health.Bad : pct < 10 ? Health.Warn : Health.Info);
             }
-            catch (Exception ex) { _disk.Update("Unknown", ex.Message, Health.Unknown); }
+            catch (Exception ex) { _disk.Update(Loc.T("Unknown"), ex.Message, Health.Unknown); }
         }
 
         // ---- Update checks (run alongside the scan; Windows Update can take minutes) ----
@@ -285,32 +289,32 @@ namespace OpenSweep.Pages
         {
             var st = AppState.Instance;
             if (!Winget.IsAvailable)
-                _apps.Update("Unavailable", "Install App Installer from the Microsoft Store to enable app updates", Health.Unknown);
+                _apps.Update(Loc.T("Unavailable"), Loc.T("InstallAppInstallerFromTheMicrosoftStore"), Health.Unknown);
             else if (_appsChecking)
-                _apps.Update("Checking…", "Asking Windows Package Manager for newer versions", Health.Unknown);
+                _apps.Update(Loc.T("Checking"), Loc.T("AskingWindowsPackageManagerForNewerVersions"), Health.Unknown);
             else if (!st.AppUpdatesChecked)
-                _apps.Update(_appsTried ? "Couldn't check" : "Not checked",
-                    _appsTried ? "Open Software Updater for details" : "Click Scan PC", Health.Unknown);
+                _apps.Update(_appsTried ? Loc.T("CouldnTCheck") : Loc.T("NotChecked"),
+                    _appsTried ? Loc.T("OpenSoftwareUpdaterForDetails") : Loc.T("ClickScanPC"), Health.Unknown);
             else
             {
-                int n = st.AppUpdates.Count(a => !(a.Status ?? "").StartsWith("Updated"));
-                _apps.Update(n == 0 ? "No listed updates" : Fmt.Count(n, "update") + " listed",
-                    n == 0 ? "The last Windows Package Manager check listed no available updates" : "Last check results. Choose what to update on the Software Updater page",
+                int n = st.AppUpdates.Count(a => !a.IsUpdated);
+                _apps.Update(n == 0 ? Loc.T("NoListedUpdates") : Fmt.Count(n, "update") + Loc.T("Listed"),
+                    n == 0 ? Loc.T("TheLastWindowsPackageManagerCheckListed") : Loc.T("LastCheckResultsChooseWhatToUpdate"),
                     n == 0 ? Health.Good : Health.Info);
             }
 
             if (_winChecking)
-                _windows.Update("Checking…", "Windows Update is searching – this can take a few minutes", Health.Unknown);
+                _windows.Update(Loc.T("Checking"), Loc.T("WindowsUpdateIsSearchingThisCanTake"), Health.Unknown);
             else if (!st.WinUpdatesChecked)
-                _windows.Update(_winTried ? "Couldn't check" : "Not checked",
-                    _winTried ? "Open Windows Update for details" : "Click Scan PC", Health.Unknown);
+                _windows.Update(_winTried ? Loc.T("CouldnTCheck") : Loc.T("NotChecked"),
+                    _winTried ? Loc.T("OpenWindowsUpdateForDetails") : Loc.T("ClickScanPC"), Health.Unknown);
             else
             {
-                var pending = st.WinUpdates.Where(u => !(u.Status ?? "").StartsWith("Installed")).ToList();
+                var pending = st.WinUpdates.Where(u => !u.IsInstalled).ToList();
                 int important = pending.Count(u => !u.IsOptional), optional = pending.Count - important;
-                _windows.Update(important == 0 ? "No important updates listed" : Fmt.Count(important, "update") + " listed",
-                    (important == 0 ? "The last check listed no important updates" : "Last check results. Review them on the Windows Update page") +
-                    (optional > 0 ? $" · {optional} optional" : ""),
+                _windows.Update(important == 0 ? Loc.T("NoImportantUpdatesListed") : Fmt.Count(important, "update") + Loc.T("Listed"),
+                    (important == 0 ? Loc.T("TheLastCheckListedNoImportantUpdates") : Loc.T("LastCheckResultsReviewThemOnThe")) +
+                    (optional > 0 ? Loc.F("Optional", optional) : ""),
                     important == 0 ? Health.Good : Health.Info);
             }
         }
@@ -320,18 +324,18 @@ namespace OpenSweep.Pages
             int incomplete = Cards.Count(c => c.State == Health.Unknown);
             bool pending = _appsChecking || _winChecking;
             if (_disk.State == Health.Warn || _disk.State == Health.Bad)
-                SetHeader(_disk.State, "\uEDA2", "System drive space is running low",
-                    "Review the disk-space card and cleanup preview before choosing what to remove. " +
-                    (pending ? "Update checks are still running." : incomplete > 0 ? "Some checks could not be completed; see their cards." : "Available updates are listed separately."));
+                SetHeader(_disk.State, "\uEDA2", Loc.T("SystemDriveSpaceIsRunningLow"),
+                    Loc.T("ReviewTheDiskSpaceCardAndCleanup") +
+                    (pending ? Loc.T("UpdateChecksAreStillRunning") : incomplete > 0 ? Loc.T("SomeChecksCouldNotBeCompletedSee") : Loc.T("AvailableUpdatesAreListedSeparately")));
             else if (pending)
-                SetHeader(Health.Info, "\uE95E", "Local scan complete; updates are still checking",
-                    "Review the available cleanup and startup information below. Update cards will refresh when their checks finish.");
+                SetHeader(Health.Info, "\uE95E", Loc.T("LocalScanCompleteUpdatesAreStillChecking"),
+                    Loc.T("ReviewTheAvailableCleanupAndStartupInformation"));
             else if (incomplete > 0)
-                SetHeader(Health.Unknown, "\uE95E", "Review the available results",
-                    "Some checks were unavailable or not selected. Their cards show the available information and any follow-up needed.");
+                SetHeader(Health.Unknown, "\uE95E", Loc.T("ReviewTheAvailableResults"),
+                    Loc.T("SomeChecksWereUnavailableOrNotSelected"));
             else
-                SetHeader(Health.Info, "\uE95E", "Maintenance information is ready",
-                    "Review your cleanup selection, available updates, startup entries, and disk space below. Nothing was changed by this scan.");
+                SetHeader(Health.Info, "\uE95E", Loc.T("MaintenanceInformationIsReady"),
+                    Loc.T("ReviewYourCleanupSelectionAvailableUpdatesStartup"));
         }
 
         async void ReviewCleanup_Click(object sender, RoutedEventArgs e) => await ReviewCleanupAsync();
@@ -350,7 +354,7 @@ namespace OpenSweep.Pages
         {
             _cts?.Cancel();
             CancelButton.IsEnabled = false;
-            CurrentText.Text = "Stopping local scan…";
+            CurrentText.Text = Loc.T("StoppingLocalScan");
         }
 
         async void CardLink_Click(object sender, RoutedEventArgs e)

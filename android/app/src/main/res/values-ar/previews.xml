@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">معاينة الملف</string>
+    <string name="preview_unavailable">تغيّر هذا الملف أو تعذّرت معاينته. أعِد الفحص لتحديث النتائج.</string>
+    <string name="preview_no_app">لا يوجد تطبيق لمعاينة هذا الملف.</string>
+    <string name="preview_unsupported">المعاينة متاحة للصور والفيديوهات والصوتيات وملفات PDF والملفات النصية.</string>
+    <string name="preview_open_with">فتح المعاينة باستخدام</string>
+</resources>

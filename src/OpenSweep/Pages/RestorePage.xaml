@@ -5,9 +5,9 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="28,24,28,28">
             <StackPanel Margin="0,0,0,24">
-                <TextBlock Style="{StaticResource H1}" Text="System restore"/>
+                <TextBlock Style="{StaticResource H1}" Text="{StaticResource Strings.SystemRestore}"/>
                 <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0"
-                           Text="Create a restore point before making changes, or return to a previous Windows or registry state."/>
+                           Text="{StaticResource Strings.CreateARestorePointBeforeMakingChanges}"/>
             </StackPanel>
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,20">
@@ -17,42 +17,42 @@
                             <TextBlock Text="&#xE777;" Style="{StaticResource Glyph}" FontSize="19" Foreground="{DynamicResource AccentDark}" HorizontalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Windows restore points" Style="{StaticResource H2}"/>
-                            <TextBlock Style="{StaticResource Sub}" Text="A recovery checkpoint for your system." Margin="0,4,0,0"/>
+                            <TextBlock Text="{StaticResource Strings.WindowsRestorePoints}" Style="{StaticResource H2}"/>
+                            <TextBlock Style="{StaticResource Sub}" Text="{StaticResource Strings.ARecoveryCheckpointForYourSystem}" Margin="0,4,0,0"/>
                         </StackPanel>
                     </DockPanel>
                     <Border x:Name="AdminNote" Style="{StaticResource InfoBanner}" Margin="0,0,0,18">
                         <StackPanel>
-                            <TextBlock TextWrapping="Wrap" Text="Administrator access is required to list and create restore points."/>
-                            <Button Style="{StaticResource LinkButton}" Content="Restart as administrator" Click="Elevate_Click"
+                            <TextBlock TextWrapping="Wrap" Text="{StaticResource Strings.AdministratorAccessIsRequiredToListAnd}"/>
+                            <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.RestartAsAdministrator}" Click="Elevate_Click"
                                     HorizontalAlignment="Left" Margin="0,6,0,0"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="Restore point description" FontWeight="Normal" Margin="0,0,0,8"/>
+                    <TextBlock Text="{StaticResource Strings.RestorePointDescription}" FontWeight="Normal" Margin="0,0,0,8"/>
                     <Grid Margin="0,0,0,16">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <TextBox x:Name="DescriptionBox" Margin="0,0,12,0" MaxLength="200" VerticalContentAlignment="Center"
-                                 AutomationProperties.Name="Restore point description" ToolTip="Description of the new restore point"/>
-                        <Button x:Name="CreateButton" Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="Create restore point"
+                                 AutomationProperties.Name="{StaticResource Strings.RestorePointDescription}" ToolTip="{StaticResource Strings.DescriptionOfTheNewRestorePoint}"/>
+                        <Button x:Name="CreateButton" Grid.Column="1" Style="{StaticResource PrimaryButton}" Content="{StaticResource Strings.CreateRestorePoint}"
                                 Click="Create_Click" Margin="0"/>
                     </Grid>
                     <ProgressBar x:Name="CreateProgress" IsIndeterminate="True" Margin="0,0,0,16" Visibility="Collapsed"/>
-                    <DataGrid x:Name="PointsGrid" Height="200" AutomationProperties.Name="Windows restore points">
+                    <DataGrid x:Name="PointsGrid" Height="200" AutomationProperties.Name="{StaticResource Strings.WindowsRestorePoints}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Created" Binding="{Binding Created, StringFormat=g}" SortMemberPath="Created" Width="150"/>
-                            <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
-                            <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="130"/>
-                            <DataGridTextColumn Header="No." Binding="{Binding Sequence}" Width="56"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Created}" Binding="{Binding Created, StringFormat=g}" SortMemberPath="Created" Width="150"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Description}" Binding="{Binding Description}" Width="*"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Type}" Binding="{Binding Type}" Width="130"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.No}" Binding="{Binding Sequence}" Width="56"/>
                         </DataGrid.Columns>
                     </DataGrid>
                     <TextBlock x:Name="PointsText" Style="{StaticResource Sub}" Margin="0,12,0,0"/>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,18,0,0" Padding="0,12,0,0">
                         <WrapPanel>
-                            <Button Style="{StaticResource LinkButton}" Content="Open System Restore…" Click="OpenRestore_Click" Margin="0,0,20,4"/>
-                            <Button Style="{StaticResource LinkButton}" Content="System Protection settings…" Click="Protection_Click" Margin="0,0,0,4"/>
+                            <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.OpenSystemRestore}" Click="OpenRestore_Click" Margin="0,0,20,4"/>
+                            <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SystemProtectionSettings}" Click="Protection_Click" Margin="0,0,0,4"/>
                         </WrapPanel>
                     </Border>
                 </StackPanel>
@@ -65,22 +65,22 @@
                             <TextBlock Text="&#xE8A7;" Style="{StaticResource Glyph}" FontSize="19" Foreground="{DynamicResource AccentDark}" HorizontalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Registry backups" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{StaticResource Strings.RegistryBackups}" Style="{StaticResource H2}"/>
                             <TextBlock x:Name="BackupsText" Style="{StaticResource Sub}" Margin="0,4,0,0"/>
                         </StackPanel>
                     </DockPanel>
                     <DataGrid x:Name="BackupsGrid" Height="200" SelectionMode="Single" MouseDoubleClick="ViewBackup_Click"
-                              AutomationProperties.Name="Registry backups">
+                              AutomationProperties.Name="{StaticResource Strings.RegistryBackups}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Created" Binding="{Binding Created, StringFormat=g}" SortMemberPath="Created" Width="150"/>
-                            <DataGridTextColumn Header="Backup file" Binding="{Binding Name}" Width="*"/>
-                            <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" SortMemberPath="Bytes" Width="90"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Created}" Binding="{Binding Created, StringFormat=g}" SortMemberPath="Created" Width="150"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.BackupFile}" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Size}" Binding="{Binding SizeText}" SortMemberPath="Bytes" Width="90"/>
                         </DataGrid.Columns>
                     </DataGrid>
                     <WrapPanel Margin="0,16,0,0">
-                        <Button Style="{StaticResource PrimaryButton}" Content="Restore selected backup…" Click="RestoreBackup_Click" Margin="0,0,10,8"/>
-                        <Button Content="View" Click="ViewBackup_Click" Margin="0,0,10,8"/>
-                        <Button Content="Open backup folder" Click="OpenBackups_Click" Margin="0,0,0,8"/>
+                        <Button Style="{StaticResource PrimaryButton}" Content="{StaticResource Strings.RestoreSelectedBackup}" Click="RestoreBackup_Click" Margin="0,0,10,8"/>
+                        <Button Content="{StaticResource Strings.View}" Click="ViewBackup_Click" Margin="0,0,10,8"/>
+                        <Button Content="{StaticResource Strings.OpenBackupFolder}" Click="OpenBackups_Click" Margin="0,0,0,8"/>
                     </WrapPanel>
                 </StackPanel>
             </Border>

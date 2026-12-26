@@ -6,6 +6,7 @@ import android.app.Instrumentation;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -64,6 +65,7 @@ public final class CleanupRegressionRunner extends Instrumentation {
             accessibility.flags |= AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS;
             getUiAutomation().setServiceInfo(accessibility);
             require(app.getPackageName().endsWith(".debug"), "debug-only test target");
+            testLanguageSelection();
             if (stage.equals("legacy")) {
                 require(!MediaTrash.supported(), "legacy Android without system media trash");
                 require(app.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
@@ -89,6 +91,37 @@ public final class CleanupRegressionRunner extends Instrumentation {
             progress.putString("stack", android.util.Log.getStackTraceString(failure));
             sendStatus(-2, progress);
             finish(Activity.RESULT_CANCELED, result);
+        }
+    }
+
+    private void testLanguageSelection() {
+        SharedPreferences languageFixture = app.getSharedPreferences("language_regression_fixture", Context.MODE_PRIVATE);
+        Context preferences = new ContextWrapper(app) {
+            @Override public SharedPreferences getSharedPreferences(String name, int mode) {
+                return languageFixture;
+            }
+        };
+        String originalTitle = app.getString(R.string.language);
+        try {
+            AppLanguage.SIMPLIFIED_CHINESE.save(preferences);
+            Context chinese = AppLanguage.current(preferences).applyTo(app);
+            require("设备".equals(chinese.getString(R.string.device)), "saved Chinese preference resolves Chinese strings");
+            String notification = chinese.getResources().getQuantityString(R.plurals.scan_notification_files, 2, 2);
+            require(notification.contains("2") && notification.contains("文件"), "Chinese notification formats its file count");
+            AppLanguage.TRADITIONAL_CHINESE.save(preferences);
+            Context traditional = AppLanguage.current(preferences).applyTo(app);
+            require("語言".equals(traditional.getString(R.string.language)), "Traditional Chinese resources");
+            Context arabic = AppLanguage.ARABIC.applyTo(app);
+            require(arabic.getResources().getConfiguration().getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL,
+                    "Arabic layout direction");
+            AppLanguage.ENGLISH.save(preferences);
+            Context english = AppLanguage.current(preferences).applyTo(app);
+            require("Device".equals(english.getString(R.string.device)), "explicit English resolves default strings");
+            AppLanguage.SYSTEM.save(preferences);
+            require(AppLanguage.current(preferences).applyTo(app) == app && originalTitle.equals(app.getString(R.string.language)),
+                    "following the system restores the unmodified application context");
+        } finally {
+            languageFixture.edit().clear().apply();
         }
     }
 

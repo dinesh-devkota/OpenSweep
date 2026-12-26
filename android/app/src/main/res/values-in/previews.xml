@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Pratinjau file</string>
+    <string name="preview_unavailable">File ini berubah atau pratinjau tidak tersedia. Pindai lagi untuk memperbarui hasil.</string>
+    <string name="preview_no_app">Tidak ada aplikasi untuk melihat pratinjau file ini.</string>
+    <string name="preview_unsupported">Pratinjau tersedia untuk foto, video, audio, PDF, dan file teks.</string>
+    <string name="preview_open_with">Buka pratinjau dengan</string>
+</resources>

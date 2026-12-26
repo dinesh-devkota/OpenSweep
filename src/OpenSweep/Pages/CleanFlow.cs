@@ -23,12 +23,8 @@ namespace OpenSweep.Pages
             if (!AppSettings.Current.CloseAppsAutomatically)
             {
                 var answer = Ui.Show(
-                    $"These programs are open: {string.Join(", ", apps)}.\n" +
-                    "Their files are locked while they run, so they can't be cleaned properly.\n\n" +
-                    "Yes – close them now (save your work first) and clean\n" +
-                    "No – skip their items this time\n" +
-                    "Cancel – don't clean",
-                    MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, "Programs are running");
+                    Loc.F("TheseProgramsAreOpenTheirFilesAre", string.Join(", ", apps)),
+                    MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, Loc.T("ProgramsAreRunning"));
                 if (answer == MessageBoxResult.Cancel) return null;
                 if (answer == MessageBoxResult.No) return items.Except(running).ToList();
             }

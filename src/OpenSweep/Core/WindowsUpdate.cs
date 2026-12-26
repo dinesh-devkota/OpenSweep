@@ -20,6 +20,7 @@ namespace OpenSweep.Core
         bool _checked = true;
         public bool IsChecked { get => _checked; set => Set(ref _checked, value); }
 
+        public bool IsInstalled { get; internal set; }
         string _status = "";
         public string Status { get => _status; set => Set(ref _status, value); }
     }
@@ -48,7 +49,7 @@ namespace OpenSweep.Core
             ct.ThrowIfCancellationRequested();
             // A partial or failed search must not become a misleading "Windows is up to date" result.
             if ((int)result.ResultCode != 2)
-                throw new InvalidOperationException("Windows Update did not complete the search successfully. Please try again.");
+                throw new InvalidOperationException(Loc.T("WindowsUpdateDidNotCompleteTheSearch"));
             var list = new List<WinUpdate>();
             foreach (dynamic u in result.Updates)
             {
@@ -64,7 +65,7 @@ namespace OpenSweep.Core
                 {
                     Title = (string)u.Title,
                     Kb = string.Join(", ", kbs),
-                    Category = driver ? "Driver" : category ?? "Update",
+                    Category = driver ? Loc.T("Driver") : category ?? Loc.T("Update"),
                     Size = Convert.ToInt64(u.MaxDownloadSize),
                     IsDriver = driver,
                     IsOptional = optional,
@@ -81,7 +82,7 @@ namespace OpenSweep.Core
             bool reboot = false;
             foreach (var w in updates)
             {
-                if (ct.IsCancellationRequested) { w.Status = "Cancelled"; continue; }
+                if (ct.IsCancellationRequested) { w.Status = Loc.T("Cancelled"); continue; }
                 try
                 {
                     dynamic u = w.Com;
@@ -90,36 +91,37 @@ namespace OpenSweep.Core
                     coll.Add(u);
                     if (!(bool)u.IsDownloaded)
                     {
-                        w.Status = "Downloading…";
+                        w.Status = Loc.T("Downloading");
                         dynamic downloader = Session().CreateUpdateDownloader();
                         downloader.Updates = coll;
                         dynamic dr = downloader.Download();
                         // Download() is synchronous: honor a request made while it was running
                         // before beginning any installation. Keep earlier reboot requirements.
-                        if (ct.IsCancellationRequested) { w.Status = "Cancelled"; continue; }
+                        if (ct.IsCancellationRequested) { w.Status = Loc.T("Cancelled"); continue; }
                         dynamic downloadResult = dr.GetUpdateResult(0);
                         if ((int)downloadResult.ResultCode != 2 || !(bool)u.IsDownloaded)
                         {
-                            w.Status = $"Download failed (0x{(int)downloadResult.HResult:X8})";
+                            w.Status = Loc.F("DownloadFailed0x", (int)downloadResult.HResult);
                             Log.Write($"Windows Update '{w.Title}': {w.Status}");
                             continue;
                         }
                     }
-                    w.Status = "Installing…";
+                    w.Status = Loc.T("Installing");
                     dynamic installer = Session().CreateUpdateInstaller();
                     installer.Updates = coll;
-                    if (ct.IsCancellationRequested) { w.Status = "Cancelled"; continue; }
+                    if (ct.IsCancellationRequested) { w.Status = Loc.T("Cancelled"); continue; }
                     dynamic ir = installer.Install();
                     // The aggregate result can be SucceededWithErrors. Check this update's own result.
                     dynamic updateResult = ir.GetUpdateResult(0);
                     int rc = (int)updateResult.ResultCode;
                     bool needs = (bool)ir.RebootRequired;
                     reboot |= needs;
-                    w.Status = rc == 2 ? (needs ? "Installed – restart required" : "Installed")
-                        : $"Failed (0x{(int)updateResult.HResult:X8})";
+                    w.IsInstalled = rc == 2;
+                    w.Status = w.IsInstalled ? (needs ? Loc.T("InstalledRestartRequired") : Loc.T("Installed"))
+                        : Loc.F("Failed0x", (int)updateResult.HResult);
                 }
-                catch (COMException ex) { w.Status = "Failed: " + Describe(ex.HResult); }
-                catch (Exception ex) { w.Status = "Failed: " + ex.Message; }
+                catch (COMException ex) { w.Status = Loc.F("Failed2", Describe(ex.HResult)); }
+                catch (Exception ex) { w.Status = Loc.F("Failed2", ex.Message); }
                 Log.Write($"Windows Update '{w.Title}': {w.Status}");
             }
             return reboot;
@@ -129,12 +131,12 @@ namespace OpenSweep.Core
         {
             switch ((uint)hr)
             {
-                case 0x80240044: return "administrator rights are required";
-                case 0x8024402C: case 0x80072EE7: case 0x80072EFD: return "cannot reach the update server (check network/proxy)";
-                case 0x80240016: return "another installation is in progress";
-                case 0x8024001E: return "the Windows Update service is shutting down";
-                case 0x80070422: return "the Windows Update service is disabled";
-                default: return $"error 0x{hr:X8}";
+                case 0x80240044: return Loc.T("AdministratorRightsAreRequired");
+                case 0x8024402C: case 0x80072EE7: case 0x80072EFD: return Loc.T("CannotReachTheUpdateServerCheckNetwork");
+                case 0x80240016: return Loc.T("AnotherInstallationIsInProgress");
+                case 0x8024001E: return Loc.T("TheWindowsUpdateServiceIsShuttingDown");
+                case 0x80070422: return Loc.T("TheWindowsUpdateServiceIsDisabled");
+                default: return Loc.F("Error0x", hr);
             }
         }
 

@@ -1,0 +1,8 @@
+<resources>
+    <string name="scan_notification_channel">Speicher prüfen</string>
+    <string name="scan_notification_title">Dateien zur Prüfung bereit</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">%d temporäre Datei oder Metadatendatei gefunden. Tippe für einen neuen Scan.</item>
+        <item quantity="other">%d temporäre Dateien oder Metadatendateien gefunden. Tippe für einen neuen Scan.</item>
+    </plurals>
+</resources>

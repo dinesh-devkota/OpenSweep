@@ -1,0 +1,165 @@
+<resources>
+    <string name="app_name">OpenSweep</string>
+    <string name="storage">Speicher</string>
+    <string name="apps">Apps</string>
+    <string name="device">Gerät</string>
+    <string name="storage_title">Smartphone aufräumen</string>
+    <string name="storage_free">Interner Speicher: %1$s von %2$s verfügbar</string>
+    <string name="storage_unavailable">Speicherinformationen sind nicht verfügbar.</string>
+    <string name="storage_scope">Durchsuche den gemeinsamen internen Speicher und zugängliche SD-Karten. Android schützt private App-Daten und Systemdateien.</string>
+    <string name="junk">Temporäre Dateien</string>
+    <string name="junk_description">.tmp-Dateien, Thumbs.db und .DS_Store im gemeinsamen Speicher prüfen.</string>
+    <string name="clear_shared_cache">Gemeinsame App-Caches leeren</string>
+    <string name="shared_cache_description">Android kann externe App-Caches im gemeinsamen Speicher leeren und bittet dich um Bestätigung. Private Caches verwaltest du unter „Apps“.</string>
+    <string name="shared_cache_cleared">Gemeinsame App-Caches geleert.</string>
+    <string name="shared_cache_failed">Android konnte die gemeinsamen App-Caches nicht leeren. Versuche es erneut oder verwalte einzelne Caches unter „Apps“.</string>
+    <string name="manage_app_caches">App-Caches verwalten</string>
+    <string name="manual_cache_description">Öffne unter „Apps“ für jede App die Cache-Einstellungen von Android.</string>
+    <string name="cache_access_body">Android benötigt Dateizugriff, um das Leeren externer App-Caches anzubieten. Erlaube den Zugriff auf der nächsten Seite und bestätige die Bereinigung im Android-Dialog.</string>
+    <string name="large">Große Dateien</string>
+    <string name="large_description">Dateien ab 100 MiB finden und zum Löschen auswählen.</string>
+    <string name="duplicates">Duplikate</string>
+    <string name="duplicates_description">Identische Fotos, Videos und andere Dateien im gemeinsamen Speicher finden. Wähle zusätzliche Kopien aus und behalte je Gruppe eine.</string>
+    <string name="access_title">Vollzugriff auf gemeinsamen Speicher</string>
+    <string name="access_body">Erlaube OpenSweep auf der nächsten Android-Seite, alle gemeinsamen Dateien zu verwalten. Dazu gehören Fotos, Videos, Downloads, Dokumente, geteilte App-Medien und zugängliche SD-Karten. Private App-Daten und Systemdateien bleiben geschützt. Erst nach deiner Bestätigung wird etwas gelöscht.</string>
+    <string name="allow_access">Weiter</string>
+    <string name="access_denied">Dateizugriff nicht gewährt. Wiederhole die Aktion, um ihn zu erlauben.</string>
+    <string name="settings_unavailable">Diese Android-Einstellung ist nicht verfügbar.</string>
+    <string name="scan_again">Erneut scannen</string>
+    <string name="scanning">Speicher wird durchsucht…</string>
+    <string name="scanning_body">Gemeinsamer Speicher und zugängliche SD-Karten werden geprüft. Du kannst den Scan abbrechen.</string>
+    <string name="hashing_body">Dateiinhalte werden verglichen. Bei großen Sammlungen kann das einige Minuten dauern.</string>
+    <string name="cancel_scan">Scan abbrechen</string>
+    <string name="scan_canceled">Scan abgebrochen</string>
+    <string name="scan_canceled_body">Starte den Scan erneut, wenn du bereit bist.</string>
+    <string name="select_all">Alle auswählen</string>
+    <string name="clear_selection">Auswahl aufheben</string>
+    <string name="delete_selected">Ausgewählte Dateien löschen</string>
+    <string name="review_body">%1$s gefunden. Wähle die zu löschenden Dateien aus.</string>
+    <string name="duplicate_review">Insgesamt %1$s in Duplikatgruppen, einschließlich geschützter Kopien. Wähle zusätzliche Kopien aus, um den möglichen Speichergewinn zu sehen.</string>
+    <string name="no_matches">Keine Treffer</string>
+    <string name="no_matches_body">An den von Android freigegebenen Orten wurden keine passenden Dateien gefunden.</string>
+    <plurals name="skipped_folders">
+        <item quantity="one">%1$d Speicherort konnte nicht vollständig durchsucht werden.</item>
+        <item quantity="other">%1$d Speicherorte konnten nicht vollständig durchsucht werden.</item>
+    </plurals>
+    <plurals name="skipped_files">
+        <item quantity="one">%1$d Datei konnte nicht vollständig geprüft werden.</item>
+        <item quantity="other">%1$d Dateien konnten nicht vollständig geprüft werden.</item>
+    </plurals>
+    <string name="size_unknown">Größe unbekannt</string>
+    <string name="keeper">Diese Kopie bleibt erhalten</string>
+    <string name="duplicate_group">Gruppe %1$d</string>
+    <string name="confirm_title">Ausgewählte Dateien löschen?</string>
+    <string name="confirm_body">%1$s dauerhaft aus dem gemeinsamen Speicher löschen? Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="deleting">Dateien werden gelöscht…</string>
+    <plurals name="deleting_body">
+        <item quantity="one">%1$d von %2$d Datei verarbeitet.</item>
+        <item quantity="other">%1$d von %2$d Dateien verarbeitet.</item>
+    </plurals>
+    <string name="done">Bereinigung abgeschlossen</string>
+    <string name="partial">Ergebnis der Bereinigung</string>
+    <plurals name="removed">
+        <item quantity="one">%1$d von %2$d ausgewählten Datei gelöscht.</item>
+        <item quantity="other">%1$d von %2$d ausgewählten Dateien gelöscht.</item>
+    </plurals>
+    <string name="space_reclaimed">%1$s entfernt.</string>
+    <string name="delete_skipped">Einige Dateien wurden geändert oder konnten nicht gelöscht werden. Prüfe den Speicher mit einem neuen Scan.</string>
+    <string name="unavailable">Speicher nicht verfügbar</string>
+    <string name="unavailable_body">Gemeinsamer Speicher konnte nicht gelesen werden. Prüfe den Dateizugriff und versuche es erneut.</string>
+    <plurals name="matches">
+        <item quantity="one">%1$d Datei gefunden</item>
+        <item quantity="other">%1$d Dateien gefunden</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="one">%1$d Datei löschen</item>
+        <item quantity="other">%1$d Dateien löschen</item>
+    </plurals>
+    <plurals name="select_summary">
+        <item quantity="one">%1$d Datei ausgewählt · %2$s</item>
+        <item quantity="other">%1$d Dateien ausgewählt · %2$s</item>
+    </plurals>
+    <string name="apps_title">Installierte Apps</string>
+    <string name="apps_loading">Installierte Apps werden geladen…</string>
+    <string name="apps_body">Tippe auf eine App, um nach Updates zu suchen oder sie zu deinstallieren. Zum Leeren des Caches wähle „App-Info und Cache“ und dann in Android „Speicher und Cache → Cache leeren“.</string>
+    <string name="apps_empty">Keine passenden Apps.</string>
+    <string name="apps_error">Apps konnten nicht geladen werden. Öffne diesen Tab erneut.</string>
+    <string name="search_apps">Apps suchen</string>
+    <string name="show_system">System-Apps einbeziehen</string>
+    <string name="usage_details">Nutzungsdetails aktivieren</string>
+    <string name="usage_title">Nutzung und Speicher</string>
+    <string name="usage_body">Mit Zugriff auf Nutzungsdaten zeigt die Liste den Speicherverbrauch und die letzte Nutzung der Apps. Du kannst ihn in den Einstellungen erlauben.</string>
+    <string name="app_info">App-Info und Cache</string>
+    <string name="uninstall">Deinstallieren</string>
+    <string name="app_update">Nach Updates suchen</string>
+    <string name="app_apk">APK %1$s</string>
+    <string name="app_storage">App %1$s · Daten %2$s · Cache %3$s</string>
+    <string name="app_recent">Zuletzt genutzt: %1$s</string>
+    <string name="app_not_observed">Letzte Nutzung unbekannt</string>
+    <string name="system_app">System-App</string>
+    <string name="device_title">Gerätewartung</string>
+    <string name="device_body">Verwalte Speicher, Akku, Sicherheit und Updates in Android.</string>
+    <string name="storage_settings">Speichereinstellungen</string>
+    <string name="battery_settings">Akkueinstellungen</string>
+    <string name="security_settings">Sicherheitseinstellungen</string>
+    <string name="update_settings">Systemupdates</string>
+    <string name="appearance">Darstellung</string>
+    <string-array name="appearances">
+        <item>System</item>
+        <item>Hell</item>
+        <item>Dunkel</item>
+    </string-array>
+    <string name="daily_scan">Temporäre Dateien täglich prüfen</string>
+    <string name="daily_body">Android scannt beim Laden und benachrichtigt dich, wenn die Ergebnisse vorliegen. Löschen musst du in der App bestätigen.</string>
+    <string name="daily_failed">Täglicher Scan konnte nicht geplant werden.</string>
+    <string name="notification_denied">Erlaube in Android Benachrichtigungen für den täglichen Scan.</string>
+    <string name="access_missing">Speicherzugriff erforderlich</string>
+    <string name="access_enabled">Vollzugriff auf gemeinsamen Speicher aktiviert</string>
+    <string name="access_missing_body">Erlaube in Android den Zugriff auf alle Dateien, um das ganze Smartphone statt nur eines Ordners zu durchsuchen.</string>
+    <string name="access_missing_legacy">Erlaube Speicherzugriff, um gemeinsame Dateien auf dem Smartphone und zugänglichen SD-Karten zu durchsuchen.</string>
+    <string name="access_enabled_body">Fotos, Videos, Downloads, Dokumente und geteilte App-Medien können durchsucht werden. Android schützt private App-Daten.</string>
+    <string name="grant_all_files">Zugriff auf alle Dateien erlauben</string>
+    <string name="grant_storage">Speicherzugriff erlauben</string>
+    <string name="review_access">Speicherzugriff prüfen</string>
+    <string name="later">Jetzt nicht</string>
+    <string name="select_extras">Zusätzliche Kopien auswählen</string>
+    <string name="keep_this_copy">Stattdessen diese Kopie behalten</string>
+    <string name="keeper_changed">Die zu behaltende Kopie wurde geändert. Prüfe deine Auswahl.</string>
+    <string name="keeper_failed">Diese Gruppe ist nicht mehr verfügbar. Starte einen neuen Scan.</string>
+    <plurals name="duplicate_summary">
+        <item quantity="one">%1$d zusätzliche Kopie · %2$s entfernbar. Eine Kopie je Gruppe ist geschützt.</item>
+        <item quantity="other">%1$d zusätzliche Kopien · %2$s entfernbar. Eine Kopie je Gruppe ist geschützt.</item>
+    </plurals>
+    <plurals name="duplicate_groups">
+        <item quantity="one">%1$d Duplikatgruppe</item>
+        <item quantity="other">%1$d Duplikatgruppen</item>
+    </plurals>
+    <string name="duplicate_group_details">Gruppe %1$d · %2$d Kopien · %3$s entfernbar</string>
+    <string name="duplicate_confirm">Ausgewählte Zusatzkopien (%1$d, %2$s) dauerhaft löschen? Eine geprüfte Kopie je Gruppe bleibt erhalten. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="scan_details">Scandetails</string>
+    <string name="scan_details_body">%1$d Dateien in %2$d Ordnern geprüft.\n\nDurchsuchter Speicher:\n%3$s\n\nNicht verfügbare Laufwerke: %4$d\nAusgeschlossene oder geschützte Orte: %5$d\nUnvollständig geprüft: %6$d Ordner und %7$d Dateien.\n\nPrivate App-Daten und Systemdateien gehören nicht zum gemeinsamen Speicher.</string>
+    <string name="no_storage_scanned">Kein lesbarer Speicher erfasst</string>
+    <string name="scan_discovering">%1$d Dateien geprüft · %2$d Ordner\n%3$s</string>
+    <string name="scan_comparing">Inhalte werden verglichen · %1$s gelesen\n%2$d Dateien gefunden · %3$s</string>
+    <string name="scan_partial">Einige Orte waren nicht lesbar. Siehe „Scandetails“.</string>
+    <string name="app_version">OpenSweep %1$s</string>
+    <string name="deep_cache_title">Gründlichere App-Cache-Bereinigung</string>
+    <string name="deep_cache_body">Mit optionalem Shizuku-Zugriff kannst du Android bitten, App-Caches zu verkleinern. Android entscheidet, welche Caches gelöscht werden.</string>
+    <string name="deep_setup">Shizuku einrichten</string>
+    <string name="deep_connect">Shizuku autorisieren</string>
+    <string name="deep_setup_guide">Shizuku-Anleitung</string>
+    <string name="deep_not_installed">Shizuku ist nicht installiert.</string>
+    <string name="deep_not_running">Starte zuerst Shizuku und kehre dann zurück.</string>
+    <string name="deep_needs_permission">Shizuku läuft. Deine Zustimmung ist erforderlich.</string>
+    <string name="deep_ready">Shizuku verbunden und autorisiert</string>
+    <string name="deep_busy">Android wird gebeten, App-Caches zu verkleinern…</string>
+    <string name="deep_cache_action">App-Caches mit Shizuku verkleinern</string>
+    <string name="deep_confirm_title">App-Caches verkleinern?</string>
+    <string name="deep_confirm_body">Soll Android geeignete App-Caches auf dem gesamten Gerät löschen? Einzelne Apps können nicht ausgeschlossen werden. Apps laden temporäre Inhalte eventuell erneut herunter.</string>
+    <string name="deep_confirm_action">App-Caches verkleinern</string>
+    <string name="deep_finished">Anfrage abgeschlossen. Freier Speicher: vorher %1$s, danach %2$s. Andere Geräteaktivitäten können den Wert beeinflussen.</string>
+    <string name="deep_timeout">Zeitüberschreitung. Android verarbeitet die Anfrage eventuell noch. Prüfe den freien Speicher vor einem weiteren Versuch.</string>
+    <string name="deep_failed">Anfrage nicht abgeschlossen. Prüfe Shizuku und die Berechtigung und versuche es erneut.</string>
+    <string name="deep_wait">Warte, bis die laufende Bereinigung beendet ist.</string>
+    <string name="deep_open_manager">Shizuku öffnen</string>
+</resources>

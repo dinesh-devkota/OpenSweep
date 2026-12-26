@@ -52,6 +52,7 @@ internal static partial class Program
             await StartupTests();
             await WindowsCareTests();
             await WingetTests();
+            await LanguageTests();
         }
         finally
         {

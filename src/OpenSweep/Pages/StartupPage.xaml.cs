@@ -49,7 +49,7 @@ namespace OpenSweep.Pages
         {
             if (_working) return;
             SetWorking(true);
-            StatusText.Text = "Reading Run keys and startup folders…";
+            StatusText.Text = Loc.T("ReadingRunKeysAndStartupFolders");
             try
             {
                 var result = await Task.Run(() => StartupManager.LoadDetailed());
@@ -64,10 +64,12 @@ namespace OpenSweep.Pages
             {
                 Log.Write("Startup list failed: " + ex);
                 _sourceWarnings.Clear();
-                _sourceWarnings.Add("Refresh failed: " + ex.Message);
+                _sourceWarnings.Add(Loc.F("RefreshFailed", ex.Message));
                 // Retained rows are useful for inspection but must not be mistaken for a current read.
                 foreach (var entry in _items) entry.State = StartupState.Unknown;
-                StatusText.Text = _items.Count > 0 ? "Refresh failed. Previously loaded entries are shown with unknown status." : "Could not read the startup list.";
+                StatusText.Text = _items.Count > 0
+                    ? Loc.T("RefreshFailedPreviouslyLoadedEntriesAreShown")
+                    : Loc.T("CouldNotReadTheStartupList");
             }
             finally
             {
@@ -102,18 +104,19 @@ namespace OpenSweep.Pages
             int enabled = shown.Count(e => e.State == StartupState.Enabled);
             int disabled = shown.Count(e => e.State == StartupState.Disabled);
             int unknown = shown.Count - enabled - disabled;
-            CountText.Text = $"{shown.Count} of {_items.Count} entries · {enabled} enabled · {disabled} disabled" +
-                (unknown > 0 ? $" · {unknown} unknown" : "");
+            CountText.Text = Loc.F("OfEntriesEnabledDisabled",
+                shown.Count, _items.Count, enabled, disabled) +
+                (unknown > 0 ? Loc.F("Unknown2", unknown) : "");
             ExportButton.IsEnabled = !_working && shown.Count > 0;
             EmptyState.Visibility = shown.Count == 0 && !_working ? Visibility.Visible : Visibility.Collapsed;
-            EmptyState.Text = _items.Count > 0 ? "No entries match your search and status filter." :
-                _sourceWarnings.Count > 0 ? "Startup entries could not be read. See the details above." :
-                "No entries were found in the Run keys or startup folders.";
+            EmptyState.Text = _items.Count > 0 ? Loc.T("NoEntriesMatchYourSearchAndStatus") :
+                _sourceWarnings.Count > 0 ? Loc.T("StartupEntriesCouldNotBeReadSee") :
+                Loc.T("NoEntriesWereFoundInTheRun");
         }
 
         static string Explain(Exception ex) =>
             ex is UnauthorizedAccessException || ex is SecurityException
-                ? "access was denied; an all-users item may require restarting OpenSweep as administrator"
+                ? Loc.T("AccessWasDeniedAnAllUsersItem")
                 : ex.Message;
 
         void Toggle_Click(object sender, RoutedEventArgs e)
@@ -130,7 +133,7 @@ namespace OpenSweep.Pages
             catch (Exception ex)
             {
                 cb.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, entry.EnabledState);
-                Ui.Warn($"“{entry.Name}” could not be changed: {Explain(ex)}.");
+                Ui.Warn(Loc.F("CouldNotBeChanged", entry.Name, Explain(ex)));
             }
             finally { _view.Refresh(); SetWorking(false); }
         }
@@ -139,7 +142,7 @@ namespace OpenSweep.Pages
         {
             if (_working) return;
             var selected = Ui.Selected<StartupEntry>(EntriesGrid);
-            if (selected.Count == 0) { Ui.Info("Select one or more entries in the list first."); return; }
+            if (selected.Count == 0) { Ui.Info(Loc.T("SelectOneOrMoreEntriesInThe")); return; }
             var errors = new List<string>();
             SetWorking(true);
             try
@@ -147,11 +150,11 @@ namespace OpenSweep.Pages
                 foreach (var entry in selected.Where(x => x.State == StartupState.Unknown || x.Enabled != enabled))
                 {
                     try { StartupManager.SetEnabled(entry, enabled); }
-                    catch (Exception ex) { errors.Add($"{entry.Name}: {Explain(ex)}"); }
+                    catch (Exception ex) { errors.Add(Loc.F("Text", entry.Name, Explain(ex))); }
                 }
             }
             finally { _view.Refresh(); SetWorking(false); }
-            if (errors.Count > 0) Ui.Warn("Some entries could not be changed:\n\n" + string.Join("\n", errors));
+            if (errors.Count > 0) Ui.Warn(Loc.F("SomeEntriesCouldNotBeChanged", string.Join("\n", errors)));
         }
 
         void Enable_Click(object sender, RoutedEventArgs e) => SetSelected(true);
@@ -161,15 +164,14 @@ namespace OpenSweep.Pages
         {
             if (_working) return;
             var selected = Ui.Selected<StartupEntry>(EntriesGrid);
-            if (selected.Count == 0) { Ui.Info("Select one or more entries in the list first."); return; }
+            if (selected.Count == 0) { Ui.Info(Loc.T("SelectOneOrMoreEntriesInThe")); return; }
             var names = string.Join("\n", selected.Take(10).Select(x => "• " + x.Name)) + (selected.Count > 10 ? "\n…" : "");
-            if (!Ui.ConfirmWarn($"Delete {Fmt.Count(selected.Count, "startup entry", "startup entries")}?\n\n{names}\n\n" +
-                                "The programs stay installed. Registry entries are backed up and shortcuts go to the Recycle Bin. " +
-                                "Disable is usually the safer choice.", "Delete startup entries")) return;
+            if (!Ui.ConfirmWarn(Loc.F("DeleteTheProgramsStayInstalledRegistryEntries",
+                    Fmt.Count(selected.Count, "startup entry", "startup entries"), names), Loc.T("DeleteStartupEntries"))) return;
 
             var errors = new List<string>();
             SetWorking(true);
-            StatusText.Text = "Removing selected startup entries…";
+            StatusText.Text = Loc.T("RemovingSelectedStartupEntries");
             try
             {
                 using (Ui.Busy())
@@ -181,13 +183,13 @@ namespace OpenSweep.Pages
                             await Task.Run(() => StartupManager.Delete(entry));
                             _items.Remove(entry);
                         }
-                        catch (Exception ex) { errors.Add($"{entry.Name}: {Explain(ex)}"); }
+                        catch (Exception ex) { errors.Add(Loc.F("Text", entry.Name, Explain(ex))); }
                     }
                 }
-                StatusText.Text = $"Removed {selected.Count - errors.Count} of {selected.Count} selected entries.";
+                StatusText.Text = Loc.F("RemovedOfSelectedEntries", selected.Count - errors.Count, selected.Count);
             }
             finally { _view.Refresh(); SetWorking(false); }
-            if (errors.Count > 0) Ui.Warn("Some entries could not be deleted:\n\n" + string.Join("\n", errors));
+            if (errors.Count > 0) Ui.Warn(Loc.F("SomeEntriesCouldNotBeDeleted", string.Join("\n", errors)));
         }
 
         void Export_Click(object sender, RoutedEventArgs e)
@@ -198,31 +200,31 @@ namespace OpenSweep.Pages
                 Name = entry.Name, Publisher = entry.Publisher, State = entry.State,
                 Location = entry.Location, Command = entry.Command, FilePath = entry.FilePath,
             }).ToList();
-            if (rows.Count == 0) { Ui.Info("There are no visible entries to export."); return; }
+            if (rows.Count == 0) { Ui.Info(Loc.T("ThereAreNoVisibleEntriesToExport")); return; }
             var dialog = new SaveFileDialog
             {
-                Title = "Export visible startup entries", Filter = "CSV files (*.csv)|*.csv",
+                Title = Loc.T("ExportVisibleStartupEntries"), Filter = Loc.T("CSVFilesCsvCsv"),
                 DefaultExt = ".csv", AddExtension = true, FileName = $"OpenSweep-startup-{DateTime.Now:yyyyMMdd}.csv",
             };
             if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
             try
             {
                 File.WriteAllText(dialog.FileName, StartupReport.Csv(rows), new UTF8Encoding(true));
-                StatusText.Text = $"Exported {Fmt.Count(rows.Count, "visible entry", "visible entries")}.";
+                StatusText.Text = Loc.F("Exported", Fmt.Count(rows.Count, "visible entry", "visible entries"));
             }
-            catch (Exception ex) { Ui.Error("Could not export startup entries:\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.F("CouldNotExportStartupEntries", ex.Message)); }
         }
 
         void WarningDetails_Click(object sender, RoutedEventArgs e) =>
-            Ui.Info(string.Join("\n\n", _sourceWarnings), "Startup read details");
+            Ui.Info(string.Join("\n\n", _sourceWarnings), Loc.T("StartupReadDetails"));
 
         void OpenLocation_Click(object sender, RoutedEventArgs e)
         {
             if (_working || !Ui.IsRowOrButton(EntriesGrid, e)) return;
-            if (!(EntriesGrid.SelectedItem is StartupEntry entry)) { Ui.Info("Select an entry in the list first."); return; }
+            if (!(EntriesGrid.SelectedItem is StartupEntry entry)) { Ui.Info(Loc.T("SelectAnEntryInTheListFirst")); return; }
             if (!string.IsNullOrEmpty(entry.FilePath) && File.Exists(entry.FilePath)) ShellOps.ShowInExplorer(entry.FilePath);
             else if (!string.IsNullOrEmpty(entry.ShortcutPath) && File.Exists(entry.ShortcutPath)) ShellOps.ShowInExplorer(entry.ShortcutPath);
-            else Ui.Info("The program file was not found:\n\n" + (entry.FilePath ?? entry.Command));
+            else Ui.Info(Loc.F("TheProgramFileWasNotFound", entry.FilePath ?? entry.Command));
         }
 
         async void Refresh_Click(object sender, RoutedEventArgs e) => await RefreshAsync();

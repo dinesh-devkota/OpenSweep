@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">캐시 추가 정리</string>
+    <string name="shizuku_description">원하는 경우 Shizuku 사용을 허용하면 Android에서 휴대전화 전체의 앱 캐시를 정리할 수 있습니다. 모든 비공개 파일이나 시스템 폴더에 접근할 수 있게 되는 것은 아닙니다.</string>
+    <string name="shizuku_not_installed">캐시를 추가로 정리하려면 Shizuku를 설치하고 실행하세요.</string>
+    <string name="shizuku_not_running">Shizuku를 실행한 후 이 화면으로 돌아오세요. 휴대전화를 다시 시작하면 Shizuku를 다시 실행해야 할 수 있습니다.</string>
+    <string name="shizuku_needs_permission">Shizuku가 실행 중입니다. OpenSweep이 Shizuku를 사용하도록 허용하세요.</string>
+    <string name="shizuku_ready">Shizuku 접근 권한이 부여되었습니다.</string>
+    <string name="shizuku_working">Android에서 앱 캐시를 정리할 때까지 기다리는 중…</string>
+    <string name="shizuku_connect">Shizuku 사용 허용</string>
+    <string name="shizuku_setup">Shizuku 설정</string>
+    <string name="shizuku_clean">모든 앱의 캐시 정리</string>
+    <string name="shizuku_confirm_title">모든 앱의 캐시를 정리할까요?</string>
+    <string name="shizuku_confirm_body">Android에서 직접 관리하는 비공개 캐시를 포함하여 내부 저장공간에서 삭제할 앱 캐시를 결정합니다. 모든 앱이 대상이며 특정 앱만 제외할 수는 없습니다. 앱에서 캐시된 콘텐츠를 다시 다운로드해야 할 수 있습니다. 저장된 계정과 앱 데이터는 정리 대상이 아닙니다.</string>
+    <string name="shizuku_completed">Android에서 캐시 정리 요청 처리를 마쳤습니다. 모든 캐시가 삭제되었는지는 알려 주지 않습니다.</string>
+    <string name="shizuku_space_change">요청 처리 중 사용 가능한 공간이 %1$s 늘었습니다. 휴대전화의 다른 작업도 이 값에 영향을 줄 수 있습니다.</string>
+    <string name="shizuku_space_unchanged">사용 가능한 공간이 늘어나지 않았습니다. Android에서 캐시를 유지했거나 다른 작업이 공간을 사용했을 수 있습니다.</string>
+    <string name="shizuku_error_denied">Shizuku 접근이 허용되지 않았습니다. 공유 파일은 계속 검사하고 삭제할 수 있습니다.</string>
+    <string name="shizuku_error_permission_settings">Shizuku의 ‘승인된 애플리케이션’ 화면에서 OpenSweep을 허용한 후 이 화면으로 돌아오세요.</string>
+    <string name="shizuku_error_old_version">Shizuku를 버전 13 이상으로 업데이트하고 실행한 후 이 화면으로 돌아오세요.</string>
+    <string name="shizuku_error_unavailable">Shizuku에서 캐시 정리를 요청하지 못했습니다. Shizuku가 실행 중이고 OpenSweep에 권한이 있는지 확인하세요.</string>
+    <string name="shizuku_error_failed">Android에서 캐시 정리 요청의 완료 여부를 확인해 주지 않았습니다. 일부 캐시는 이미 삭제되었을 수 있습니다.</string>
+    <string name="shizuku_error_timeout">캐시 정리 요청 시간이 초과되었습니다. Android에서 요청을 계속 처리할 수 있으나 결과는 알 수 없습니다.</string>
+    <string name="shizuku_error_disconnected">Shizuku 연결이 끊어졌습니다. Android에서 요청을 계속 처리할 수 있으나 결과는 알 수 없습니다.</string>
+    <string name="shizuku_error_access_timeout">Shizuku 접근 권한 요청에 대한 응답을 받지 못했습니다. ‘승인된 애플리케이션’ 화면을 확인하고 다시 시도하세요.</string>
+</resources>

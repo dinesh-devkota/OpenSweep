@@ -21,7 +21,7 @@
                         </Border>
                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="OpenSweep" FontFamily="{StaticResource HeadingFont}" FontSize="20" FontWeight="Normal" Foreground="{DynamicResource HeroText}"/>
-                            <TextBlock Text="PC maintenance" FontSize="12" Margin="0,3,0,0" Foreground="{DynamicResource SidebarMuted}"/>
+                            <TextBlock Text="{DynamicResource Strings.PCMaintenance}" FontSize="12" Margin="0,3,0,0" Foreground="{DynamicResource SidebarMuted}"/>
                         </StackPanel>
                     </StackPanel>
                     <Border Height="1" Background="{DynamicResource SidebarHover}" Margin="0,24,0,0"/>
@@ -29,30 +29,30 @@
 
                 <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,22">
                     <Border Height="1" Background="{DynamicResource SidebarHover}" Margin="22,0,22,12"/>
-                    <RadioButton x:Name="NavOptions" Style="{StaticResource NavButton}" Tag="&#xE713;" Content="Settings"
+                    <RadioButton x:Name="NavOptions" Style="{StaticResource NavButton}" Tag="&#xE713;" Content="{DynamicResource Strings.Settings}"
                                  CommandParameter="options" Checked="Nav_Checked"/>
-                    <TextBlock x:Name="VersionText" Margin="24,16,12,0" FontSize="11" Foreground="{DynamicResource SidebarMuted}"/>
+                    <TextBlock x:Name="VersionText" TextWrapping="Wrap" Margin="24,16,12,0" FontSize="11" Foreground="{DynamicResource SidebarMuted}"/>
                 </StackPanel>
 
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel x:Name="NavPanel">
-                        <TextBlock Style="{StaticResource SideHeader}" Text="PC care"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE95E;" Content="Health overview" CommandParameter="health" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE713;" Content="Windows care" CommandParameter="care" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xEA99;" Content="Custom clean" CommandParameter="cleaner" Checked="Nav_Checked"/>
+                        <TextBlock Style="{StaticResource SideHeader}" Text="{DynamicResource Strings.PCCare}"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE95E;" Content="{DynamicResource Strings.HealthOverview}" CommandParameter="health" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE713;" Content="{DynamicResource Strings.WindowsCare}" CommandParameter="care" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xEA99;" Content="{DynamicResource Strings.CustomClean}" CommandParameter="cleaner" Checked="Nav_Checked"/>
 
-                        <TextBlock Style="{StaticResource SideHeader}" Text="Updates"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE896;" Content="Software updater" CommandParameter="updater" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE895;" Content="Windows Update" CommandParameter="winupdate" Checked="Nav_Checked"/>
+                        <TextBlock Style="{StaticResource SideHeader}" Text="{DynamicResource Strings.Updates}"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE896;" Content="{DynamicResource Strings.SoftwareUpdater}" CommandParameter="updater" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE895;" Content="{DynamicResource Strings.WindowsUpdate}" CommandParameter="winupdate" Checked="Nav_Checked"/>
 
-                        <TextBlock Style="{StaticResource SideHeader}" Text="Your tools"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE7E8;" Content="Startup apps" CommandParameter="startup" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE71D;" Content="Uninstaller" CommandParameter="uninstall" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xEDA2;" Content="Disk analyzer" CommandParameter="disk" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE8C8;" Content="Duplicate finder" CommandParameter="dupes" Checked="Nav_Checked"/>
-                        <TextBlock Style="{StaticResource SideHeader}" Text="Advanced"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE90F;" Content="Registry" CommandParameter="registry" Checked="Nav_Checked"/>
-                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE777;" Content="System restore" CommandParameter="restore" Checked="Nav_Checked"/>
+                        <TextBlock Style="{StaticResource SideHeader}" Text="{DynamicResource Strings.YourTools}"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE7E8;" Content="{DynamicResource Strings.StartupApps}" CommandParameter="startup" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE71D;" Content="{DynamicResource Strings.Uninstaller}" CommandParameter="uninstall" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xEDA2;" Content="{DynamicResource Strings.DiskAnalyzer}" CommandParameter="disk" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE8C8;" Content="{DynamicResource Strings.DuplicateFinder}" CommandParameter="dupes" Checked="Nav_Checked"/>
+                        <TextBlock Style="{StaticResource SideHeader}" Text="{DynamicResource Strings.Advanced}"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE90F;" Content="{DynamicResource Strings.Registry}" CommandParameter="registry" Checked="Nav_Checked"/>
+                        <RadioButton Style="{StaticResource NavButton}" Tag="&#xE777;" Content="{DynamicResource Strings.SystemRestore}" CommandParameter="restore" Checked="Nav_Checked"/>
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>
@@ -69,14 +69,14 @@
                         <Border x:Name="AdminBadge" Background="{DynamicResource AccentSoft}" CornerRadius="{StaticResource ControlRadius}" Padding="12,8" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xEA18;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentDark}"/>
-                                <TextBlock Text="Administrator" Margin="7,0,0,0" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource AccentDark}"/>
+                                <TextBlock Text="{DynamicResource Strings.Administrator}" Margin="7,0,0,0" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource AccentDark}"/>
                             </StackPanel>
                         </Border>
-                        <Button x:Name="ElevateButton" AutomationProperties.Name="Restart as administrator" Click="Elevate_Click" Visibility="Collapsed" Margin="0" Padding="12,8" FontSize="12"
-                                ToolTip="Restart as administrator for system-wide cleaning, registry fixes for all users, restore points and Windows Update installs.">
+                        <Button x:Name="ElevateButton" AutomationProperties.Name="{DynamicResource Strings.RestartAsAdministrator}" Click="Elevate_Click" Visibility="Collapsed" Margin="0" Padding="12,8" FontSize="12"
+                                ToolTip="{DynamicResource Strings.RestartAsAdministratorForSystemWideCleaning}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xEA18;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource TextSub}"/>
-                                <TextBlock Text="Restart as admin" Margin="8,0,0,0"/>
+                                <TextBlock Text="{DynamicResource Strings.RestartAsAdmin}" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -89,8 +89,8 @@
                             <TextBlock Text="&#xE7F4;" Style="{StaticResource Glyph}" FontSize="18" HorizontalAlignment="Center" Foreground="{DynamicResource TextSub}"/>
                         </Border>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="This PC" Style="{StaticResource Eyebrow}" Margin="0,0,0,5"/>
-                            <TextBlock x:Name="SummaryText" Text="Reading system information…" Foreground="{DynamicResource TextSub}"
+                            <TextBlock Text="{DynamicResource Strings.ThisPC}" Style="{StaticResource Eyebrow}" Margin="0,0,0,5"/>
+                            <TextBlock x:Name="SummaryText" Text="{DynamicResource Strings.ReadingSystemInformation}" Foreground="{DynamicResource TextSub}"
                                        FontSize="12" TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                     </Grid>

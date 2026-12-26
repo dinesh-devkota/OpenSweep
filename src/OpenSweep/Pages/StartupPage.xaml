@@ -11,9 +11,9 @@
         </Grid.RowDefinitions>
 
         <StackPanel Margin="0,0,0,18">
-            <TextBlock Style="{StaticResource H1}" Text="Startup apps"/>
+            <TextBlock Style="{StaticResource H1}" Text="{StaticResource Strings.StartupApps}"/>
             <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,0"
-                       Text="Manage entries in Windows Run keys and startup folders. Scheduled tasks, services, and other startup locations are not included."/>
+                       Text="{StaticResource Strings.ManageEntriesInWindowsRunKeysAnd}"/>
         </StackPanel>
 
         <StackPanel Grid.Row="1" Margin="0,0,0,14">
@@ -21,8 +21,8 @@
                 <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="180"/></Grid.ColumnDefinitions>
                 <Grid Margin="0,0,12,0">
                     <TextBox x:Name="SearchBox" TextChanged="Search_TextChanged" Padding="12,8"
-                             AutomationProperties.Name="Search startup entries" ToolTip="Search by name, publisher, or command"/>
-                    <TextBlock Text="Search name, publisher, or command" Foreground="{DynamicResource TextMuted}"
+                             AutomationProperties.Name="{StaticResource Strings.SearchStartupEntries}" ToolTip="{StaticResource Strings.SearchByNamePublisherOrCommand}"/>
+                    <TextBlock Text="{StaticResource Strings.SearchNamePublisherOrCommand}" Foreground="{DynamicResource TextMuted}"
                                Margin="13,0" VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
@@ -37,18 +37,18 @@
                     </TextBlock>
                 </Grid>
                 <ComboBox x:Name="StateFilter" Grid.Column="1" SelectedIndex="0" SelectionChanged="StateFilter_Changed"
-                          AutomationProperties.Name="Filter startup entries by status">
-                    <ComboBoxItem Content="All statuses" Tag="All"/>
-                    <ComboBoxItem Content="Enabled" Tag="Enabled"/>
-                    <ComboBoxItem Content="Disabled" Tag="Disabled"/>
-                    <ComboBoxItem Content="Unknown" Tag="Unknown"/>
+                          AutomationProperties.Name="{StaticResource Strings.FilterStartupEntriesByStatus}">
+                    <ComboBoxItem Content="{StaticResource Strings.AllStatuses}" Tag="All"/>
+                    <ComboBoxItem Content="{StaticResource Strings.Enabled}" Tag="Enabled"/>
+                    <ComboBoxItem Content="{StaticResource Strings.Disabled}" Tag="Disabled"/>
+                    <ComboBoxItem Content="{StaticResource Strings.Unknown}" Tag="Unknown"/>
                 </ComboBox>
             </Grid>
             <ProgressBar x:Name="LoadProgress" IsIndeterminate="True" Visibility="Collapsed" Margin="0,10,0,0"/>
             <Border x:Name="SourceWarning" Style="{StaticResource WarnBanner}" Visibility="Collapsed" Margin="0,12,0,0">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Details" Click="WarningDetails_Click" Margin="12,0,0,0"/>
-                    <TextBlock Text="Some locations or statuses could not be read. Results may be incomplete."
+                    <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="{StaticResource Strings.Details}" Click="WarningDetails_Click" Margin="12,0,0,0"/>
+                    <TextBlock Text="{StaticResource Strings.SomeLocationsOrStatusesCouldNotBe}"
                                TextWrapping="Wrap" Foreground="{DynamicResource Warn}" VerticalAlignment="Center"/>
                 </DockPanel>
             </Border>
@@ -58,19 +58,19 @@
             <Grid>
                 <DataGrid x:Name="EntriesGrid" BorderThickness="0" MouseDoubleClick="OpenLocation_Click">
                     <DataGrid.Columns>
-                        <DataGridTemplateColumn Header="On" Width="50" SortMemberPath="State">
+                        <DataGridTemplateColumn Header="{StaticResource Strings.On}" Width="50" SortMemberPath="State">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding EnabledState, Mode=OneWay}" IsEnabled="{Binding CanToggle}" Click="Toggle_Click" HorizontalAlignment="Center"
-                                              AutomationProperties.Name="{Binding Name}" ToolTipService.ShowOnDisabled="True" ToolTip="Allow this entry to start when you sign in. For unknown status (a dash), select the entry and use Enable or Disable."/>
+                                              AutomationProperties.Name="{Binding Name}" ToolTipService.ShowOnDisabled="True" ToolTip="{StaticResource Strings.AllowThisEntryToStartWhenYou}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Program" Binding="{Binding Name}" Width="1.4*"/>
-                        <DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}" Width="*"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding StateText}" Width="90"/>
-                        <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
-                        <DataGridTemplateColumn Header="Command" Width="2*" SortMemberPath="Command">
+                        <DataGridTextColumn Header="{StaticResource Strings.Program}" Binding="{Binding Name}" Width="1.4*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Publisher}" Binding="{Binding Publisher}" Width="*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Status}" Binding="{Binding StateText}" Width="90"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Location}" Binding="{Binding Location}" Width="*"/>
+                        <DataGridTemplateColumn Header="{StaticResource Strings.Command}" Width="2*" SortMemberPath="Command">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Command}" ToolTip="{Binding Command}" TextTrimming="CharacterEllipsis"
@@ -88,15 +88,15 @@
         <StackPanel Grid.Row="3" Margin="0,14,0,0">
             <TextBlock x:Name="CountText" Style="{StaticResource Sub}" Margin="0,0,0,8"/>
             <WrapPanel x:Name="ActionsPanel">
-                <Button Style="{StaticResource PrimaryButton}" Content="Enable" Click="Enable_Click" Margin="0,0,8,6"/>
-                <Button Content="Disable" Click="Disable_Click" Margin="0,0,8,6"/>
-                <Button Content="Open location" Click="OpenLocation_Click" Margin="0,0,8,6"/>
-                <Button Content="Refresh" Click="Refresh_Click" Margin="0,0,8,6"/>
-                <Button x:Name="ExportButton" Content="Export CSV…" Click="Export_Click" Margin="0,0,8,6" ToolTip="Export the entries visible with the current search and filter"/>
-                <Button Content="Delete entry…" Click="Delete_Click" Margin="0,0,0,6" Foreground="{DynamicResource Danger}"/>
+                <Button Style="{StaticResource PrimaryButton}" Content="{StaticResource Strings.Enable}" Click="Enable_Click" Margin="0,0,8,6"/>
+                <Button Content="{StaticResource Strings.Disable}" Click="Disable_Click" Margin="0,0,8,6"/>
+                <Button Content="{StaticResource Strings.OpenLocation}" Click="OpenLocation_Click" Margin="0,0,8,6"/>
+                <Button Content="{StaticResource Strings.Refresh}" Click="Refresh_Click" Margin="0,0,8,6"/>
+                <Button x:Name="ExportButton" Content="{StaticResource Strings.ExportCSV}" Click="Export_Click" Margin="0,0,8,6" ToolTip="{StaticResource Strings.ExportTheEntriesVisibleWithTheCurrent}"/>
+                <Button Content="{StaticResource Strings.DeleteEntry}" Click="Delete_Click" Margin="0,0,0,6" Foreground="{DynamicResource Danger}"/>
             </WrapPanel>
             <DockPanel Margin="0,2,0,0">
-                <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Windows startup settings" Click="Settings_Click" Margin="12,0,0,0"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="{StaticResource Strings.WindowsStartupSettings}" Click="Settings_Click" Margin="12,0,0,0"/>
                 <TextBlock x:Name="StatusText" Style="{StaticResource Sub}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
         </StackPanel>

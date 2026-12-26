@@ -19,6 +19,7 @@ namespace OpenSweep.Core
         public List<string> ExcludedPaths { get; set; } = new List<string>();
         public string Schedule { get; set; } = "Off";
         public string ScheduleTime { get; set; } = "12:00";
+        public string Language { get; set; } = Loc.SystemDefault;
         public string Theme { get; set; } = "System";
 
         static readonly Lazy<AppSettings> CurrentSettings = new Lazy<AppSettings>(Load);

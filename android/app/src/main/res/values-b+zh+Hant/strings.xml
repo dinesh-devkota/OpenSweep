@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">OpenSweep</string>
+    <string name="storage">儲存空間</string>
+    <string name="apps">應用程式</string>
+    <string name="device">裝置</string>
+    <string name="storage_title">清理手機空間</string>
+    <string name="storage_free">內部儲存空間 · 可用 %1$s，共 %2$s</string>
+    <string name="storage_unavailable">無法取得儲存空間資訊。</string>
+    <string name="storage_scope">掃描範圍涵蓋內部儲存空間的共用檔案和可存取的 SD 卡。應用程式私有資料和系統檔案受到 Android 保護。</string>
+    <string name="junk">暫存檔</string>
+    <string name="junk_description">查看共用儲存空間中的 .tmp 檔案、Thumbs.db 和 .DS_Store。</string>
+    <string name="clear_shared_cache">清除應用程式共用快取</string>
+    <string name="shared_cache_description">確認後，Android 會清除共用儲存空間中的應用程式外部快取。如要清除私有快取，請前往「應用程式」分頁。</string>
+    <string name="shared_cache_cleared">已清除應用程式共用快取。</string>
+    <string name="shared_cache_failed">Android 無法清除應用程式共用快取。請再試一次，或前往「應用程式」分頁個別管理快取。</string>
+    <string name="manage_app_caches">管理應用程式快取</string>
+    <string name="manual_cache_description">在這個 Android 版本中，請前往「應用程式」分頁，逐一開啟各應用程式的系統設定來管理快取。</string>
+    <string name="cache_access_body">清除應用程式外部快取需要檔案存取權。請在下一個畫面允許存取，再於 Android 對話方塊中確認清除。</string>
+    <string name="large">大型檔案</string>
+    <string name="large_description">找出大小至少為 100 MiB 的檔案，再選取要刪除的項目。</string>
+    <string name="duplicates">重複檔案</string>
+    <string name="duplicates_description">找出共用儲存空間中內容相同的相片、影片和其他檔案。選取多餘的副本，每組保留一份。</string>
+    <string name="access_title">允許存取所有共用檔案</string>
+    <string name="access_body">請在接下來的 Android 設定畫面允許 OpenSweep 管理所有共用檔案，包括相片、影片、下載的檔案、文件、應用程式共用的媒體，以及可存取的 SD 卡中的檔案。Android 仍會保護應用程式私有資料和系統檔案。未經你確認，OpenSweep 不會刪除任何檔案。</string>
+    <string name="allow_access">繼續</string>
+    <string name="access_denied">未取得檔案存取權。請再試一次並允許存取。</string>
+    <string name="settings_unavailable">無法開啟這個 Android 設定畫面。</string>
+    <string name="scan_again">重新掃描</string>
+    <string name="scanning">正在掃描儲存空間…</string>
+    <string name="scanning_body">正在檢查共用儲存空間和可存取的 SD 卡。你可以隨時取消掃描。</string>
+    <string name="hashing_body">正在比對檔案內容。檔案較多時可能需要幾分鐘。</string>
+    <string name="cancel_scan">取消掃描</string>
+    <string name="scan_canceled">已取消掃描</string>
+    <string name="scan_canceled_body">你可以隨時重新掃描。</string>
+    <string name="select_all">全選</string>
+    <string name="clear_selection">取消選取</string>
+    <string name="delete_selected">刪除所選檔案</string>
+    <string name="review_body">共占用 %1$s。請選取要刪除的檔案。</string>
+    <string name="duplicate_review">重複檔案共占用 %1$s，包含各組保留的檔案。選取多餘的副本，即可查看能釋出多少空間。</string>
+    <string name="no_matches">找不到相符的檔案</string>
+    <string name="no_matches_body">在 Android 允許讀取的位置中，找不到相符的檔案。</string>
+    <plurals name="skipped_folders">
+        <item quantity="other">有 %1$d 個位置無法完整掃描。</item>
+    </plurals>
+    <plurals name="skipped_files">
+        <item quantity="other">有 %1$d 個檔案無法完整檢查。</item>
+    </plurals>
+    <string name="size_unknown">大小不明</string>
+    <string name="keeper">保留這個檔案</string>
+    <string name="duplicate_group">第 %1$d 組</string>
+    <string name="confirm_title">要刪除所選檔案嗎？</string>
+    <string name="confirm_body">要從共用儲存空間永久刪除所選檔案（共 %1$s）嗎？此操作無法復原。</string>
+    <string name="deleting">正在刪除檔案…</string>
+    <plurals name="deleting_body">
+        <item quantity="other">已處理 %1$d 個檔案，共 %2$d 個。</item>
+    </plurals>
+    <string name="done">清理完成</string>
+    <string name="partial">清理結果</string>
+    <plurals name="removed">
+        <item quantity="other">已刪除 %1$d 個檔案，共選取 %2$d 個。</item>
+    </plurals>
+    <string name="space_reclaimed">已刪除的檔案共占 %1$s。</string>
+    <string name="delete_skipped">部分檔案已變更或無法刪除。請重新掃描以查看目前的儲存空間使用情形。</string>
+    <string name="unavailable">無法存取儲存空間</string>
+    <string name="unavailable_body">無法讀取共用儲存空間。請檢查檔案存取權後再試一次。</string>
+    <plurals name="matches">
+        <item quantity="other">找到 %1$d 個檔案</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="other">刪除 %1$d 個檔案</item>
+    </plurals>
+    <plurals name="select_summary">
+        <item quantity="other">已選取 %1$d 個檔案 · %2$s</item>
+    </plurals>
+    <string name="apps_title">已安裝的應用程式</string>
+    <string name="apps_loading">正在讀取已安裝的應用程式…</string>
+    <string name="apps_body">輕觸應用程式即可檢查更新或解除安裝。如要清除快取，請選取「應用程式資訊和快取」，再於系統設定中依序輕觸「儲存空間和快取」和「清除快取」。</string>
+    <string name="apps_empty">沒有符合條件的應用程式。</string>
+    <string name="apps_error">無法載入已安裝的應用程式。請重新開啟這個分頁再試一次。</string>
+    <string name="search_apps">搜尋應用程式</string>
+    <string name="show_system">顯示系統應用程式</string>
+    <string name="usage_details">顯示使用情形詳細資料</string>
+    <string name="usage_title">使用情形與儲存空間詳細資料</string>
+    <string name="usage_body">在系統設定中允許 OpenSweep 存取使用情形後，清單會顯示各應用程式占用的空間和上次使用時間。</string>
+    <string name="app_info">應用程式資訊和快取</string>
+    <string name="uninstall">解除安裝</string>
+    <string name="app_update">檢查更新</string>
+    <string name="app_apk">安裝檔 %1$s</string>
+    <string name="app_storage">應用程式 %1$s · 資料 %2$s · 快取 %3$s</string>
+    <string name="app_recent">上次使用 · %1$s</string>
+    <string name="app_not_observed">無法取得上次使用時間</string>
+    <string name="system_app">系統應用程式</string>
+    <string name="device_title">裝置維護</string>
+    <string name="device_body">開啟 Android 系統設定，管理儲存空間、電池、安全性和系統更新。</string>
+    <string name="storage_settings">儲存空間設定</string>
+    <string name="battery_settings">電池設定</string>
+    <string name="security_settings">安全性設定</string>
+    <string name="update_settings">系統更新</string>
+    <string name="appearance">外觀</string>
+    <string-array name="appearances">
+        <item>跟隨系統</item>
+        <item>淺色</item>
+        <item>深色</item>
+    </string-array>
+    <string name="daily_scan">每天掃描暫存檔</string>
+    <string name="daily_body">Android 會在充電時掃描，並傳送通知提醒你查看結果。刪除檔案前，需要你在應用程式中確認。</string>
+    <string name="daily_failed">無法設定每日掃描排程。</string>
+    <string name="notification_denied">請在 Android 設定中允許傳送通知，才能收到每日掃描提醒。</string>
+    <string name="access_missing">需要儲存空間存取權</string>
+    <string name="access_enabled">已允許存取所有共用檔案</string>
+    <string name="access_missing_body">允許存取所有檔案後，即可掃描整支手機的共用檔案，無須逐一選取資料夾。</string>
+    <string name="access_missing_legacy">允許存取儲存空間後，即可掃描手機和可存取的 SD 卡中的共用檔案。</string>
+    <string name="access_enabled_body">可掃描相片、影片、下載的檔案、文件和應用程式共用的媒體。Android 仍會保護應用程式私有資料。</string>
+    <string name="grant_all_files">允許存取所有檔案</string>
+    <string name="grant_storage">允許存取儲存空間</string>
+    <string name="review_access">查看儲存空間存取權</string>
+    <string name="later">暫時不要</string>
+    <string name="select_extras">選取多餘的副本</string>
+    <string name="keep_this_copy">改為保留這個檔案</string>
+    <string name="keeper_changed">已變更要保留的檔案，請確認所選項目。</string>
+    <string name="keeper_failed">這組檔案已無法使用。請重新掃描。</string>
+    <plurals name="duplicate_summary">
+        <item quantity="other">有 %1$d 個多餘的副本，可釋出 %2$s。每組會保留一份。</item>
+    </plurals>
+    <plurals name="duplicate_groups">
+        <item quantity="other">找到 %1$d 組重複檔案</item>
+    </plurals>
+    <string name="duplicate_group_details">第 %1$d 組 · 共 %2$d 份 · 可釋出 %3$s</string>
+    <string name="duplicate_confirm">要永久刪除選取的 %1$d 個多餘副本（共 %2$s）嗎？每組會保留一份已核對的檔案。此操作無法復原。</string>
+    <string name="scan_details">掃描詳情</string>
+    <string name="scan_details_body">已檢查 %1$d 個檔案，分布在 %2$d 個資料夾。\n\n已掃描下列儲存空間\n%3$s\n\n有 %4$d 個儲存磁碟區無法使用。\n有 %5$d 個位置已排除或受到保護。\n有 %6$d 個資料夾和 %7$d 個檔案無法完整檢查。\n\n共用儲存空間存取權不涵蓋應用程式私有資料和系統檔案。</string>
+    <string name="no_storage_scanned">未記錄到可讀取的儲存空間</string>
+    <string name="scan_discovering">已檢查 %1$d 個檔案 · %2$d 個資料夾\n%3$s</string>
+    <string name="scan_comparing">正在比對內容 · 已讀取 %1$s\n找到 %2$d 個檔案 · %3$s</string>
+    <string name="scan_partial">部分位置無法讀取。請在「掃描詳情」中查看掃描範圍。</string>
+    <string name="app_version">OpenSweep %1$s</string>
+    <string name="deep_cache_title">深度清理應用程式快取</string>
+    <string name="deep_cache_body">你可以選擇授權使用 Shizuku，要求 Android 清除各應用程式的快取。清除哪些快取由 Android 決定。</string>
+    <string name="deep_setup">設定 Shizuku</string>
+    <string name="deep_connect">授權使用 Shizuku</string>
+    <string name="deep_setup_guide">Shizuku 設定指南</string>
+    <string name="deep_not_installed">尚未安裝 Shizuku。</string>
+    <string name="deep_not_running">請先啟動 Shizuku，再返回這個畫面。</string>
+    <string name="deep_needs_permission">Shizuku 正在執行，等待你授權。</string>
+    <string name="deep_ready">已連線至 Shizuku 並取得授權</string>
+    <string name="deep_busy">正在要求 Android 清除應用程式快取…</string>
+    <string name="deep_cache_action">透過 Shizuku 清除應用程式快取</string>
+    <string name="deep_confirm_title">要清除所有應用程式的快取嗎？</string>
+    <string name="deep_confirm_body">要要求 Android 清除裝置上所有應用程式中符合條件的快取嗎？無法排除個別應用程式。應用程式可能需要重新下載暫存內容。</string>
+    <string name="deep_confirm_action">清除應用程式快取</string>
+    <string name="deep_finished">快取清理要求已處理完畢。處理前的可用空間為 %1$s，處理後為 %2$s。裝置上的其他活動也會影響可用空間。</string>
+    <string name="deep_timeout">清理快取的要求已逾時。Android 可能仍在處理，請先檢查可用空間再試一次。</string>
+    <string name="deep_failed">清理快取的要求未完成。請檢查 Shizuku 的執行和授權狀態，再試一次。</string>
+    <string name="deep_wait">請等候目前的清理作業完成。</string>
+    <string name="deep_open_manager">開啟 Shizuku</string>
+</resources>

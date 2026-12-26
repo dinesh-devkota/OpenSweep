@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Dateivorschau</string>
+    <string name="preview_unavailable">Die Datei wurde geändert oder die Vorschau ist nicht verfügbar. Aktualisiere die Ergebnisse mit einem neuen Scan.</string>
+    <string name="preview_no_app">Keine App zur Vorschau dieser Datei verfügbar.</string>
+    <string name="preview_unsupported">Vorschau verfügbar für Fotos, Videos, Audio, PDFs und Textdateien.</string>
+    <string name="preview_open_with">Vorschau öffnen mit</string>
+</resources>

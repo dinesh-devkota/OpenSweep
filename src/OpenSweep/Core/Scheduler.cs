@@ -27,8 +27,8 @@ namespace OpenSweep.Core
                 Log.Write($"Schedule Off: exit {removed.ExitCode} {removed.Output.Trim()}");
                 return removed.ExitCode == 0 ? null : Failure(removed.ExitCode, removed.Output);
             }
-            if (schedule != "Daily" && schedule != "Weekly") return "Choose Off, Daily or Weekly.";
-            if (!TimeSpan.TryParse(time, out var ts) || ts < TimeSpan.Zero || ts.TotalHours >= 24) return "Enter a time like 13:30.";
+            if (schedule != "Daily" && schedule != "Weekly") return Loc.T("ChooseOffDailyOrWeekly");
+            if (!TimeSpan.TryParse(time, out var ts) || ts < TimeSpan.Zero || ts.TotalHours >= 24) return Loc.T("EnterATimeLike1330");
             var sc = schedule == "Weekly" ? "WEEKLY /D SUN" : "DAILY";
             var taskCommand = CommandLine.QuoteArgument(exePath ?? AppPaths.ExePath) + " /auto";
             var args = $"/Create /TN {CommandLine.QuoteArgument(TaskName)} /TR {CommandLine.QuoteArgument(taskCommand)} /SC {sc} /ST {ts.Hours:00}:{ts.Minutes:00} /F"
@@ -39,7 +39,7 @@ namespace OpenSweep.Core
         }
 
         static string Failure(int code, string output) =>
-            string.IsNullOrWhiteSpace(output) ? $"Task Scheduler exited with code {code}." : output.Trim();
+            string.IsNullOrWhiteSpace(output) ? Loc.F("TaskSchedulerExitedWithCode", code) : output.Trim();
 
         public static Task<bool> ExistsAsync() => Task.Run(() =>
         {
@@ -193,7 +193,7 @@ namespace OpenSweep.Core
             // Stop automatic cleanup before removing shortcuts or files. A denied deletion must
             // not leave an active task targeting a portable copy while the UI reports removal.
             var taskError = Scheduler.ApplyAsync("Off", null).GetAwaiter().GetResult();
-            if (taskError != null) throw new InvalidOperationException("Could not remove scheduled cleaning: " + taskError);
+            if (taskError != null) throw new InvalidOperationException(Loc.F("CouldNotRemoveScheduledCleaning", taskError));
             AppSettings.Current.Schedule = "Off";
             AppSettings.Current.Save();
             var setupUninstaller = SetupUninstaller;
@@ -234,11 +234,11 @@ namespace OpenSweep.Core
             {
                 using (var process = Process.Start(uninstaller, args))
                 {
-                    if (process == null) throw new InvalidOperationException("Could not start the Setup uninstaller.");
+                    if (process == null) throw new InvalidOperationException(Loc.T("CouldNotStartTheSetupUninstaller"));
                     if (!process.WaitForExit(120000))
-                        throw new InvalidOperationException("The Setup uninstaller is still running. Wait for it to finish before trying again.");
+                        throw new InvalidOperationException(Loc.T("TheSetupUninstallerIsStillRunningWait"));
                     if (process.ExitCode != 0)
-                        throw new InvalidOperationException($"The Setup uninstaller failed (exit code {process.ExitCode}). Your data was kept.");
+                        throw new InvalidOperationException(Loc.F("TheSetupUninstallerFailedExitCodeYour", process.ExitCode));
                 }
                 Log.Write("Setup uninstaller finished");
                 if (!removeData) return;
@@ -293,7 +293,7 @@ namespace OpenSweep.Core
             sc.TargetPath = target;
             sc.WorkingDirectory = Path.GetDirectoryName(target);
             sc.IconLocation = target + ",0";
-            sc.Description = "Review cleanup, manage startup and keep Windows up to date";
+            sc.Description = Loc.T("ReviewCleanupManageStartupAndKeepWindows");
             sc.Save();
         }
     }

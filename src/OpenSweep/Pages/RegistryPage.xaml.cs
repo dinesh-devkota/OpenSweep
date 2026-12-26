@@ -30,20 +30,20 @@ namespace OpenSweep.Pages
             var list = AppState.Instance.RegistryIssues;
             if (!AppState.Instance.RegistryScanned)
             {
-                StateTitle.Text = "Not scanned yet";
-                StateText.Text = "Click Scan for Issues to check the registry.";
+                StateTitle.Text = Loc.T("NotScannedYet");
+                StateText.Text = Loc.T("ClickScanForIssuesToCheckThe");
             }
             else if (list.Count == 0)
             {
-                StateTitle.Text = "No issues found";
-                StateText.Text = "Your registry has no leftovers that OpenSweep checks for.";
+                StateTitle.Text = Loc.T("NoIssuesFound");
+                StateText.Text = Loc.T("YourRegistryHasNoLeftoversThatOpenSweep");
             }
             else
             {
-                StateTitle.Text = Fmt.Count(list.Count, "issue") + " found";
+                StateTitle.Text = Loc.F("Found", Fmt.Count(list.Count, "issue"));
                 var locked = Elevation.IsAdmin ? 0 : list.Count(i => i.NeedsAdmin);
-                StateText.Text = "Review the list, untick anything you want to keep, then click Fix selected." +
-                                 (locked > 0 ? $" {Fmt.Count(locked, "issue")} need administrator rights." : "");
+                StateText.Text = Loc.T("ReviewTheListUntickAnythingYouWant") +
+                    (locked > 0 ? Loc.F("NeedAdministratorRights", Fmt.Count(locked, "issue")) : "");
             }
         }
 
@@ -60,7 +60,7 @@ namespace OpenSweep.Pages
         {
             _cts = new CancellationTokenSource();
             SetRunning(true);
-            StateTitle.Text = "Scanning the registry…";
+            StateTitle.Text = Loc.T("ScanningTheRegistry");
             StateText.Text = "";
             var progress = new Progress<string>(s => CurrentText.Text = s);
             using (Ui.Busy())
@@ -76,7 +76,7 @@ namespace OpenSweep.Pages
                 catch (Exception ex)
                 {
                     Log.Write("Registry scan failed: " + ex);
-                    Ui.Error("The registry scan failed:\n" + ex.Message);
+                    Ui.Error(Loc.F("TheRegistryScanFailed", ex.Message));
                 }
             }
             _cts.Dispose();
@@ -94,20 +94,20 @@ namespace OpenSweep.Pages
         async void Fix_Click(object sender, RoutedEventArgs e)
         {
             var selected = AppState.Instance.RegistryIssues.Where(i => i.IsChecked).ToList();
-            if (selected.Count == 0) { Ui.Info("Tick the issues you want to fix first."); return; }
+            if (selected.Count == 0) { Ui.Info(Loc.T("TickTheIssuesYouWantToFix")); return; }
             var blocked = selected.Where(i => i.NeedsAdmin && !Elevation.IsAdmin).ToList();
             var issues = selected.Except(blocked).ToList();
             if (issues.Count == 0)
             {
-                Ui.Warn("The selected issues are machine-wide (HKLM) and need administrator rights.\n\nUse “Restart as administrator” at the top of the window.");
+                Ui.Warn(Loc.T("TheSelectedIssuesAreMachineWideHKLM"));
                 return;
             }
-            var msg = $"Fix {Fmt.Count(issues.Count, "issue")}?\n\nEvery affected key is backed up first, so you can undo this with “Restore a backup…”.";
-            if (blocked.Count > 0) msg += $"\n\n{Fmt.Count(blocked.Count, "issue")} need administrator rights and will be skipped.";
-            if (!Ui.Confirm(msg, "Fix registry issues")) return;
+            var msg = Loc.F("FixEveryAffectedKeyIsBackedUp", Fmt.Count(issues.Count, "issue"));
+            if (blocked.Count > 0) msg += Loc.F("NeedAdministratorRightsAndWillBeSkipped", Fmt.Count(blocked.Count, "issue"));
+            if (!Ui.Confirm(msg, Loc.T("FixRegistryIssues"))) return;
 
             SetRunning(true);
-            StateTitle.Text = "Fixing…";
+            StateTitle.Text = Loc.T("Fixing2");
             var progress = new Progress<string>(s => CurrentText.Text = s);
             using (Ui.Busy())
             {
@@ -117,13 +117,14 @@ namespace OpenSweep.Pages
                     SetRunning(false);
                     UpdateState();
                     var failed = issues.Count - fixedCount;
-                    Ui.Info($"Fixed {Fmt.Count(fixedCount, "issue")}." + (failed > 0 ? $" {failed} could not be fixed (see Status)." : "") +
-                            $"\n\nBackup saved to:\n{backup}", "Registry");
+                    Ui.Info(Loc.F("Fixed2", Fmt.Count(fixedCount, "issue")) +
+                            (failed > 0 ? Loc.F("CouldNotBeFixedSeeStatus", failed) : "") +
+                            Loc.F("BackupSavedTo", backup), Loc.T("Registry"));
                 }
                 catch (Exception ex)
                 {
                     Log.Write("Registry fix failed: " + ex);
-                    Ui.Error("Fixing failed:\n" + ex.Message);
+                    Ui.Error(Loc.F("FixingFailed", ex.Message));
                 }
             }
             SetRunning(false);
@@ -135,12 +136,12 @@ namespace OpenSweep.Pages
         {
             if (AppSettings.Current.RestorePointBeforeRegistryFix && Elevation.IsAdmin)
             {
-                progress?.Report("Creating a System Restore point…");
-                var error = await Task.Run(() => SystemRestore.Create("OpenSweep registry fix"));
+                progress?.Report(Loc.T("CreatingASystemRestorePoint"));
+                var error = await Task.Run(() => SystemRestore.Create(Loc.T("OpenSweepRegistryFix")));
                 if (error != null) Log.Write("Restore point not created: " + error);
             }
             var backup = await Task.Run(() => RegistryFixer.Fix(issues, progress));
-            var done = issues.Where(i => i.Status == "Fixed").ToList();
+            var done = issues.Where(i => i.IsFixed).ToList();
             foreach (var i in done) AppState.Instance.RegistryIssues.Remove(i);
             return (done.Count, backup);
         }
@@ -158,7 +159,7 @@ namespace OpenSweep.Pages
         void OpenKey_Click(object sender, RoutedEventArgs e)
         {
             if (!Ui.IsRowOrButton(IssuesGrid, e)) return;
-            if (!(IssuesGrid.SelectedItem is RegistryIssue issue)) { Ui.Info("Select an issue in the list first."); return; }
+            if (!(IssuesGrid.SelectedItem is RegistryIssue issue)) { Ui.Info(Loc.T("SelectAnIssueInTheListFirst")); return; }
             var full = (issue.Hive == "HKLM" ? "HKEY_LOCAL_MACHINE" : "HKEY_CURRENT_USER") + "\\" + issue.KeyPath;
             try
             {
@@ -173,12 +174,12 @@ namespace OpenSweep.Pages
         {
             var dlg = new OpenFileDialog
             {
-                Title = "Restore a registry backup",
-                Filter = "Registry backups (*.reg)|*.reg",
+                Title = Loc.T("RestoreARegistryBackup"),
+                Filter = Loc.T("RegistryBackupsRegReg"),
                 InitialDirectory = AppPaths.BackupDir
             };
             if (dlg.ShowDialog(Window.GetWindow(this)) != true) return;
-            if (!Ui.Confirm($"Import “{Path.GetFileName(dlg.FileName)}” into the registry?\n\nThis puts back the keys and values saved in the backup.", "Restore backup"))
+            if (!Ui.Confirm(Loc.F("ImportIntoTheRegistryThisPutsBack", Path.GetFileName(dlg.FileName)), Loc.T("RestoreBackup")))
                 return;
             try
             {
@@ -186,7 +187,7 @@ namespace OpenSweep.Pages
                 Log.Write("Registry backup import started: " + dlg.FileName);
             }
             catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223) { } // UAC prompt cancelled
-            catch (Exception ex) { Ui.Error("Could not import the backup:\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.F("CouldNotImportTheBackup", ex.Message)); }
         }
     }
 }

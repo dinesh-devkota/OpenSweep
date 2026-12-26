@@ -52,26 +52,26 @@ namespace OpenSweep.Core
     public static class DiskAnalyzer
     {
         const int TopFiles = 200;
-        static readonly Dictionary<string, string> Categories = BuildCategories();
+        static readonly Dictionary<string, Func<string>> Categories = BuildCategories();
 
-        static Dictionary<string, string> BuildCategories()
+        static Dictionary<string, Func<string>> BuildCategories()
         {
-            var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            void Add(string cat, string exts) { foreach (var e in exts.Split(' ')) d["." + e] = cat; }
-            Add("Pictures", "jpg jpeg png gif bmp tif tiff webp heic heif raw cr2 nef arw svg ico psd");
-            Add("Videos", "mp4 mkv avi mov wmv flv webm m4v mpg mpeg 3gp");
-            Add("Music", "mp3 wav flac aac ogg m4a wma opus aiff");
-            Add("Documents", "pdf doc docx xls xlsx ppt pptx txt rtf odt ods odp csv md one msg pst ost epub");
-            Add("Archives & disk images", "zip rar 7z tar gz tgz bz2 xz cab iso img vhd vhdx wim esd");
-            Add("Programs", "exe msi dll sys msix msixbundle appx appxbundle ocx cpl drv mui");
-            Add("Code & data", "cs js ts java py cpp c h json xml yml yaml html css sql db sqlite mdf ldf log jar class");
+            var d = new Dictionary<string, Func<string>>(StringComparer.OrdinalIgnoreCase);
+            void Add(Func<string> cat, string exts) { foreach (var e in exts.Split(' ')) d["." + e] = cat; }
+            Add(() => Loc.T("Pictures"), "jpg jpeg png gif bmp tif tiff webp heic heif raw cr2 nef arw svg ico psd");
+            Add(() => Loc.T("Videos"), "mp4 mkv avi mov wmv flv webm m4v mpg mpeg 3gp");
+            Add(() => Loc.T("Music"), "mp3 wav flac aac ogg m4a wma opus aiff");
+            Add(() => Loc.T("Documents"), "pdf doc docx xls xlsx ppt pptx txt rtf odt ods odp csv md one msg pst ost epub");
+            Add(() => Loc.T("ArchivesDiskImages"), "zip rar 7z tar gz tgz bz2 xz cab iso img vhd vhdx wim esd");
+            Add(() => Loc.T("Programs2"), "exe msi dll sys msix msixbundle appx appxbundle ocx cpl drv mui");
+            Add(() => Loc.T("CodeData"), "cs js ts java py cpp c h json xml yml yaml html css sql db sqlite mdf ldf log jar class");
             return d;
         }
 
         public static string CategoryOf(string name)
         {
             int dot = name.LastIndexOf('.');
-            return dot > 0 && Categories.TryGetValue(name.Substring(dot), out var c) ? c : "Other";
+            return dot > 0 && Categories.TryGetValue(name.Substring(dot), out var c) ? c() : Loc.T("Other");
         }
 
         public static DiskScanResult Scan(string rootPath, IProgress<string> progress, CancellationToken ct)

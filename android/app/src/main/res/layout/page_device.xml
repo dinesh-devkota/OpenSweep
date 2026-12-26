@@ -9,6 +9,7 @@
         <Button android:id="@+id/security_settings" style="@style/ToolButton" android:text="@string/security_settings" />
         <Button android:id="@+id/update_settings" style="@style/ToolButton" android:text="@string/update_settings" />
         <Button android:id="@+id/appearance" style="@style/ToolButton" android:text="@string/appearance" />
+        <Button android:id="@+id/language" style="@style/ToolButton" android:text="@string/language" />
         <Switch android:id="@+id/daily" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="56dp" android:layout_marginTop="12dp" android:text="@string/daily_scan"
             android:textSize="16sp" android:textColor="@color/ink" />

@@ -28,7 +28,10 @@ namespace OpenSweep.Pages
         {
             InitializeComponent();
             VersionText.Text = "OpenSweep " + SelfInstaller.Version;
-            DataText.Text = "Settings, logs and registry backups are kept in " + AppPaths.DataDir;
+            LanguageBox.Items.Add(new ComboBoxItem { Tag = Loc.SystemDefault, Content = Loc.T("FollowSystem") });
+            foreach (var language in Loc.Languages)
+                LanguageBox.Items.Add(new ComboBoxItem { Tag = language.Key, Content = language.Value });
+            DataText.Text = Loc.T("SettingsLogsAndRegistryBackupsAreKept") + AppPaths.DataDir;
         }
 
         public async void OnNavigatedTo()
@@ -40,6 +43,7 @@ namespace OpenSweep.Pages
             SilentBox.IsChecked = s.SilentAppUpdates;
             UnknownBox.IsChecked = s.IncludeUnknownVersions;
             OnlineBox.IsChecked = s.WindowsUpdateOnline;
+            SelectLanguage();
             _loadingTheme = true;
             ThemeBox.SelectedItem = ThemeBox.Items.OfType<ComboBoxItem>().FirstOrDefault(i => (string)i.Tag == s.Theme) ?? ThemeBox.Items[0];
             _loadingTheme = false;
@@ -64,6 +68,40 @@ namespace OpenSweep.Pages
             s.Save();
         }
 
+        bool _selectingLanguage;
+
+        void SelectLanguage()
+        {
+            _selectingLanguage = true;
+            LanguageBox.SelectedItem = LanguageBox.Items.OfType<ComboBoxItem>()
+                .FirstOrDefault(i => (string)i.Tag == AppSettings.Current.Language) ?? LanguageBox.Items[0];
+            _selectingLanguage = false;
+        }
+
+        async void Language_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (_selectingLanguage || !(LanguageBox.SelectedItem is ComboBoxItem selected)) return;
+            string preference = (string)selected.Tag;
+            var settings = AppSettings.Current;
+            if (preference == settings.Language) return;
+            bool refresh = Loc.Resolve(preference) != Loc.Current;
+            if (refresh && (Ui.IsBusy || !ApplyButton.IsEnabled || !InstallButton.IsEnabled))
+            {
+                SelectLanguage();
+                Ui.Info(Loc.T("WaitForTheCurrentTaskToFinish"));
+                return;
+            }
+            settings.Language = preference;
+            settings.Save();
+            if (!refresh) return;
+            MainWindow.Instance.ChangeLanguage(preference);
+            ((ComboBoxItem)LanguageBox.Items[0]).Content = Loc.T("FollowSystem");
+            DataText.Text = Loc.T("SettingsLogsAndRegistryBackupsAreKept") + AppPaths.DataDir;
+            SystemText.Text = SystemInfo.Summary;
+            UpdateInstallState();
+            await RefreshScheduleAsync();
+        }
+
         bool _loadingTheme;
 
         void Theme_Changed(object sender, SelectionChangedEventArgs e)
@@ -86,10 +124,10 @@ namespace OpenSweep.Pages
 
         void AddExclusion_Click(object sender, RoutedEventArgs e)
         {
-            var path = Ui.PickFolder("Choose a folder that OpenSweep should never clean.");
+            var path = Ui.PickFolder(Loc.T("ChooseAFolderThatOpenSweepShouldNever"));
             if (path == null) return;
             var s = AppSettings.Current;
-            if (s.IsExcluded(path)) { Ui.Info("That folder is already excluded."); return; }
+            if (s.IsExcluded(path)) { Ui.Info(Loc.T("ThatFolderIsAlreadyExcluded")); return; }
             // A new parent folder makes exclusions inside it redundant.
             s.ExcludedPaths.RemoveAll(p => string.IsNullOrWhiteSpace(p) || IsInside(p, path));
             s.ExcludedPaths.Add(path);
@@ -108,7 +146,7 @@ namespace OpenSweep.Pages
         void RemoveExclusion_Click(object sender, RoutedEventArgs e)
         {
             var selected = ExclusionsList.SelectedItems.OfType<string>().ToList();
-            if (selected.Count == 0) { Ui.Info("Select one or more folders in the list first."); return; }
+            if (selected.Count == 0) { Ui.Info(Loc.T("SelectOneOrMoreFoldersInThe")); return; }
             AppSettings.Current.ExcludedPaths.RemoveAll(p => selected.Contains(p));
             AppSettings.Current.Save();
             RefreshExclusions();
@@ -125,19 +163,19 @@ namespace OpenSweep.Pages
 
         async Task RefreshScheduleAsync()
         {
-            ScheduleStatus.Text = "Checking Task Scheduler…";
+            ScheduleStatus.Text = Loc.T("CheckingTaskScheduler");
             bool exists;
             try { exists = await Scheduler.ExistsAsync(); }
             catch (Exception ex)
             {
                 Log.Write("Schedule check: " + ex.Message);
-                ScheduleStatus.Text = "Couldn't read Task Scheduler.";
+                ScheduleStatus.Text = Loc.T("CouldnTReadTaskScheduler");
                 return;
             }
             var s = AppSettings.Current;
-            ScheduleStatus.Text = !exists ? "Automatic cleaning is off."
-                : s.Schedule == "Off" ? $"A task named \"{Scheduler.TaskName}\" exists in Task Scheduler. Choose Off and click Apply to remove it."
-                : $"Automatic cleaning is on: {(s.Schedule == "Weekly" ? "every Sunday" : "every day")} at {s.ScheduleTime}.";
+            ScheduleStatus.Text = !exists ? Loc.T("AutomaticCleaningIsOff")
+                : s.Schedule == "Off" ? Loc.F("ATaskNamedExistsInTaskScheduler", Scheduler.TaskName)
+                : Loc.F("AutomaticCleaningIsOnAt", (s.Schedule == "Weekly" ? Loc.T("EverySunday") : Loc.T("EveryDay2")), s.ScheduleTime);
         }
 
         async void ApplySchedule_Click(object sender, RoutedEventArgs e)
@@ -149,7 +187,7 @@ namespace OpenSweep.Pages
             {
                 AppState.Instance.SaveChecked();
                 var error = await Scheduler.ApplyAsync(schedule, time, SelfInstaller.IsInstalled ? SelfInstaller.InstalledExe : null);
-                if (error != null) { Ui.Warn("Couldn't change the schedule:\n\n" + error); return; }
+                if (error != null) { Ui.Warn(Loc.T("CouldnTChangeTheSchedule") + error); return; }
                 var s = AppSettings.Current;
                 s.Schedule = schedule;
                 if (schedule != "Off" && TimeSpan.TryParse(time, out var ts)) s.ScheduleTime = $"{ts.Hours:00}:{ts.Minutes:00}";
@@ -160,7 +198,7 @@ namespace OpenSweep.Pages
             catch (Exception ex)
             {
                 Log.Write("Schedule: " + ex);
-                Ui.Error("Couldn't change the schedule:\n\n" + ex.Message);
+                Ui.Error(Loc.T("CouldnTChangeTheSchedule") + ex.Message);
             }
             finally { ApplyButton.IsEnabled = true; }
         }
@@ -170,20 +208,18 @@ namespace OpenSweep.Pages
         void UpdateInstallState()
         {
             if (SelfInstaller.IsRunningInstalledCopy)
-                InstallStatus.Text = $"OpenSweep {SelfInstaller.Version} is installed for this user in {SelfInstaller.InstallDir}.";
+                InstallStatus.Text = Loc.F("OpenSweepIsInstalledForThisUserIn", SelfInstaller.Version, SelfInstaller.InstallDir);
             else if (SelfInstaller.IsInstalled)
-                InstallStatus.Text = $"An installed copy is in {SelfInstaller.InstallDir}, but this window runs from {AppPaths.ExePath}. " +
-                                     $"Updating replaces the installed copy with this version ({SelfInstaller.Version}).";
+                InstallStatus.Text = Loc.F("AnInstalledCopyIsInButThis", SelfInstaller.InstallDir, AppPaths.ExePath, SelfInstaller.Version);
             else
-                InstallStatus.Text = $"Running as a portable app from {AppPaths.ExePath}. Installing copies OpenSweep to " +
-                                     $"{SelfInstaller.InstallDir} and adds it to the Start menu and to Installed apps. " +
-                                     "Administrator rights aren't needed.";
-            InstallButton.Content = SelfInstaller.IsRunningInstalledCopy ? "Repair shortcuts"
-                                  : SelfInstaller.IsInstalled ? "Update installed copy" : "Install";
+                InstallStatus.Text = Loc.F("RunningAsAPortableAppFromInstalling", AppPaths.ExePath) +
+                                     Loc.F("AndAddsItToTheStartMenu", SelfInstaller.InstallDir);
+            InstallButton.Content = SelfInstaller.IsRunningInstalledCopy ? Loc.T("RepairShortcuts")
+                                  : SelfInstaller.IsInstalled ? Loc.T("UpdateInstalledCopy") : Loc.T("Install");
             UninstallButton.IsEnabled = SelfInstaller.IsInstalled;
             ScheduleHint.Visibility = SelfInstaller.IsInstalled ? Visibility.Collapsed : Visibility.Visible;
-            ScheduleHintText.Text = "Scheduled cleaning will start OpenSweep from " + AppPaths.ExePath +
-                                    ". If that file is moved or deleted the schedule stops working, so consider installing OpenSweep below first.";
+            ScheduleHintText.Text = Loc.T("ScheduledCleaningWillStartOpenSweepFrom") + AppPaths.ExePath +
+                                    Loc.T("IfThatFileIsMovedOrDeleted");
         }
 
         async void Install_Click(object sender, RoutedEventArgs e)
@@ -197,34 +233,31 @@ namespace OpenSweep.Pages
                 catch (Exception ex)
                 {
                     Log.Write("Install failed: " + ex);
-                    Ui.Error("Couldn't install OpenSweep:\n\n" + ex.Message +
-                             (ex is IOException ? "\n\nClose any other OpenSweep window and try again." : ""));
+                    Ui.Error(Loc.T("CouldnTInstallOpenSweep") + ex.Message +
+                             (ex is IOException ? Loc.T("CloseAnyOtherOpenSweepWindowAndTry") : ""));
                     return;
                 }
                 if (scheduleError != null)
-                    Ui.Warn("OpenSweep was installed, but its cleaning schedule could not be updated. " +
-                            "Keep the portable copy in place until you reapply the schedule in Settings:\n\n" + scheduleError);
+                    Ui.Warn(Loc.T("OpenSweepWasInstalledButItsCleaningSchedule") + scheduleError);
                 UpdateInstallState();
                 await RefreshScheduleAsync();
             }
             finally { InstallButton.IsEnabled = true; }
 
-            if (repair) { Ui.Info("The shortcuts and the Installed apps entry were repaired."); return; }
-            if (!Ui.Confirm("OpenSweep is installed and can be started from the Start menu.\n\n" +
-                            "Close this window and switch to the installed copy now?")) return;
+            if (repair) { Ui.Info(Loc.T("TheShortcutsAndTheInstalledAppsEntry")); return; }
+            if (!Ui.Confirm(Loc.T("OpenSweepIsInstalledAndCanBeStarted"))) return;
             try
             {
                 Process.Start(SelfInstaller.InstalledExe);
                 Application.Current.Shutdown();
             }
-            catch (Exception ex) { Ui.Error("Couldn't start the installed copy:\n\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.T("CouldnTStartTheInstalledCopy") + ex.Message); }
         }
 
         void Uninstall_Click(object sender, RoutedEventArgs e)
         {
-            var r = Ui.Show("Remove the installed copy of OpenSweep, its shortcuts and the scheduled cleaning task?\n\n" +
-                            "Yes – also delete settings, logs and registry backups\nNo – keep settings and backups\nCancel – keep OpenSweep",
-                            MessageBoxButton.YesNoCancel, MessageBoxImage.Question, "Uninstall OpenSweep");
+            var r = Ui.Show(Loc.T("RemoveTheInstalledCopyOfOpenSweepIts"),
+                            MessageBoxButton.YesNoCancel, MessageBoxImage.Question, Loc.T("UninstallOpenSweep"));
             if (r != MessageBoxResult.Yes && r != MessageBoxResult.No) return;
             bool removeData = r == MessageBoxResult.Yes;
             bool runningInstalled = SelfInstaller.IsRunningInstalledCopy;
@@ -232,27 +265,27 @@ namespace OpenSweep.Pages
             catch (Exception ex)
             {
                 Log.Write("Uninstall failed: " + ex);
-                Ui.Error("Couldn't uninstall OpenSweep:\n\n" + ex.Message);
+                Ui.Error(Loc.T("CouldnTUninstallOpenSweep") + ex.Message);
                 return;
             }
 
             if (runningInstalled)
             {
-                Ui.Info("OpenSweep has been removed and will close now.", "Uninstall OpenSweep");
+                Ui.Info(Loc.T("OpenSweepHasBeenRemovedAndWillClose"), Loc.T("UninstallOpenSweep"));
                 Application.Current.Shutdown();
                 return;
             }
             ScheduleBox.SelectedIndex = 0;
             UpdateInstallState();
             _ = RefreshScheduleAsync();
-            Ui.Info("The installed copy has been removed." +
-                    (removeData ? "\n\nSettings, logs and registry backups will be deleted when you close OpenSweep." : ""),
-                    "Uninstall OpenSweep");
+            Ui.Info(Loc.T("TheInstalledCopyHasBeenRemoved") +
+                    (removeData ? Loc.T("SettingsLogsAndRegistryBackupsWillBe") : ""),
+                    Loc.T("UninstallOpenSweep"));
         }
 
         void DataFolder_Click(object sender, RoutedEventArgs e) => ShellOps.Open(AppPaths.DataDir);
         void LogFolder_Click(object sender, RoutedEventArgs e) => ShellOps.Open(AppPaths.LogDir);
-        void License_Click(object sender, RoutedEventArgs e) => Ui.Info(LicenseText, "OpenSweep license");
+        void License_Click(object sender, RoutedEventArgs e) => Ui.Info(LicenseText, Loc.T("OpenSweepLicense"));
 
         void Website_Click(object sender, RoutedEventArgs e) => OpenUrl("https://github.com/dinesh-devkota/OpenSweep");
 
@@ -261,7 +294,7 @@ namespace OpenSweep.Pages
         static void OpenUrl(string url)
         {
             try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
-            catch (Exception ex) { Ui.Error("Couldn't open your browser:\n" + url + "\n\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.T("CouldnTOpenYourBrowser") + url + "\n\n" + ex.Message); }
         }
     }
 }

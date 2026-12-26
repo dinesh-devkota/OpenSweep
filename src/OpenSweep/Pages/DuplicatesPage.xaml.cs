@@ -31,11 +31,11 @@ namespace OpenSweep.Pages
 
         void AddFolder_Click(object sender, RoutedEventArgs e)
         {
-            var dir = Ui.PickFolder("Choose a folder to search for duplicates");
+            var dir = Ui.PickFolder(Loc.T("ChooseAFolderToSearchForDuplicates"));
             if (dir == null) return;
             dir = dir.TrimEnd('\\');
             if (dir.Length == 2 && dir[1] == ':') dir += "\\";
-            if (_folders.Any(f => Within(dir, f))) { Ui.Info("That folder is already included in the search."); return; }
+            if (_folders.Any(f => Within(dir, f))) { Ui.Info(Loc.T("ThatFolderIsAlreadyIncludedInThe")); return; }
             foreach (var inner in _folders.Where(f => Within(f, dir)).ToList()) _folders.Remove(inner);
             _folders.Add(dir);
         }
@@ -49,7 +49,7 @@ namespace OpenSweep.Pages
         void RemoveFolder_Click(object sender, RoutedEventArgs e)
         {
             if (FolderList.SelectedItem is string dir) _folders.Remove(dir);
-            else Ui.Info("Select a folder in the list first.");
+            else Ui.Info(Loc.T("SelectAFolderInTheListFirst"));
         }
 
         void Cancel_Click(object sender, RoutedEventArgs e) => _cts?.Cancel();
@@ -57,7 +57,7 @@ namespace OpenSweep.Pages
         async void Search_Click(object sender, RoutedEventArgs e)
         {
             if (_cts != null) return;
-            if (_folders.Count == 0) { Ui.Info("Add at least one folder to search."); return; }
+            if (_folders.Count == 0) { Ui.Info(Loc.T("AddAtLeastOneFolderToSearch")); return; }
             var roots = _folders.ToList();
             long minSize = long.Parse((string)((ComboBoxItem)MinSizeBox.SelectedItem).Tag);
             bool skipHidden = SkipHiddenBox.IsChecked == true;
@@ -66,7 +66,7 @@ namespace OpenSweep.Pages
             var ct = _cts.Token;
             SetRunning(true);
             ShowGroups(new List<DupGroup>());
-            StatusText.Text = "Searching…";
+            StatusText.Text = Loc.T("Searching");
             var progress = new Progress<string>(s => StatusText.Text = s);
             try
             {
@@ -75,16 +75,16 @@ namespace OpenSweep.Pages
                     var groups = await Task.Run(() => DuplicateFinder.Find(roots, minSize, skipHidden, progress, ct));
                     ShowGroups(groups);
                     StatusText.Text = groups.Count == 0
-                        ? "No duplicate files found."
-                        : $"Found {Fmt.Count(groups.Count, "group")} of identical files · {Fmt.Bytes(groups.Sum(g => g.Wasted))} could be freed. " +
-                          "Tick the copies to remove, or use “Select all but newest”.";
+                        ? Loc.T("NoDuplicateFilesFound")
+                        : Loc.F("FoundOfIdenticalFilesCouldBeFreed",
+                            Fmt.Count(groups.Count, "group"), Fmt.Bytes(groups.Sum(g => g.Wasted)));
                 }
             }
-            catch (OperationCanceledException) { StatusText.Text = "Search cancelled."; }
+            catch (OperationCanceledException) { StatusText.Text = Loc.T("SearchCancelled"); }
             catch (Exception ex)
             {
                 Log.Write("Duplicate search failed: " + ex);
-                StatusText.Text = "Search failed: " + ex.Message;
+                StatusText.Text = Loc.F("SearchFailed", ex.Message);
             }
             finally
             {
@@ -115,7 +115,8 @@ namespace OpenSweep.Pages
         void UpdateSelected()
         {
             var chosen = _groups.SelectMany(g => g.Files).Where(f => f.IsChecked).ToList();
-            SelectedText.Text = chosen.Count == 0 ? "" : $"{Fmt.Count(chosen.Count, "file")} selected · {Fmt.Bytes(chosen.Sum(f => f.Size))}";
+            SelectedText.Text = chosen.Count == 0 ? "" : Loc.F("Selected",
+                Fmt.Count(chosen.Count, "file"), Fmt.Bytes(chosen.Sum(f => f.Size)));
         }
 
         void FileCheck_Click(object sender, RoutedEventArgs e)
@@ -123,7 +124,7 @@ namespace OpenSweep.Pages
             if ((sender as FrameworkElement)?.DataContext is DupFile f && f.IsChecked && f.Group.Files.All(x => x.IsChecked))
             {
                 f.IsChecked = false;
-                StatusText.Text = "One copy in every group is always kept – untick another copy first if you want to remove this one.";
+                StatusText.Text = Loc.T("OneCopyInEveryGroupIsAlways");
             }
             UpdateSelected();
         }
@@ -142,7 +143,7 @@ namespace OpenSweep.Pages
         {
             if (!Ui.IsRowOrButton(ResultsGrid, e)) return;
             if (ResultsGrid.SelectedItem is DupFile f) ShellOps.ShowInExplorer(File.Exists(f.FullPath) ? f.FullPath : f.Folder);
-            else if (!(e is MouseButtonEventArgs)) Ui.Info("Select a file in the list first.");
+            else if (!(e is MouseButtonEventArgs)) Ui.Info(Loc.T("SelectAFileInTheListFirst"));
         }
 
         async void Delete_Click(object sender, RoutedEventArgs e)
@@ -151,17 +152,17 @@ namespace OpenSweep.Pages
             var marked = _groups.SelectMany(g => g.Files).Where(f => f.IsChecked).ToList();
             if (marked.Count == 0)
             {
-                Ui.Info("Tick the copies you want to remove first, or use “Keep newest”.");
+                Ui.Info(Loc.T("TickTheCopiesYouWantToRemove"));
                 return;
             }
-            if (!Ui.ConfirmWarn($"Move {Fmt.Count(marked.Count, "selected duplicate file")} ({Fmt.Bytes(marked.Sum(f => f.Size))}) to the Recycle Bin?\n\n" +
-                                "Files are rechecked before removal, and one verified copy is kept. Windows asks first if something can't be recycled and would be deleted for good.",
-                                "Delete duplicates")) return;
+            if (!Ui.ConfirmWarn(Loc.F("MoveToTheRecycleBinFilesAre",
+                    Fmt.Count(marked.Count, "selected duplicate file"), Fmt.Bytes(marked.Sum(f => f.Size))),
+                    Loc.T("DeleteDuplicates"))) return;
 
             _cts = new CancellationTokenSource();
             var ct = _cts.Token;
             SetRunning(true);
-            StatusText.Text = "Rechecking duplicate files…";
+            StatusText.Text = Loc.T("RecheckingDuplicateFiles");
             try
             {
                 using (Ui.Busy())
@@ -172,7 +173,7 @@ namespace OpenSweep.Pages
                     foreach (var skipped in plan.Skipped) skipped.Key.Status = skipped.Value;
                     if (plan.Files.Count == 0)
                     {
-                        StatusText.Text = "Nothing was deleted. The files or their kept copies changed, are unavailable, or are excluded. Search again.";
+                        StatusText.Text = Loc.T("NothingWasDeletedTheFilesOrTheir");
                         return;
                     }
                     // The plan holds verified kept copies open until the shell operation has completed.
@@ -182,19 +183,19 @@ namespace OpenSweep.Pages
                     foreach (var file in plan.Files)
                     {
                         if (goneSet.Contains(file.FullPath)) { file.Group.Files.Remove(file); removed++; freed += file.Size; }
-                        else file.Status = "Not removed (in use, protected or skipped)";
+                        else file.Status = Loc.T("NotRemovedInUseProtectedOrSkipped");
                     }
                     ShowGroups(_groups.Where(g => g.Files.Count > 1).ToList());
-                    StatusText.Text = $"Removed {Fmt.Count(removed, "file")} ({Fmt.Bytes(freed)})." +
-                                      (removed < plan.Files.Count ? $" {plan.Files.Count - removed} could not be removed." : "") +
-                                      (plan.Skipped.Count > 0 ? $" {Fmt.Count(plan.Skipped.Count, "file")} skipped for safety. Search again." : "");
+                    StatusText.Text = Loc.F("Removed3", Fmt.Count(removed, "file"), Fmt.Bytes(freed)) +
+                        (removed < plan.Files.Count ? Loc.F("CouldNotBeRemoved", plan.Files.Count - removed) : "") +
+                        (plan.Skipped.Count > 0 ? Loc.F("SkippedForSafetySearchAgain", Fmt.Count(plan.Skipped.Count, "file")) : "");
                 }
             }
-            catch (OperationCanceledException) { StatusText.Text = "Duplicate verification cancelled. Nothing was deleted."; }
+            catch (OperationCanceledException) { StatusText.Text = Loc.T("DuplicateVerificationCancelledNothingWasDeleted"); }
             catch (Exception ex)
             {
                 Log.Write("Duplicate deletion failed: " + ex);
-                StatusText.Text = "Could not remove duplicates: " + ex.Message;
+                StatusText.Text = Loc.F("CouldNotRemoveDuplicates", ex.Message);
             }
             finally
             {

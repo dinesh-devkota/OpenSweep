@@ -1,0 +1,10 @@
+<resources>
+    <string name="scan_notification_channel">Проверка памяти</string>
+    <string name="scan_notification_title">Файлы готовы к просмотру</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">Найден %d временный файл или файл метаданных. Нажмите для новой проверки.</item>
+        <item quantity="few">Найдено %d временных файла или файла метаданных. Нажмите для новой проверки.</item>
+        <item quantity="many">Найдено %d временных файлов или файлов метаданных. Нажмите для новой проверки.</item>
+        <item quantity="other">Найдено %d временного файла или файла метаданных. Нажмите для новой проверки.</item>
+    </plurals>
+</resources>

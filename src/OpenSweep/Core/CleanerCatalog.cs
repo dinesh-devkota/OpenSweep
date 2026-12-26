@@ -50,15 +50,15 @@ namespace OpenSweep.Core
             catch { return false; }
         }
 
+        static string AppsGroup => Loc.T("Applications");
+        static string DeveloperGroup => Loc.T("DeveloperTools");
+
         static string IconFor(string group)
         {
-            switch (group)
-            {
-                case "Windows": return "\uE770";
-                case "Applications": return "\uE71D";
-                case "Developer tools": return "\uE943";
-                default: return "\uE774";
-            }
+            if (group == "Windows") return "\uE770";
+            if (group == AppsGroup) return "\uE71D";
+            if (group == DeveloperGroup) return "\uE943";
+            return "\uE774";
         }
 
         static CleanerItem Item(string id, string group, string name, string desc, bool on, params FileRule[] rules) =>
@@ -67,49 +67,49 @@ namespace OpenSweep.Core
         static void AddWindows(List<CleanerItem> l)
         {
             const string g = "Windows";
-            l.Add(Item("win.usertemp", g, "Temporary files", "Files left in your personal Temp folder.", true,
+            l.Add(Item("win.usertemp", g, Loc.T("TemporaryFiles"), Loc.T("FilesLeftInYourPersonalTempFolder"), true,
                 Contents(Path.GetTempPath(), tempAge: true)));
             l.Add(new CleanerItem
             {
-                Id = "win.systemtemp", Group = g, Name = "Windows temporary files", DefaultOn = true, NeedsAdmin = true,
-                Description = "Files left in the Windows Temp folder.", Rules = () => new[] { Contents(P(Win, "Temp"), tempAge: true) }
+                Id = "win.systemtemp", Group = g, Name = Loc.T("WindowsTemporaryFiles"), DefaultOn = true, NeedsAdmin = true,
+                Description = Loc.T("FilesLeftInTheWindowsTempFolder"), Rules = () => new[] { Contents(P(Win, "Temp"), tempAge: true) }
             });
-            l.Add(new CleanerItem { Id = "win.recycle", Group = g, Name = "Recycle Bin", Kind = CleanKind.RecycleBin, DefaultOn = false,
-                Description = "Permanently deletes everything in the Recycle Bin on all drives." });
-            l.Add(Item("win.thumbs", g, "Thumbnail cache", "Explorer picture thumbnails. Clear only to troubleshoot thumbnails; rebuilding them can slow folder browsing.", false,
+            l.Add(new CleanerItem { Id = "win.recycle", Group = g, Name = Loc.T("RecycleBin"), Kind = CleanKind.RecycleBin, DefaultOn = false,
+                Description = Loc.T("PermanentlyDeletesEverythingInTheRecycleBin") });
+            l.Add(Item("win.thumbs", g, Loc.T("ThumbnailCache"), Loc.T("ExplorerPictureThumbnailsClearOnlyToTroubleshoot"), false,
                 Files(P(Local, @"Microsoft\Windows\Explorer"), "thumbcache_*.db")));
-            l.Add(Item("win.inetcache", g, "Internet cache (Windows)", "Cached web content used by Windows and Office.", true,
+            l.Add(Item("win.inetcache", g, Loc.T("InternetCacheWindows"), Loc.T("CachedWebContentUsedByWindowsAnd"), true,
                 Contents(P(Local, @"Microsoft\Windows\INetCache"))));
-            l.Add(Item("win.wer", g, "Windows error reports", "Crash reports, including reports still waiting to be sent. Keep them for troubleshooting unless you explicitly choose to remove them.", false,
+            l.Add(Item("win.wer", g, Loc.T("WindowsErrorReports"), Loc.T("CrashReportsIncludingReportsStillWaitingTo"), false,
                 Contents(P(ProgramData, @"Microsoft\Windows\WER\ReportArchive")), Contents(P(ProgramData, @"Microsoft\Windows\WER\ReportQueue")),
                 Contents(P(ProgramData, @"Microsoft\Windows\WER\Temp")), Contents(P(Local, @"Microsoft\Windows\WER\ReportArchive")),
                 Contents(P(Local, @"Microsoft\Windows\WER\ReportQueue"))));
-            l.Add(Item("win.dumps", g, "Memory dumps", "Crash dump files used to diagnose Windows and app crashes. Removing them does not fix the cause of a crash.", false,
+            l.Add(Item("win.dumps", g, Loc.T("MemoryDumps"), Loc.T("CrashDumpFilesUsedToDiagnoseWindows"), false,
                 Files(Win, "MEMORY.DMP"), Contents(P(Win, "Minidump")), Contents(P(Local, "CrashDumps")),
                 Contents(P(Win, "LiveKernelReports"))));
             var logs = Tree(P(Win, "Logs"), "*.log", "*.etl", "*.cab");
             logs.UseTempAge = true;
-            l.Add(new CleanerItem { Id = "win.logs", Group = g, Name = "Windows log files", DefaultOn = false, NeedsAdmin = true,
-                Description = "Setup, update and servicing logs in Windows\\Logs. Keep these diagnostic records unless you no longer need them.", Rules = () => new[] { logs } });
-            l.Add(Item("win.dxcache", g, "DirectX shader cache", "Graphics shader caches. Clear only to troubleshoot graphics; rebuilding can cause stutter and longer loading times.", false,
+            l.Add(new CleanerItem { Id = "win.logs", Group = g, Name = Loc.T("WindowsLogFiles"), DefaultOn = false, NeedsAdmin = true,
+                Description = Loc.T("SetupUpdateAndServicingLogsInWindows"), Rules = () => new[] { logs } });
+            l.Add(Item("win.dxcache", g, Loc.T("DirectXShaderCache"), Loc.T("GraphicsShaderCachesClearOnlyToTroubleshoot"), false,
                 Contents(P(Local, "D3DSCache")), Contents(P(Local, @"NVIDIA\DXCache")), Contents(P(Local, @"NVIDIA\GLCache")),
                 Contents(P(Local, @"AMD\DxCache")), Contents(P(Local, @"AMD\DxcCache")), Contents(P(Local, @"AMD\GLCache")),
                 Contents(P(Local, @"Intel\ShaderCache"))));
-            l.Add(new CleanerItem { Id = "win.delivery", Group = g, Name = "Delivery Optimization files", Kind = CleanKind.DeliveryOptimization,
-                DefaultOn = true, NeedsAdmin = true, Description = "Update files cached for sharing with other PCs." });
-            l.Add(new CleanerItem { Id = "win.wucache", Group = g, Name = "Windows Update download cache", Kind = CleanKind.WindowsUpdateCache,
-                NeedsAdmin = true, Description = "Already-downloaded update packages (briefly stops the Windows Update service)." });
+            l.Add(new CleanerItem { Id = "win.delivery", Group = g, Name = Loc.T("DeliveryOptimizationFiles"), Kind = CleanKind.DeliveryOptimization,
+                DefaultOn = true, NeedsAdmin = true, Description = Loc.T("UpdateFilesCachedForSharingWithOther") });
+            l.Add(new CleanerItem { Id = "win.wucache", Group = g, Name = Loc.T("WindowsUpdateDownloadCache"), Kind = CleanKind.WindowsUpdateCache,
+                NeedsAdmin = true, Description = Loc.T("AlreadyDownloadedUpdatePackagesBrieflyStopsThe") });
             var prefetch = Files(P(Win, "Prefetch"), "*.pf");
             prefetch.MinAgeDays = 30;
-            l.Add(new CleanerItem { Id = "win.prefetch", Group = g, Name = "Old Prefetch data", NeedsAdmin = true,
-                Description = "Prefetch files for apps not used in the last 30 days.", Rules = () => new[] { prefetch } });
-            l.Add(new CleanerItem { Id = "win.recent", Group = g, Name = "Recent documents list", IsPrivacy = true,
-                Description = "Shortcuts in the Recent items list (your files are not touched).",
+            l.Add(new CleanerItem { Id = "win.prefetch", Group = g, Name = Loc.T("OldPrefetchData"), NeedsAdmin = true,
+                Description = Loc.T("PrefetchFilesForAppsNotUsedIn"), Rules = () => new[] { prefetch } });
+            l.Add(new CleanerItem { Id = "win.recent", Group = g, Name = Loc.T("RecentDocumentsList"), IsPrivacy = true,
+                Description = Loc.T("ShortcutsInTheRecentItemsListYour"),
                 Rules = () => new[] { Files(P(Roaming, @"Microsoft\Windows\Recent"), "*.lnk") } });
-            l.Add(new CleanerItem { Id = "win.dns", Group = g, Name = "DNS cache", Kind = CleanKind.DnsCache, DefaultOn = false,
-                Description = "Flushes cached DNS lookups for network troubleshooting. This does not free disk space or speed up normal browsing." });
-            l.Add(new CleanerItem { Id = "win.clipboard", Group = g, Name = "Clipboard", Kind = CleanKind.Clipboard, IsPrivacy = true,
-                Description = "Clears the current clipboard contents." });
+            l.Add(new CleanerItem { Id = "win.dns", Group = g, Name = Loc.T("DNSCache"), Kind = CleanKind.DnsCache, DefaultOn = false,
+                Description = Loc.T("FlushesCachedDNSLookupsForNetworkTroubleshooting") });
+            l.Add(new CleanerItem { Id = "win.clipboard", Group = g, Name = Loc.T("Clipboard"), Kind = CleanKind.Clipboard, IsPrivacy = true,
+                Description = Loc.T("ClearsTheCurrentClipboardContents") });
         }
 
         static IEnumerable<string> ChromiumProfiles(string userData)
@@ -145,15 +145,15 @@ namespace OpenSweep.Core
                 new CleanerItem { Id = $"{id}.{suffix}", Group = browser, Name = name, Description = desc, DefaultOn = on,
                     IsPrivacy = privacy, AppName = browser, Processes = procs, Rules = rules };
 
-            l.Add(Make("cache", "Internet cache", $"Cached pages, images and scripts. {browser} stays signed in.", true, false, Cache));
-            l.Add(Make("shadercache", "Graphics and shader cache", "For graphics troubleshooting. Rebuilding this cache can slow rendering temporarily.", false, false, GraphicsCache));
-            l.Add(Make("history", "History", "Browsing history, typed addresses and top sites.", false, true,
+            l.Add(Make("cache", Loc.T("InternetCache"), Loc.F("CachedPagesImagesAndScriptsStaysSigned", browser), true, false, Cache));
+            l.Add(Make("shadercache", Loc.T("GraphicsAndShaderCache"), Loc.T("ForGraphicsTroubleshootingRebuildingThisCacheCan"), false, false, GraphicsCache));
+            l.Add(Make("history", Loc.T("History"), Loc.T("BrowsingHistoryTypedAddressesAndTopSites"), false, true,
                 () => ChromiumProfiles(userData).Select(p => Files(p, "History", "History-journal", "Visited Links", "Top Sites",
                     "Top Sites-journal", "Shortcuts", "Shortcuts-journal", "Network Action Predictor", "Network Action Predictor-journal"))));
-            l.Add(Make("cookies", "Cookies", "Website cookies. This signs you out of websites.", false, true,
+            l.Add(Make("cookies", Loc.T("Cookies"), Loc.T("WebsiteCookiesThisSignsYouOutOf"), false, true,
                 () => ChromiumProfiles(userData).SelectMany(p => new[]
                     { Files(P(p, "Network"), "Cookies", "Cookies-journal"), Files(p, "Cookies", "Cookies-journal") })));
-            l.Add(Make("session", "Session (open tabs)", "Saved tabs used to restore your last browsing session.", false, true,
+            l.Add(Make("session", Loc.T("SessionOpenTabs"), Loc.T("SavedTabsUsedToRestoreYourLast"), false, true,
                 () => ChromiumProfiles(userData).SelectMany(p => new[]
                     { Contents(P(p, "Sessions")), Files(p, "Current Session", "Current Tabs", "Last Session", "Last Tabs") })));
         }
@@ -170,26 +170,26 @@ namespace OpenSweep.Core
             }
             const string g = "Mozilla Firefox";
             var procs = new[] { "firefox" };
-            l.Add(new CleanerItem { Id = "firefox.cache", Group = g, Name = "Internet cache", DefaultOn = true, AppName = g, Processes = procs,
-                Description = "Cached pages, images and scripts. Firefox stays signed in.",
+            l.Add(new CleanerItem { Id = "firefox.cache", Group = g, Name = Loc.T("InternetCache"), DefaultOn = true, AppName = g, Processes = procs,
+                Description = Loc.T("CachedPagesImagesAndScriptsFirefoxStays"),
                 Rules = () => Dirs(local).SelectMany(d => new[] { "cache2", "startupCache", "thumbnails", "jumpListCache", "OfflineCache" }
                     .Select(s => Contents(P(d, s)))) });
-            l.Add(new CleanerItem { Id = "firefox.cookies", Group = g, Name = "Cookies", IsPrivacy = true, AppName = g, Processes = procs,
-                Description = "Website cookies. This signs you out of websites.",
+            l.Add(new CleanerItem { Id = "firefox.cookies", Group = g, Name = Loc.T("Cookies"), IsPrivacy = true, AppName = g, Processes = procs,
+                Description = Loc.T("WebsiteCookiesThisSignsYouOutOf"),
                 Rules = () => Dirs(roaming).Select(d => Files(d, "cookies.sqlite", "cookies.sqlite-wal", "cookies.sqlite-shm")) });
-            l.Add(new CleanerItem { Id = "firefox.session", Group = g, Name = "Session (open tabs)", IsPrivacy = true, AppName = g, Processes = procs,
-                Description = "Saved tabs used to restore your last browsing session.",
+            l.Add(new CleanerItem { Id = "firefox.session", Group = g, Name = Loc.T("SessionOpenTabs"), IsPrivacy = true, AppName = g, Processes = procs,
+                Description = Loc.T("SavedTabsUsedToRestoreYourLast"),
                 Rules = () => Dirs(roaming).SelectMany(d => new[] { Contents(P(d, "sessionstore-backups")), Files(d, "sessionstore.jsonlz4") }) });
         }
 
         static void AddApps(List<CleanerItem> l)
         {
-            const string g = "Applications";
+            string g = AppsGroup;
             CleanerItem App(string id, string name, string desc, string[] procs, Func<IEnumerable<FileRule>> rules) =>
                 new CleanerItem { Id = id, Group = g, Name = name, Description = desc, AppName = name, Processes = procs, Rules = rules };
 
             var teamsNew = P(Local, @"Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams\EBWebView");
-            l.Add(App("app.teams", "Microsoft Teams", "Teams web cache. You stay signed in.", new[] { "ms-teams", "Teams" }, () =>
+            l.Add(App("app.teams", "Microsoft Teams", Loc.T("TeamsWebCacheYouStaySignedIn"), new[] { "ms-teams", "Teams" }, () =>
             {
                 var rules = new List<FileRule>();
                 try
@@ -202,27 +202,27 @@ namespace OpenSweep.Core
                 rules.AddRange(new[] { "Cache", "Code Cache", "GPUCache", "tmp" }.Select(s => Contents(P(Roaming, @"Microsoft\Teams", s))));
                 return rules;
             }));
-            l.Add(App("app.vscode", "Visual Studio Code", "Editor caches, cached extension packages and logs.", new[] { "Code" },
+            l.Add(App("app.vscode", "Visual Studio Code", Loc.T("EditorCachesCachedExtensionPackagesAndLogs"), new[] { "Code" },
                 () => new[] { "Cache", "CachedData", "Code Cache", "GPUCache", "CachedExtensionVSIXs", "logs" }.Select(s => Contents(P(Roaming, "Code", s)))));
-            l.Add(App("app.discord", "Discord", "Discord media cache.", new[] { "Discord" },
+            l.Add(App("app.discord", "Discord", Loc.T("DiscordMediaCache"), new[] { "Discord" },
                 () => new[] { "Cache", "Code Cache", "GPUCache" }.Select(s => Contents(P(Roaming, "discord", s)))));
-            l.Add(App("app.slack", "Slack", "Slack media cache.", new[] { "slack" },
+            l.Add(App("app.slack", "Slack", Loc.T("SlackMediaCache"), new[] { "slack" },
                 () => new[] { "Cache", "Code Cache", "GPUCache", @"Service Worker\CacheStorage" }.Select(s => Contents(P(Roaming, "Slack", s)))));
-            l.Add(App("app.spotify", "Spotify", "Cached songs and artwork (re-downloaded when needed).", new[] { "Spotify" },
+            l.Add(App("app.spotify", "Spotify", Loc.T("CachedSongsAndArtworkReDownloadedWhen"), new[] { "Spotify" },
                 () => new[] { Contents(P(Local, @"Spotify\Data")), Contents(P(Local, @"Spotify\Browser\Cache")) }));
         }
 
         static void AddDeveloper(List<CleanerItem> l)
         {
-            const string g = "Developer tools";
+            string g = DeveloperGroup;
             CleanerItem Dev(string id, string name, string desc, params FileRule[] rules) =>
-                Item(id, g, name, desc + " Re-downloaded automatically when needed.", false, rules);
-            l.Add(Dev("dev.npm", "npm cache", "Downloaded npm packages.", Contents(P(Local, "npm-cache"))));
-            l.Add(Dev("dev.yarn", "Yarn cache", "Downloaded Yarn packages.", Contents(P(Local, @"Yarn\Cache"))));
-            l.Add(Dev("dev.pip", "pip cache", "Downloaded Python packages.", Contents(P(Local, @"pip\Cache"))));
-            l.Add(Dev("dev.nuget", "NuGet HTTP cache", "Cached NuGet feed responses (installed packages are kept).",
+                Item(id, g, name, desc + Loc.T("ReDownloadedAutomaticallyWhenNeeded"), false, rules);
+            l.Add(Dev("dev.npm", Loc.T("NpmCache"), Loc.T("DownloadedNpmPackages"), Contents(P(Local, "npm-cache"))));
+            l.Add(Dev("dev.yarn", Loc.T("YarnCache"), Loc.T("DownloadedYarnPackages"), Contents(P(Local, @"Yarn\Cache"))));
+            l.Add(Dev("dev.pip", Loc.T("PipCache"), Loc.T("DownloadedPythonPackages"), Contents(P(Local, @"pip\Cache"))));
+            l.Add(Dev("dev.nuget", Loc.T("NuGetHTTPCache"), Loc.T("CachedNuGetFeedResponsesInstalledPackagesAre"),
                 Contents(P(Local, @"NuGet\v3-cache")), Contents(P(Local, @"NuGet\plugins-cache"))));
-            l.Add(Dev("dev.go", "Go build cache", "Compiled Go build outputs.", Contents(P(Local, "go-build"))));
+            l.Add(Dev("dev.go", Loc.T("GoBuildCache"), Loc.T("CompiledGoBuildOutputs"), Contents(P(Local, "go-build"))));
         }
     }
 }

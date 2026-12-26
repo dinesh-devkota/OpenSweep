@@ -65,7 +65,7 @@ final class FilePreview implements AutoCloseable {
         view.setImageResource(mime.startsWith("video/") || mime.startsWith("audio/")
                 ? android.R.drawable.ic_media_play : mime.startsWith("image/")
                 ? android.R.drawable.ic_menu_gallery : android.R.drawable.ic_menu_agenda);
-        view.setContentDescription(context.getString(R.string.preview_open) + ": " + file.name);
+        view.setContentDescription(view.getContext().getString(R.string.preview_open) + ": " + file.name);
         view.setTag(null);
         if (closed || (!mime.startsWith("image/") && !mime.startsWith("video/"))) return;
         String key = file.absolutePath + '\n' + file.size + '\n' + file.modifiedMillis;
