@@ -48,14 +48,21 @@ namespace OpenSweep.Core
 
     public static class StartupReport
     {
+        public static string StateText(StartupState state) =>
+            state == StartupState.Enabled ? Loc.T("Enabled")
+            : state == StartupState.Disabled ? Loc.T("Disabled") : Loc.T("Unknown");
+
         public static string Csv(IEnumerable<StartupReportRow> rows)
         {
             if (rows == null) throw new ArgumentNullException(nameof(rows));
-            var text = new StringBuilder("Name,Publisher,Status,Location,Command,Executable\r\n");
+            var text = new StringBuilder(string.Join(",", new[] {
+                Loc.T("Name"), Loc.T("Publisher"), Loc.T("Status"),
+                Loc.T("Location"), Loc.T("Command"), Loc.T("Executable")
+            }.Select(h => h.IndexOfAny(new[] { ',', '"', '\r', '\n' }) >= 0 ? CsvReport.EncodeCell(h) : h))).Append("\r\n");
             foreach (var row in rows)
             {
-                if (row == null) throw new ArgumentException("Report rows cannot be null.", nameof(rows));
-                text.Append(string.Join(",", new[] { row.Name, row.Publisher, row.State.ToString(),
+                if (row == null) throw new ArgumentException(Loc.T("ReportRowsCannotBeNull"), nameof(rows));
+                text.Append(string.Join(",", new[] { row.Name, row.Publisher, StateText(row.State),
                     row.Location, row.Command, row.FilePath }.Select(CsvReport.EncodeCell))).Append("\r\n");
             }
             return text.ToString();

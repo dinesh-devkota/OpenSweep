@@ -17,4 +17,8 @@
     <Compile Include="../../src/OpenSweep/Core/CleanRunner.cs" Link="Production/CleanRunner.cs" />
     <Compile Include="../../src/OpenSweep/Core/DuplicateFinder.cs" Link="Production/DuplicateFinder.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/OpenSweep/Core/Loc.cs" Link="Production/Loc.cs" />
+    <EmbeddedResource Include="../../src/OpenSweep/Languages/*.xml" WithCulture="false" LogicalName="OpenSweep.Languages.%(Filename).xml" />
+  </ItemGroup>
 </Project>

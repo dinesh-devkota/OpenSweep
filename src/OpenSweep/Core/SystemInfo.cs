@@ -14,7 +14,10 @@ namespace OpenSweep.Core
 
         public static Task EnsureLoadedAsync() => InitialLoad.Value;
 
-        public static string OsName { get; private set; } = "Windows";
+        static string _osCaption = "Windows";
+        static string _osBuild;
+        public static string OsName => _osCaption + (_osBuild == null ? ""
+            : Loc.F("Build", _osBuild));
         public static string Cpu { get; private set; } = "";
         public static string Gpu { get; private set; } = "";
         public static long RamBytes { get; private set; }
@@ -36,7 +39,8 @@ namespace OpenSweep.Core
                     var display = k?.GetValue("DisplayVersion") as string;
                     var build = k?.GetValue("CurrentBuild") as string;
                     var ubr = k?.GetValue("UBR");
-                    OsName = $"{caption} {display}".Trim() + (build != null ? $" (build {build}{(ubr != null ? "." + ubr : "")})" : "");
+                    _osCaption = $"{caption} {display}".Trim();
+                    _osBuild = build == null ? null : build + (ubr != null ? "." + ubr : "");
                 }
             }
             catch { }
@@ -67,7 +71,7 @@ namespace OpenSweep.Core
             {
                 var parts = new List<string> { OsName };
                 if (Cpu.Length > 0) parts.Add(Cpu);
-                if (RamBytes > 0) parts.Add($"{Math.Round(RamBytes / 1073741824.0)} GB RAM");
+                if (RamBytes > 0) parts.Add(Loc.F("GBRAM", Math.Round(RamBytes / 1073741824.0)));
                 if (Gpu.Length > 0) parts.Add(Gpu);
                 return string.Join("  ·  ", parts);
             }

@@ -54,7 +54,7 @@ namespace OpenSweep.Core
                         p.WaitForExit();
                     }
                     ct.ThrowIfCancellationRequested();
-                    if (outputError != null) throw new InvalidOperationException("Reading process output failed.", outputError);
+                    if (outputError != null) throw new InvalidOperationException(Loc.T("ReadingProcessOutputFailed"), outputError);
                     return p.ExitCode;
                 }
             }, ct);

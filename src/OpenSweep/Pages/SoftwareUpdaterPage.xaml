@@ -10,14 +10,14 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <TextBlock Style="{StaticResource H1}" Text="Software updater"/>
+            <TextBlock Style="{StaticResource H1}" Text="{StaticResource Strings.SoftwareUpdater}"/>
             <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,20"
-                       Text="Keep your apps current with Windows Package Manager. Updates come from each publisher's official source and are verified by winget."/>
+                       Text="{StaticResource Strings.KeepYourAppsCurrentWithWindowsPackage}"/>
             <Border x:Name="WingetMissing" Style="{StaticResource WarnBanner}" Margin="0,0,0,12" Visibility="Collapsed">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Content="Get App Installer" Click="GetWinget_Click" Margin="12,0,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="{StaticResource Strings.GetAppInstaller}" Click="GetWinget_Click" Margin="12,0,0,0"/>
                     <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource Warn}"
-                               Text="Windows Package Manager (winget) was not found. Install “App Installer” from the Microsoft Store, then come back here."/>
+                               Text="{StaticResource Strings.WindowsPackageManagerWingetWasNotFound}"/>
                 </DockPanel>
             </Border>
         </StackPanel>
@@ -25,11 +25,11 @@
         <Border Grid.Row="1" Style="{StaticResource Card}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Margin="0,0,0,18">
-                    <TextBlock x:Name="StateTitle" Style="{StaticResource H2}" FontSize="19" TextWrapping="Wrap" Text="Not checked yet"/>
-                    <TextBlock x:Name="StateText" Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Click Check for Updates."/>
+                    <TextBlock x:Name="StateTitle" Style="{StaticResource H2}" FontSize="19" TextWrapping="Wrap" Text="{StaticResource Strings.NotCheckedYet}"/>
+                    <TextBlock x:Name="StateText" Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{StaticResource Strings.ClickCheckForUpdates}"/>
                     <ProgressBar x:Name="Progress" Margin="0,12,0,0" Maximum="100" Visibility="Collapsed"/>
                 </StackPanel>
-                <Expander x:Name="LogExpander" DockPanel.Dock="Bottom" Header="Installation details" Margin="0,16,0,0">
+                <Expander x:Name="LogExpander" DockPanel.Dock="Bottom" Header="{StaticResource Strings.InstallationDetails}" Margin="0,16,0,0">
                     <TextBox x:Name="LogBox" Height="110" Margin="0,10,0,0" IsReadOnly="True" FontFamily="Cascadia Code, Consolas" FontSize="12"
                              VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"
                              VerticalContentAlignment="Top"/>
@@ -44,11 +44,11 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="Program" Binding="{Binding Name}" Width="2*"/>
-                        <DataGridTextColumn Header="Installed" Binding="{Binding Version}" Width="*"/>
-                        <DataGridTextColumn Header="Available" Binding="{Binding Available}" Width="*"/>
-                        <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="80"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="1.6*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Program}" Binding="{Binding Name}" Width="2*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Installed}" Binding="{Binding Version}" Width="*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Available}" Binding="{Binding Available}" Width="*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Source}" Binding="{Binding Source}" Width="80"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Status}" Binding="{Binding Status}" Width="1.6*"/>
                     </DataGrid.Columns>
                 </DataGrid>
                     <StackPanel IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,44,20,16" MaxWidth="320">
@@ -65,8 +65,8 @@
                         <Border Width="36" Height="36" CornerRadius="{StaticResource SurfaceRadius}" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center" Margin="0,0,0,14">
                             <TextBlock Text="&#xE896;" Style="{StaticResource Glyph}" FontSize="18" Foreground="{DynamicResource AccentDark}" HorizontalAlignment="Center"/>
                         </Border>
-                        <TextBlock Text="Available app updates" Style="{StaticResource H2}" TextAlignment="Center" TextWrapping="Wrap"/>
-                        <TextBlock Text="Available updates will appear here. Choose which apps to update after checking." Style="{StaticResource Sub}" TextAlignment="Center" Margin="0,6,0,0"/>
+                        <TextBlock Text="{StaticResource Strings.AvailableAppUpdates}" Style="{StaticResource H2}" TextAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Text="{StaticResource Strings.AvailableUpdatesWillAppearHereChooseWhich}" Style="{StaticResource Sub}" TextAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Grid>
             </DockPanel>
@@ -75,19 +75,19 @@
         <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,20,0,0" Padding="0,14,0,0">
             <StackPanel>
                 <WrapPanel Margin="0,0,0,8">
-                    <Button Style="{StaticResource LinkButton}" Content="Select all" Click="All_Click" Margin="0,0,16,4"/>
-                    <Button Style="{StaticResource LinkButton}" Content="Select none" Click="None_Click" Margin="0,0,0,4"/>
+                    <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SelectAll}" Click="All_Click" Margin="0,0,16,4"/>
+                    <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SelectNone}" Click="None_Click" Margin="0,0,0,4"/>
                 </WrapPanel>
                 <WrapPanel Margin="0,0,0,12">
-                    <CheckBox x:Name="SilentBox" Content="Install silently" Click="Options_Click" Margin="0,0,20,6"
-                              ToolTip="Ask installers to run without showing their own windows."/>
-                    <CheckBox x:Name="UnknownBox" Content="Include apps with unknown versions" Click="Options_Click" Margin="0,0,0,6"
-                              ToolTip="Also list programs whose installed version winget can't detect. Click Check for Updates again after changing this."/>
+                    <CheckBox x:Name="SilentBox" Content="{StaticResource Strings.InstallSilently}" Click="Options_Click" Margin="0,0,20,6"
+                              ToolTip="{StaticResource Strings.AskInstallersToRunWithoutShowingTheir}"/>
+                    <CheckBox x:Name="UnknownBox" Content="{StaticResource Strings.IncludeAppsWithUnknownVersions}" Click="Options_Click" Margin="0,0,0,6"
+                              ToolTip="{StaticResource Strings.AlsoListProgramsWhoseInstalledVersionWinget}"/>
                 </WrapPanel>
                 <WrapPanel HorizontalAlignment="Right">
-                    <Button x:Name="CancelButton" Content="Cancel" Click="Cancel_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
-                    <Button x:Name="CheckButton" Content="Check for Updates" Padding="22,10" Click="Check_Click" Margin="0,0,10,0"/>
-                    <Button x:Name="UpdateButton" Style="{StaticResource BigButton}" Content="Update selected" Click="Update_Click" Margin="0"/>
+                    <Button x:Name="CancelButton" Content="{StaticResource Strings.Cancel}" Click="Cancel_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                    <Button x:Name="CheckButton" Content="{StaticResource Strings.CheckForUpdates}" Padding="22,10" Click="Check_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="UpdateButton" Style="{StaticResource BigButton}" Content="{StaticResource Strings.UpdateSelected}" Click="Update_Click" Margin="0"/>
                 </WrapPanel>
             </StackPanel>
         </Border>

@@ -36,7 +36,7 @@ namespace OpenSweep.Core
         public bool Enabled { get => State == StartupState.Enabled; set => State = value ? StartupState.Enabled : StartupState.Disabled; }
         public bool? EnabledState => State == StartupState.Unknown ? (bool?)null : Enabled;
         public bool CanToggle => State != StartupState.Unknown;
-        public string StateText => State.ToString();
+        public string StateText => StartupReport.StateText(State);
     }
 
     public sealed class StartupLoadResult
@@ -59,19 +59,19 @@ namespace OpenSweep.Core
         {
             var result = LoadDetailed();
             if (!result.IsComplete)
-                throw new IOException("The startup list is incomplete: " + string.Join("; ", result.Warnings));
+                throw new IOException(Loc.F("TheStartupListIsIncomplete", string.Join("; ", result.Warnings)));
             return result.Entries;
         }
 
         public static StartupLoadResult LoadDetailed()
         {
             var result = new StartupLoadResult();
-            AddRun(result, "HKCU", $@"Software\{CV}\Run", "Run", "Registry · current user");
-            AddRun(result, "HKLM", $@"SOFTWARE\{CV}\Run", "Run", "Registry · all users");
+            AddRun(result, "HKCU", $@"Software\{CV}\Run", "Run", Loc.T("RegistryCurrentUser"));
+            AddRun(result, "HKLM", $@"SOFTWARE\{CV}\Run", "Run", Loc.T("RegistryAllUsers"));
             if (Environment.Is64BitOperatingSystem)
-                AddRun(result, "HKLM", $@"SOFTWARE\WOW6432Node\{CV}\Run", "Run32", "Registry · all users (32-bit)");
-            AddFolder(result, "HKCU", Environment.GetFolderPath(Environment.SpecialFolder.Startup), "Startup folder · current user");
-            AddFolder(result, "HKLM", Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), "Startup folder · all users");
+                AddRun(result, "HKLM", $@"SOFTWARE\WOW6432Node\{CV}\Run", "Run32", Loc.T("RegistryAllUsers32Bit"));
+            AddFolder(result, "HKCU", Environment.GetFolderPath(Environment.SpecialFolder.Startup), Loc.T("StartupFolderCurrentUser"));
+            AddFolder(result, "HKLM", Environment.GetFolderPath(Environment.SpecialFolder.CommonStartup), Loc.T("StartupFolderAllUsers"));
             result.Entries.Sort((left, right) => StringComparer.CurrentCultureIgnoreCase.Compare(left.Name, right.Name));
             return result;
         }
@@ -102,7 +102,7 @@ namespace OpenSweep.Core
                         {
                             entry.Command = k.GetValue(name) as string;
                             if (string.IsNullOrWhiteSpace(entry.Command))
-                                Warn(result, $"The startup command for '{name}' is missing or unsupported.");
+                                Warn(result, Loc.F("TheStartupCommandForIsMissingOr", name));
                             else
                             {
                                 entry.FilePath = CommandLine.ExePath(entry.Command);
@@ -110,19 +110,19 @@ namespace OpenSweep.Core
                                 entry.State = ReadState(result, hive, entry.ApprovedKey, name);
                             }
                         }
-                        catch (Exception ex) { Warn(result, $"Could not read startup item '{name}' from {location}: {ex.Message}"); }
+                        catch (Exception ex) { Warn(result, Loc.F("CouldNotReadStartupItemFrom", name, location, ex.Message)); }
                         result.Entries.Add(entry);
                     }
                 }
             }
-            catch (Exception ex) { Warn(result, $"Could not read {location}: {ex.Message}"); }
+            catch (Exception ex) { Warn(result, Loc.F("CouldNotRead", location, ex.Message)); }
         }
 
         static void AddFolder(StartupLoadResult result, string hive, string directory, string location)
         {
             if (string.IsNullOrEmpty(directory))
             {
-                Warn(result, $"The path for {location} is unavailable.");
+                Warn(result, Loc.F("ThePathForIsUnavailable", location));
                 return;
             }
             try
@@ -134,7 +134,7 @@ namespace OpenSweep.Core
                     string target = file, args = "";
                     bool resolved = !file.EndsWith(".lnk", StringComparison.OrdinalIgnoreCase) ||
                         TryResolveShortcut(file, out target, out args);
-                    if (!resolved) Warn(result, $"Could not resolve startup shortcut '{name}'. Its target is unavailable.");
+                    if (!resolved) Warn(result, Loc.F("CouldNotResolveStartupShortcutItsTarget", name));
                     result.Entries.Add(new StartupEntry
                     {
                         Name = Path.GetFileNameWithoutExtension(file),
@@ -146,7 +146,7 @@ namespace OpenSweep.Core
                 }
             }
             catch (DirectoryNotFoundException) { } // A startup folder with no entries may not exist yet.
-            catch (Exception ex) { Warn(result, $"Could not read {location}: {ex.Message}"); }
+            catch (Exception ex) { Warn(result, Loc.F("CouldNotRead", location, ex.Message)); }
         }
 
         public static void ResolveShortcut(string shortcut, out string target, out string args) =>
@@ -188,7 +188,7 @@ namespace OpenSweep.Core
         {
             try
             {
-                if (PathCheck.IsDefinitelyMissing(exe)) return "(file not found)";
+                if (PathCheck.IsDefinitelyMissing(exe)) return Loc.T("FileNotFound");
                 return File.Exists(exe) ? FileVersionInfo.GetVersionInfo(exe).CompanyName ?? "" : "";
             }
             catch { return ""; }
@@ -203,13 +203,13 @@ namespace OpenSweep.Core
                 {
                     var state = StartupApproval.Parse(k?.GetValue(name));
                     if (state == StartupState.Unknown)
-                        Warn(result, $"Windows reports an unrecognized startup status for '{name}'.");
+                        Warn(result, Loc.F("WindowsReportsAnUnrecognizedStartupStatusFor", name));
                     return state;
                 }
             }
             catch (Exception ex)
             {
-                Warn(result, $"Could not read startup status for '{name}': {ex.Message}");
+                Warn(result, Loc.F("CouldNotReadStartupStatusFor", name, ex.Message));
                 return StartupState.Unknown;
             }
         }
@@ -243,7 +243,7 @@ namespace OpenSweep.Core
                     k?.DeleteValue(e.Name, false);
             }
             else if (!ShellOps.SendToRecycleBin(e.ShortcutPath))
-                throw new IOException("Could not move the shortcut to the Recycle Bin.");
+                throw new IOException(Loc.T("CouldNotMoveTheShortcutToThe"));
             try
             {
                 using (var b = RegistryScanner.Base(e.Hive))

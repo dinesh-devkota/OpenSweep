@@ -10,27 +10,27 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <TextBlock Style="{StaticResource H1}" Text="Windows Update"/>
+            <TextBlock Style="{StaticResource H1}" Text="{StaticResource Strings.WindowsUpdate}"/>
             <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,20"
-                       Text="Review security fixes, system updates and drivers, then install the ones you choose. Optional updates stay unselected by default."/>
+                       Text="{StaticResource Strings.ReviewSecurityFixesSystemUpdatesAndDrivers}"/>
             <Border x:Name="RebootBanner" Style="{StaticResource WarnBanner}" Margin="0,0,0,12" Visibility="Collapsed">
                 <DockPanel>
-                    <Button DockPanel.Dock="Right" Content="Restart now…" Click="Restart_Click" Margin="12,0,0,0"/>
+                    <Button DockPanel.Dock="Right" Content="{StaticResource Strings.RestartNow}" Click="Restart_Click" Margin="12,0,0,0"/>
                     <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Warn}"
-                               Text="A restart is required to finish installing updates."/>
+                               Text="{StaticResource Strings.ARestartIsRequiredToFinishInstalling}"/>
                 </DockPanel>
             </Border>
             <Border x:Name="AdminNote" Style="{StaticResource InfoBanner}" Margin="0,0,0,12" Visibility="Collapsed">
                 <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Info}"
-                           Text="You can check for updates now. Installing them needs administrator rights – use “Restart as administrator” at the top."/>
+                           Text="{StaticResource Strings.YouCanCheckForUpdatesNowInstalling}"/>
             </Border>
         </StackPanel>
 
         <Border Grid.Row="1" Style="{StaticResource Card}">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Margin="0,0,0,18">
-                    <TextBlock x:Name="StateTitle" Style="{StaticResource H2}" FontSize="19" TextWrapping="Wrap" Text="Not checked yet"/>
-                    <TextBlock x:Name="StateText" Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Click Check for Updates. Searching can take a few minutes."/>
+                    <TextBlock x:Name="StateTitle" Style="{StaticResource H2}" FontSize="19" TextWrapping="Wrap" Text="{StaticResource Strings.NotCheckedYet}"/>
+                    <TextBlock x:Name="StateText" Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{StaticResource Strings.ClickCheckForUpdatesSearchingCanTake}"/>
                     <ProgressBar x:Name="Progress" IsIndeterminate="True" Margin="0,12,0,0" Visibility="Collapsed"/>
                 </StackPanel>
                 <Grid ClipToBounds="True">
@@ -43,17 +43,17 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTemplateColumn Header="Update" Width="3*" SortMemberPath="Title">
+                        <DataGridTemplateColumn Header="{StaticResource Strings.Update}" Width="3*" SortMemberPath="Title">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Title}" ToolTip="{Binding Title}" TextTrimming="CharacterEllipsis"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
-                        <DataGridTextColumn Header="KB" Binding="{Binding Kb}" Width="90"/>
-                        <DataGridTextColumn Header="Type" Binding="{Binding Category}" Width="140"/>
-                        <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" SortMemberPath="Size" Width="80"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="1.4*"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.KB}" Binding="{Binding Kb}" Width="90"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Type}" Binding="{Binding Category}" Width="140"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Size}" Binding="{Binding SizeText}" SortMemberPath="Size" Width="80"/>
+                        <DataGridTextColumn Header="{StaticResource Strings.Status}" Binding="{Binding Status}" Width="1.4*"/>
                     </DataGrid.Columns>
                 </DataGrid>
                     <StackPanel IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,44,20,16" MaxWidth="320">
@@ -70,8 +70,8 @@
                         <Border Width="36" Height="36" CornerRadius="{StaticResource SurfaceRadius}" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center" Margin="0,0,0,14">
                             <TextBlock Text="&#xE895;" Style="{StaticResource Glyph}" FontSize="18" Foreground="{DynamicResource AccentDark}" HorizontalAlignment="Center"/>
                         </Border>
-                        <TextBlock Text="Available updates" Style="{StaticResource H2}" TextAlignment="Center" TextWrapping="Wrap"/>
-                        <TextBlock Text="Available updates will appear here after checking. You choose what gets installed." Style="{StaticResource Sub}" TextAlignment="Center" Margin="0,6,0,0"/>
+                        <TextBlock Text="{StaticResource Strings.AvailableUpdates}" Style="{StaticResource H2}" TextAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Text="{StaticResource Strings.AvailableUpdatesWillAppearHereAfterChecking}" Style="{StaticResource Sub}" TextAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                 </Grid>
             </DockPanel>
@@ -80,18 +80,18 @@
         <Border Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,20,0,0" Padding="0,14,0,0">
             <StackPanel>
                 <WrapPanel Margin="0,0,0,8">
-                    <Button Style="{StaticResource LinkButton}" Content="Select all" Click="All_Click" Margin="0,0,16,4"/>
-                    <Button Style="{StaticResource LinkButton}" Content="Select none" Click="None_Click" Margin="0,0,16,4"/>
-                    <Button Style="{StaticResource LinkButton}" Content="Windows Update settings" Click="Settings_Click" Margin="0,0,0,4"/>
+                    <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SelectAll}" Click="All_Click" Margin="0,0,16,4"/>
+                    <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SelectNone}" Click="None_Click" Margin="0,0,16,4"/>
+                    <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.WindowsUpdateSettings}" Click="Settings_Click" Margin="0,0,0,4"/>
                 </WrapPanel>
                 <CheckBox x:Name="OnlineBox" Margin="0,0,0,14" Click="Online_Click"
-                          ToolTip="Search Microsoft's servers directly instead of a company WSUS server. Your organisation may prefer that you leave this off.">
-                    <TextBlock Text="Search Microsoft directly (bypass a company update server)" TextWrapping="Wrap"/>
+                          ToolTip="{StaticResource Strings.SearchMicrosoftSServersDirectlyInsteadOf}">
+                    <TextBlock Text="{StaticResource Strings.SearchMicrosoftDirectlyBypassACompanyUpdate}" TextWrapping="Wrap"/>
                 </CheckBox>
                 <WrapPanel HorizontalAlignment="Right">
-                    <Button x:Name="CancelButton" Content="Cancel" Click="Cancel_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
-                    <Button x:Name="CheckButton" Content="Check for Updates" Padding="22,10" Click="Check_Click" Margin="0,0,10,0"/>
-                    <Button x:Name="InstallButton" Style="{StaticResource BigButton}" Content="Install selected" Click="Install_Click" Margin="0"/>
+                    <Button x:Name="CancelButton" Content="{StaticResource Strings.Cancel}" Click="Cancel_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                    <Button x:Name="CheckButton" Content="{StaticResource Strings.CheckForUpdates}" Padding="22,10" Click="Check_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="InstallButton" Style="{StaticResource BigButton}" Content="{StaticResource Strings.InstallSelected}" Click="Install_Click" Margin="0"/>
                 </WrapPanel>
             </StackPanel>
         </Border>
