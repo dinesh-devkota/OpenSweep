@@ -95,9 +95,17 @@ See the [1.2.0 release notes](docs/releases/1.2.0.md) and [feature comparison an
 1. Download **OpenSweep-Setup.exe** and run it, or download the portable **OpenSweep.exe** and just double-click it.
 2. Check the release notes for the build's signing status and SHA-256 hashes. Windows may show an unknown-publisher or SmartScreen prompt for unsigned builds.
 3. Optional: right-click → **Run as administrator** for system-wide cleaning, restore points and Windows Update installs.
-4. Optional: choose **Light**, **Dark** or **System** theme in **Options → Appearance**.
+4. Optional: choose **Light**, **Dark** or **System** theme in **Settings → Appearance**.
 
 To uninstall, use **Settings → Apps → Installed apps → OpenSweep**, or **Options → Uninstall** in the app.
+
+### Change the interface language
+
+OpenSweep follows the system language by default and uses English when no supported language matches. Choose **Settings → Appearance → Language** on Windows or **Device → Language** on Android to switch languages. Choose **Follow system** to return to the default.
+
+Both apps include English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, العربية, हिन्दी and Bahasa Indonesia. All translations are available offline.
+
+On Windows, finish active tasks before switching. Changing the display language clears previous scan results and keeps your saved preferences. See [Language resources and tests](docs/localization.md) for details.
 
 ## ❤️ Support OpenSweep
 
