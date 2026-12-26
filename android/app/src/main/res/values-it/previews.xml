@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Anteprima file</string>
+    <string name="preview_unavailable">Il file è cambiato o l’anteprima non è disponibile. Ripeti la scansione per aggiornare i risultati.</string>
+    <string name="preview_no_app">Nessuna app disponibile per l’anteprima del file.</string>
+    <string name="preview_unsupported">L’anteprima è disponibile per foto, video, audio, PDF e file di testo.</string>
+    <string name="preview_open_with">Apri anteprima con</string>
+</resources>

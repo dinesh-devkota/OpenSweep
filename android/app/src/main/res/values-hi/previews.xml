@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">फ़ाइल का प्रीव्यू</string>
+    <string name="preview_unavailable">फ़ाइल बदल गई है या प्रीव्यू उपलब्ध नहीं है। नतीजे अपडेट करने के लिए फिर स्कैन करें।</string>
+    <string name="preview_no_app">इस फ़ाइल का प्रीव्यू देखने के लिए कोई ऐप उपलब्ध नहीं है।</string>
+    <string name="preview_unsupported">फ़ोटो, वीडियो, ऑडियो, PDF और टेक्स्ट फ़ाइलों का प्रीव्यू उपलब्ध है।</string>
+    <string name="preview_open_with">प्रीव्यू इसमें खोलें</string>
+</resources>

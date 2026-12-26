@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">Глубокая очистка кеша</string>
+    <string name="shizuku_description">Дополнительный доступ к Shizuku позволяет Android сократить кеш приложений на всём телефоне. Он не открывает все личные файлы и системные папки.</string>
+    <string name="shizuku_not_installed">Установите и запустите Shizuku для глубокой очистки кеша.</string>
+    <string name="shizuku_not_running">Запустите Shizuku и вернитесь сюда. После перезагрузки телефона может потребоваться повторный запуск.</string>
+    <string name="shizuku_needs_permission">Shizuku запущен. Разрешите OpenSweep использовать его.</string>
+    <string name="shizuku_ready">Доступ к Shizuku готов.</string>
+    <string name="shizuku_working">Ожидание сокращения кеша приложений в Android…</string>
+    <string name="shizuku_connect">Разрешить доступ к Shizuku</string>
+    <string name="shizuku_setup">Настроить Shizuku</string>
+    <string name="shizuku_clean">Сократить кеш всех приложений</string>
+    <string name="shizuku_confirm_title">Сократить кеш всех приложений?</string>
+    <string name="shizuku_confirm_body">Android решит, какой кеш приложений удалить из внутренней памяти, включая личный кеш под его управлением. Запрос действует для всех приложений без индивидуальных исключений. Приложениям может понадобиться заново загрузить данные кеша. Операция не предназначена для удаления сохранённых аккаунтов или данных приложений.</string>
+    <string name="shizuku_completed">Android завершил обработку запроса, но не сообщает, весь ли кеш удалён.</string>
+    <string name="shizuku_space_change">Во время запроса освободилось %1$s. На показатель могут влиять другие процессы телефона.</string>
+    <string name="shizuku_space_unchanged">Увеличения свободного места не обнаружено. Android мог сохранить кеш или другие процессы заняли освободившееся место.</string>
+    <string name="shizuku_error_denied">В доступе к Shizuku отказано. Вы по-прежнему можете проверять и удалять общие файлы.</string>
+    <string name="shizuku_error_permission_settings">Разрешите OpenSweep доступ на экране «Авторизованные приложения» в Shizuku и вернитесь сюда.</string>
+    <string name="shizuku_error_old_version">Обновите Shizuku до версии 13 или новее, запустите его и вернитесь сюда.</string>
+    <string name="shizuku_error_unavailable">Shizuku не удалось запустить запрос. Убедитесь, что Shizuku работает, а OpenSweep авторизован.</string>
+    <string name="shizuku_error_failed">Android не подтвердил завершение запроса. Часть кеша уже могла быть удалена.</string>
+    <string name="shizuku_error_timeout">Время ожидания истекло. Android ещё может завершить работу. Результат неизвестен.</string>
+    <string name="shizuku_error_disconnected">Связь с Shizuku прервана. Android ещё может завершить работу. Результат неизвестен.</string>
+    <string name="shizuku_error_access_timeout">Ответ на запрос доступа к Shizuku не получен. Проверьте экран «Авторизованные приложения» и повторите попытку.</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Aperçu du fichier</string>
+    <string name="preview_unavailable">Le fichier a changé ou son aperçu est indisponible. Relancez l’analyse pour actualiser les résultats.</string>
+    <string name="preview_no_app">Aucune appli ne peut afficher un aperçu de ce fichier.</string>
+    <string name="preview_unsupported">L’aperçu est disponible pour les photos, vidéos, fichiers audio, PDF et fichiers texte.</string>
+    <string name="preview_open_with">Ouvrir l’aperçu avec</string>
+</resources>

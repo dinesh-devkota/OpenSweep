@@ -1,0 +1,7 @@
+<resources>
+    <string name="scan_notification_channel">存储空间检查</string>
+    <string name="scan_notification_title">有文件待查看</string>
+    <plurals name="scan_notification_files">
+        <item quantity="other">发现 %d 个临时文件或元数据文件。点按即可重新扫描并查看结果。</item>
+    </plurals>
+</resources>

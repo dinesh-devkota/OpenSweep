@@ -1,0 +1,9 @@
+<resources>
+    <string name="scan_notification_channel">Controllo memoria</string>
+    <string name="scan_notification_title">File pronti da esaminare</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">Trovato %d file temporaneo o di metadati. Tocca per esaminare una nuova scansione.</item>
+        <item quantity="many">File temporanei o di metadati trovati · %d. Tocca per esaminare una nuova scansione.</item>
+        <item quantity="other">Trovati %d file temporanei o di metadati. Tocca per esaminare una nuova scansione.</item>
+    </plurals>
+</resources>

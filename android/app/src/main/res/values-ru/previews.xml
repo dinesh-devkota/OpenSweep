@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Просмотр файла</string>
+    <string name="preview_unavailable">Файл изменился или просмотр недоступен. Повторите проверку, чтобы обновить результаты.</string>
+    <string name="preview_no_app">Нет приложения для просмотра этого файла.</string>
+    <string name="preview_unsupported">Можно просматривать фото, видео, аудио, PDF и текстовые файлы.</string>
+    <string name="preview_open_with">Просмотреть с помощью</string>
+</resources>

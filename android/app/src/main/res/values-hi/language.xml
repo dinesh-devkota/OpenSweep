@@ -1,0 +1,5 @@
+<resources>
+    <string name="language">भाषा</string>
+    <string name="language_setting">भाषा · %1$s</string>
+    <string name="language_system">सिस्टम की भाषा</string>
+</resources>

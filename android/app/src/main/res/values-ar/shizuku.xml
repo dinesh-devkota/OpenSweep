@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">تنظيف أعمق للذاكرة المؤقتة</string>
+    <string name="shizuku_description">يسمح الوصول الاختياري عبر Shizuku لنظام Android بتقليص الذاكرة المؤقتة للتطبيقات على الهاتف كله. لا يتيح ذلك الوصول إلى كل ملف خاص أو مجلد نظام.</string>
+    <string name="shizuku_not_installed">ثبّت Shizuku وشغّله لتفعيل التنظيف الأعمق للذاكرة المؤقتة.</string>
+    <string name="shizuku_not_running">شغّل Shizuku ثم عُد إلى هنا. قد تحتاج إلى تشغيله مجددًا بعد إعادة تشغيل الهاتف.</string>
+    <string name="shizuku_needs_permission">تطبيق Shizuku قيد التشغيل. اسمح لـ OpenSweep باستخدامه.</string>
+    <string name="shizuku_ready">الوصول إلى Shizuku جاهز.</string>
+    <string name="shizuku_working">بانتظار تقليص Android للذاكرة المؤقتة للتطبيقات…</string>
+    <string name="shizuku_connect">السماح بالوصول إلى Shizuku</string>
+    <string name="shizuku_setup">إعداد Shizuku</string>
+    <string name="shizuku_clean">تقليص الذاكرة المؤقتة لكل التطبيقات</string>
+    <string name="shizuku_confirm_title">هل تريد تقليص الذاكرة المؤقتة لكل التطبيقات؟</string>
+    <string name="shizuku_confirm_body">يقرر Android أي ذاكرة مؤقتة يزيلها من التخزين الداخلي، بما فيها الذاكرة المؤقتة الخاصة التي يديرها. يشمل الطلب كل التطبيقات ولا يمكن استبعاد تطبيقات بعينها. قد تحتاج التطبيقات إلى تنزيل المحتوى من جديد. لا تستهدف العملية الحسابات المحفوظة أو بيانات التطبيقات.</string>
+    <string name="shizuku_completed">أكمل Android معالجة الطلب ولا يُبلغ بما إذا كانت كل الذاكرة المؤقتة قد أُزيلت.</string>
+    <string name="shizuku_space_change">زادت المساحة المتاحة بمقدار %1$s أثناء الطلب. وقد تؤثر أنشطة أخرى على الهاتف في هذه القيمة.</string>
+    <string name="shizuku_space_unchanged">لم تُرصد زيادة في المساحة المتاحة. ربما احتفظ Android بذاكرة مؤقتة أو شغلت أنشطة أخرى مساحة.</string>
+    <string name="shizuku_error_denied">لم يُسمح بالوصول إلى Shizuku. ما زال بإمكانك فحص الملفات المشتركة وإزالتها.</string>
+    <string name="shizuku_error_permission_settings">امنح OpenSweep الإذن في شاشة «التطبيقات المعتمدة» في Shizuku ثم عُد إلى هنا.</string>
+    <string name="shizuku_error_old_version">حدّث Shizuku إلى الإصدار 13 أو أحدث وشغّله ثم عُد إلى هنا.</string>
+    <string name="shizuku_error_unavailable">تعذّر على Shizuku بدء الطلب. تأكّد من تشغيله ومن منح OpenSweep الإذن.</string>
+    <string name="shizuku_error_failed">لم يؤكد Android اكتمال الطلب. قد يكون بعض الذاكرة المؤقتة قد أُزيل بالفعل.</string>
+    <string name="shizuku_error_timeout">انتهت مهلة الطلب. ربما يُكمل Android العمل المطلوب. النتيجة غير معروفة.</string>
+    <string name="shizuku_error_disconnected">انقطع الاتصال بـ Shizuku. ربما يُكمل Android العمل المطلوب. النتيجة غير معروفة.</string>
+    <string name="shizuku_error_access_timeout">لم يصل رد على طلب الوصول إلى Shizuku. راجِع شاشة «التطبيقات المعتمدة» ثم أعِد المحاولة.</string>
+</resources>

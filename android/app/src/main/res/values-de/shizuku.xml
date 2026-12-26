@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">Gründlichere Cache-Bereinigung</string>
+    <string name="shizuku_description">Mit optionalem Shizuku-Zugriff kann Android App-Caches auf dem gesamten Smartphone verkleinern. Er gibt nicht alle privaten Dateien oder Systemordner frei.</string>
+    <string name="shizuku_not_installed">Installiere und starte Shizuku für eine gründlichere Cache-Bereinigung.</string>
+    <string name="shizuku_not_running">Starte Shizuku und kehre zurück. Nach einem Neustart des Smartphones musst du Shizuku eventuell erneut starten.</string>
+    <string name="shizuku_needs_permission">Shizuku läuft. Erlaube OpenSweep die Verwendung.</string>
+    <string name="shizuku_ready">Shizuku-Zugriff bereit.</string>
+    <string name="shizuku_working">Warten auf die Cache-Bereinigung durch Android…</string>
+    <string name="shizuku_connect">Shizuku-Zugriff erlauben</string>
+    <string name="shizuku_setup">Shizuku einrichten</string>
+    <string name="shizuku_clean">Alle App-Caches verkleinern</string>
+    <string name="shizuku_confirm_title">Caches aller Apps verkleinern?</string>
+    <string name="shizuku_confirm_body">Android bestimmt, welche App-Caches im internen Speicher entfernt werden, einschließlich verwalteter privater Caches. Die Anfrage gilt für alle Apps. Einzelne Apps können nicht ausgeschlossen werden. Inhalte müssen eventuell erneut heruntergeladen werden. Gespeicherte Konten und App-Daten sind nicht Ziel dieser Bereinigung.</string>
+    <string name="shizuku_completed">Android hat die Anfrage abgeschlossen. Es meldet nicht, ob alle Caches gelöscht wurden.</string>
+    <string name="shizuku_space_change">Während der Anfrage nahm der freie Speicher um %1$s zu. Auch andere Aktivitäten können diesen Wert beeinflussen.</string>
+    <string name="shizuku_space_unchanged">Kein Speichergewinn gemessen. Android hat eventuell Caches behalten oder andere Vorgänge haben Speicher belegt.</string>
+    <string name="shizuku_error_denied">Shizuku-Zugriff verweigert. Du kannst weiterhin gemeinsame Dateien suchen und entfernen.</string>
+    <string name="shizuku_error_permission_settings">Erlaube OpenSweep in Shizuku unter „Autorisierte Anwendungen“ und kehre zurück.</string>
+    <string name="shizuku_error_old_version">Aktualisiere Shizuku auf Version 13 oder neuer, starte es und kehre zurück.</string>
+    <string name="shizuku_error_unavailable">Shizuku konnte die Anfrage nicht starten. Prüfe, ob es läuft und OpenSweep autorisiert ist.</string>
+    <string name="shizuku_error_failed">Android hat den Abschluss nicht bestätigt. Einige Caches wurden eventuell bereits verkleinert.</string>
+    <string name="shizuku_error_timeout">Zeitüberschreitung. Android kann die Arbeit noch abschließen. Das Ergebnis ist unbekannt.</string>
+    <string name="shizuku_error_disconnected">Shizuku-Verbindung unterbrochen. Android kann die Arbeit noch abschließen. Das Ergebnis ist unbekannt.</string>
+    <string name="shizuku_error_access_timeout">Keine Antwort auf die Shizuku-Zugriffsanfrage. Prüfe „Autorisierte Anwendungen“ und versuche es erneut.</string>
+</resources>

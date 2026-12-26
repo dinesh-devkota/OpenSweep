@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">OpenSweep</string>
+    <string name="storage">저장공간</string>
+    <string name="apps">앱</string>
+    <string name="device">기기</string>
+    <string name="storage_title">휴대전화 저장공간 정리</string>
+    <string name="storage_free">내부 저장공간 %2$s 중 %1$s 사용 가능</string>
+    <string name="storage_unavailable">저장공간 정보를 가져올 수 없습니다.</string>
+    <string name="storage_scope">내부 저장공간의 공유 파일과 접근 가능한 SD 카드를 검사합니다. 앱의 비공개 데이터와 시스템 파일은 Android에서 보호합니다.</string>
+    <string name="junk">임시 파일</string>
+    <string name="junk_description">공유 저장공간에 있는 .tmp 파일, Thumbs.db, .DS_Store를 확인합니다.</string>
+    <string name="clear_shared_cache">앱 공유 캐시 삭제</string>
+    <string name="shared_cache_description">사용자가 확인하면 Android에서 공유 저장공간에 있는 앱의 외부 캐시를 삭제합니다. 비공개 캐시는 ‘앱’ 탭에서 관리하세요.</string>
+    <string name="shared_cache_cleared">앱 공유 캐시를 삭제했습니다.</string>
+    <string name="shared_cache_failed">Android에서 앱 공유 캐시를 삭제하지 못했습니다. 다시 시도하거나 ‘앱’ 탭에서 캐시를 개별적으로 관리하세요.</string>
+    <string name="manage_app_caches">앱 캐시 관리</string>
+    <string name="manual_cache_description">이 Android 버전에서는 ‘앱’ 탭에서 각 앱의 시스템 설정을 열어 캐시를 관리하세요.</string>
+    <string name="cache_access_body">앱의 외부 캐시를 삭제하려면 파일 접근 권한이 필요합니다. 다음 화면에서 접근을 허용한 후 Android 대화상자에서 삭제를 확인하세요.</string>
+    <string name="large">대용량 파일</string>
+    <string name="large_description">100 MiB 이상인 파일을 찾아 삭제할 항목을 선택합니다.</string>
+    <string name="duplicates">중복 파일</string>
+    <string name="duplicates_description">공유 저장공간에서 내용이 같은 사진, 동영상 및 기타 파일을 찾습니다. 그룹마다 한 개씩 남기고 나머지 사본을 선택하세요.</string>
+    <string name="access_title">모든 공유 파일 접근 허용</string>
+    <string name="access_body">다음 Android 설정 화면에서 OpenSweep이 모든 공유 파일을 관리하도록 허용하세요. 사진, 동영상, 다운로드한 파일, 문서, 앱의 공유 미디어, 접근 가능한 SD 카드의 파일이 포함됩니다. 앱의 비공개 데이터와 시스템 파일은 계속 Android에서 보호합니다. 사용자가 확인하기 전에는 파일이 삭제되지 않습니다.</string>
+    <string name="allow_access">계속</string>
+    <string name="access_denied">파일 접근 권한이 부여되지 않았습니다. 다시 시도하여 접근을 허용하세요.</string>
+    <string name="settings_unavailable">이 Android 설정 화면을 열 수 없습니다.</string>
+    <string name="scan_again">다시 검사</string>
+    <string name="scanning">저장공간 검사 중…</string>
+    <string name="scanning_body">공유 저장공간과 접근 가능한 SD 카드를 확인하는 중입니다. 언제든지 검사를 취소할 수 있습니다.</string>
+    <string name="hashing_body">파일 내용을 비교하는 중입니다. 파일이 많으면 몇 분 정도 걸릴 수 있습니다.</string>
+    <string name="cancel_scan">검사 취소</string>
+    <string name="scan_canceled">검사 취소됨</string>
+    <string name="scan_canceled_body">언제든지 다시 검사할 수 있습니다.</string>
+    <string name="select_all">모두 선택</string>
+    <string name="clear_selection">선택 해제</string>
+    <string name="delete_selected">선택한 파일 삭제</string>
+    <string name="review_body">총 %1$s입니다. 삭제할 파일을 선택하세요.</string>
+    <string name="duplicate_review">그룹마다 보관할 파일을 포함해 중복 파일이 총 %1$s를 차지합니다. 불필요한 사본을 선택하면 확보할 수 있는 용량이 표시됩니다.</string>
+    <string name="no_matches">일치하는 파일 없음</string>
+    <string name="no_matches_body">Android에서 읽기를 허용한 위치에 일치하는 파일이 없습니다.</string>
+    <plurals name="skipped_folders">
+        <item quantity="other">%1$d개 위치를 끝까지 검사하지 못했습니다.</item>
+    </plurals>
+    <plurals name="skipped_files">
+        <item quantity="other">파일 %1$d개를 끝까지 확인하지 못했습니다.</item>
+    </plurals>
+    <string name="size_unknown">크기 알 수 없음</string>
+    <string name="keeper">이 파일 보관</string>
+    <string name="duplicate_group">그룹 %1$d</string>
+    <string name="confirm_title">선택한 파일을 삭제할까요?</string>
+    <string name="confirm_body">공유 저장공간에서 선택한 파일(총 %1$s)을 영구 삭제할까요? 이 작업은 취소할 수 없습니다.</string>
+    <string name="deleting">파일 삭제 중…</string>
+    <plurals name="deleting_body">
+        <item quantity="other">파일 %2$d개 중 %1$d개를 처리했습니다.</item>
+    </plurals>
+    <string name="done">정리 완료</string>
+    <string name="partial">정리 결과</string>
+    <plurals name="removed">
+        <item quantity="other">선택한 파일 %2$d개 중 %1$d개를 삭제했습니다.</item>
+    </plurals>
+    <string name="space_reclaimed">삭제한 파일의 크기는 총 %1$s입니다.</string>
+    <string name="delete_skipped">일부 파일이 변경되었거나 삭제되지 않았습니다. 다시 검사하여 저장공간을 확인하세요.</string>
+    <string name="unavailable">저장공간을 사용할 수 없음</string>
+    <string name="unavailable_body">공유 저장공간을 읽지 못했습니다. 파일 접근 권한을 확인하고 다시 시도하세요.</string>
+    <plurals name="matches">
+        <item quantity="other">파일 %1$d개 발견</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="other">파일 %1$d개 삭제</item>
+    </plurals>
+    <plurals name="select_summary">
+        <item quantity="other">파일 %1$d개 선택됨 · %2$s</item>
+    </plurals>
+    <string name="apps_title">설치된 앱</string>
+    <string name="apps_loading">설치된 앱을 불러오는 중…</string>
+    <string name="apps_body">앱을 탭하여 업데이트를 확인하거나 앱을 삭제하세요. 캐시를 지우려면 ‘앱 정보 및 캐시’를 선택한 후 Android 설정에서 ‘저장공간 및 캐시’ → ‘캐시 삭제’를 탭하세요.</string>
+    <string name="apps_empty">조건에 맞는 앱이 없습니다.</string>
+    <string name="apps_error">설치된 앱을 불러오지 못했습니다. 이 탭을 다시 열어 시도하세요.</string>
+    <string name="search_apps">앱 검색</string>
+    <string name="show_system">시스템 앱 포함</string>
+    <string name="usage_details">사용 내역 표시</string>
+    <string name="usage_title">앱 사용 내역 및 저장공간 정보</string>
+    <string name="usage_body">Android 설정에서 OpenSweep에 사용 정보 접근을 허용하면 각 앱이 차지하는 용량과 마지막 사용 날짜가 목록에 표시됩니다.</string>
+    <string name="app_info">앱 정보 및 캐시</string>
+    <string name="uninstall">앱 삭제</string>
+    <string name="app_update">업데이트 확인</string>
+    <string name="app_apk">APK %1$s</string>
+    <string name="app_storage">앱 %1$s · 데이터 %2$s · 캐시 %3$s</string>
+    <string name="app_recent">마지막 사용 · %1$s</string>
+    <string name="app_not_observed">마지막 사용 날짜 알 수 없음</string>
+    <string name="system_app">시스템 앱</string>
+    <string name="device_title">기기 관리</string>
+    <string name="device_body">Android 설정을 열어 저장공간, 배터리, 보안 및 시스템 업데이트를 관리합니다.</string>
+    <string name="storage_settings">저장공간 설정</string>
+    <string name="battery_settings">배터리 설정</string>
+    <string name="security_settings">보안 설정</string>
+    <string name="update_settings">시스템 업데이트</string>
+    <string name="appearance">테마</string>
+    <string-array name="appearances">
+        <item>시스템 설정 사용</item>
+        <item>밝게</item>
+        <item>어둡게</item>
+    </string-array>
+    <string name="daily_scan">매일 임시 파일 검사</string>
+    <string name="daily_body">Android에서 충전 중에 검사를 실행하고 결과를 확인할 수 있도록 알림을 보냅니다. 파일을 삭제하려면 앱에서 직접 확인해야 합니다.</string>
+    <string name="daily_failed">매일 검사를 예약하지 못했습니다.</string>
+    <string name="notification_denied">매일 검사 알림을 받으려면 Android 설정에서 알림을 허용하세요.</string>
+    <string name="access_missing">저장공간 접근 권한 필요</string>
+    <string name="access_enabled">모든 공유 파일 접근 허용됨</string>
+    <string name="access_missing_body">모든 파일에 대한 접근을 허용하면 폴더를 하나씩 선택할 필요 없이 휴대전화의 모든 공유 파일을 검사할 수 있습니다.</string>
+    <string name="access_missing_legacy">저장공간 접근을 허용하면 휴대전화와 접근 가능한 SD 카드의 공유 파일을 검사할 수 있습니다.</string>
+    <string name="access_enabled_body">사진, 동영상, 다운로드한 파일, 문서 및 앱의 공유 미디어를 검사할 수 있습니다. 앱의 비공개 데이터는 계속 Android에서 보호합니다.</string>
+    <string name="grant_all_files">모든 파일 접근 허용</string>
+    <string name="grant_storage">저장공간 접근 허용</string>
+    <string name="review_access">저장공간 접근 권한 확인</string>
+    <string name="later">나중에</string>
+    <string name="select_extras">불필요한 사본 선택</string>
+    <string name="keep_this_copy">대신 이 파일 보관</string>
+    <string name="keeper_changed">보관할 파일이 변경되었습니다. 선택한 항목을 확인하세요.</string>
+    <string name="keeper_failed">이 그룹은 더 이상 사용할 수 없습니다. 다시 검사하세요.</string>
+    <plurals name="duplicate_summary">
+        <item quantity="other">불필요한 사본 %1$d개를 삭제하면 %2$s를 확보할 수 있습니다. 각 그룹에서 한 개씩 보관합니다.</item>
+    </plurals>
+    <plurals name="duplicate_groups">
+        <item quantity="other">중복 파일 %1$d개 그룹</item>
+    </plurals>
+    <string name="duplicate_group_details">그룹 %1$d · 총 %2$d개 · %3$s 확보 가능</string>
+    <string name="duplicate_confirm">선택한 사본 %1$d개(총 %2$s)를 영구 삭제할까요? 각 그룹에서 확인된 파일을 한 개씩 보관합니다. 이 작업은 취소할 수 없습니다.</string>
+    <string name="scan_details">검사 정보</string>
+    <string name="scan_details_body">폴더 %2$d개에서 파일 %1$d개를 확인했습니다.\n\n검사한 저장공간\n%3$s\n\n사용할 수 없는 저장소 볼륨 %4$d개\n제외되었거나 보호된 위치 %5$d개\n끝까지 확인하지 못한 폴더 %6$d개 및 파일 %7$d개\n\n공유 저장공간 접근 권한으로는 앱의 비공개 데이터와 시스템 파일에 접근할 수 없습니다.</string>
+    <string name="no_storage_scanned">읽을 수 있는 저장공간 기록 없음</string>
+    <string name="scan_discovering">파일 %1$d개 확인 · 폴더 %2$d개\n%3$s</string>
+    <string name="scan_comparing">내용 비교 중 · %1$s 읽음\n파일 %2$d개 발견 · %3$s</string>
+    <string name="scan_partial">일부 위치를 읽지 못했습니다. ‘검사 정보’에서 검사 범위를 확인하세요.</string>
+    <string name="app_version">OpenSweep %1$s</string>
+    <string name="deep_cache_title">앱 캐시 추가 정리</string>
+    <string name="deep_cache_body">원하는 경우 Shizuku 사용을 허용하여 Android에 여러 앱의 캐시 정리를 요청할 수 있습니다. 삭제할 캐시는 Android에서 결정합니다.</string>
+    <string name="deep_setup">Shizuku 설정</string>
+    <string name="deep_connect">Shizuku 사용 허용</string>
+    <string name="deep_setup_guide">Shizuku 설정 가이드</string>
+    <string name="deep_not_installed">Shizuku가 설치되어 있지 않습니다.</string>
+    <string name="deep_not_running">먼저 Shizuku를 실행한 후 이 화면으로 돌아오세요.</string>
+    <string name="deep_needs_permission">Shizuku가 실행 중입니다. 사용 권한을 허용하세요.</string>
+    <string name="deep_ready">Shizuku 연결 및 권한 승인 완료</string>
+    <string name="deep_busy">Android에 앱 캐시 정리 요청 중…</string>
+    <string name="deep_cache_action">Shizuku로 앱 캐시 정리</string>
+    <string name="deep_confirm_title">모든 앱의 캐시를 정리할까요?</string>
+    <string name="deep_confirm_body">기기의 모든 앱에서 삭제 가능한 캐시를 정리하도록 Android에 요청할까요? 특정 앱만 제외할 수는 없습니다. 앱에서 임시 콘텐츠를 다시 다운로드해야 할 수 있습니다.</string>
+    <string name="deep_confirm_action">앱 캐시 정리</string>
+    <string name="deep_finished">캐시 정리 요청 처리가 끝났습니다. 사용 가능한 공간은 처리 전 %1$s, 처리 후 %2$s입니다. 기기의 다른 작업도 이 값에 영향을 줄 수 있습니다.</string>
+    <string name="deep_timeout">캐시 정리 요청 시간이 초과되었습니다. Android에서 아직 처리 중일 수 있습니다. 사용 가능한 공간을 확인한 후 다시 시도하세요.</string>
+    <string name="deep_failed">캐시 정리 요청을 완료하지 못했습니다. Shizuku 실행 상태와 권한을 확인한 후 다시 시도하세요.</string>
+    <string name="deep_wait">현재 정리가 끝날 때까지 기다려 주세요.</string>
+    <string name="deep_open_manager">Shizuku 열기</string>
+</resources>

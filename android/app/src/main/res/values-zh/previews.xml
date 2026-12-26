@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">预览文件</string>
+    <string name="preview_unavailable">文件已变更或暂时无法预览。请重新扫描以刷新结果。</string>
+    <string name="preview_no_app">没有可预览此文件的应用。</string>
+    <string name="preview_unsupported">支持预览照片、视频、音频、PDF 和文本文件。</string>
+    <string name="preview_open_with">选择预览应用</string>
+</resources>

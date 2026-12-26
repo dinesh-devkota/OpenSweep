@@ -1,0 +1,5 @@
+<resources>
+    <string name="language">Lingua</string>
+    <string name="language_setting">Lingua · %1$s</string>
+    <string name="language_system">Usa lingua di sistema</string>
+</resources>

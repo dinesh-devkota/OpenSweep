@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Visualizar arquivo</string>
+    <string name="preview_unavailable">O arquivo mudou ou a prévia está indisponível. Verifique novamente para atualizar os resultados.</string>
+    <string name="preview_no_app">Não há app para visualizar este arquivo.</string>
+    <string name="preview_unsupported">Há prévias para fotos, vídeos, áudios, PDFs e arquivos de texto.</string>
+    <string name="preview_open_with">Abrir prévia com</string>
+</resources>

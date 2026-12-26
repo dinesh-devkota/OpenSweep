@@ -1,0 +1,156 @@
+<resources>
+    <string name="app_name">OpenSweep</string>
+    <string name="storage">ストレージ</string>
+    <string name="apps">アプリ</string>
+    <string name="device">デバイス</string>
+    <string name="storage_title">スマートフォンの空き容量を増やす</string>
+    <string name="storage_free">内部ストレージの空き容量 %1$s / %2$s</string>
+    <string name="storage_unavailable">ストレージ情報を取得できません。</string>
+    <string name="storage_scope">内部ストレージの共有ファイルとアクセス可能な SD カードをスキャンします。アプリの非公開データとシステムファイルは Android で保護されています。</string>
+    <string name="junk">一時ファイル</string>
+    <string name="junk_description">共有ストレージ内の .tmp ファイル、Thumbs.db、.DS_Store を確認します。</string>
+    <string name="clear_shared_cache">アプリの共有キャッシュを削除</string>
+    <string name="shared_cache_description">確認後、Android が共有ストレージにあるアプリの外部キャッシュを削除します。非公開のキャッシュは「アプリ」から管理できます。</string>
+    <string name="shared_cache_cleared">アプリの共有キャッシュを削除しました。</string>
+    <string name="shared_cache_failed">Android で共有キャッシュを削除できませんでした。もう一度試すか、「アプリ」で個別にキャッシュを管理してください。</string>
+    <string name="manage_app_caches">アプリのキャッシュを管理</string>
+    <string name="manual_cache_description">このバージョンの Android では、「アプリ」から各アプリのシステム設定を開いてキャッシュを管理してください。</string>
+    <string name="cache_access_body">アプリの外部キャッシュを削除するには、ファイルへのアクセス権が必要です。次の画面でアクセスを許可してから、Android の確認画面で削除を承認してください。</string>
+    <string name="large">大きいファイル</string>
+    <string name="large_description">100 MiB 以上のファイルを検索して、削除するものを選択します。</string>
+    <string name="duplicates">重複ファイル</string>
+    <string name="duplicates_description">共有ストレージから内容が同じ写真、動画、その他のファイルを検索します。各グループに 1 つずつ残し、余分なコピーを選択できます。</string>
+    <string name="access_title">すべての共有ファイルへのアクセスを許可</string>
+    <string name="access_body">次の Android 設定画面で、OpenSweep にすべての共有ファイルの管理を許可してください。写真、動画、ダウンロードしたファイル、ドキュメント、アプリの共有メディア、アクセス可能な SD カード内のファイルが対象です。アプリの非公開データとシステムファイルは引き続き Android が保護します。確認するまでファイルは削除されません。</string>
+    <string name="allow_access">続行</string>
+    <string name="access_denied">ファイルへのアクセスが許可されませんでした。もう一度操作してアクセスを許可してください。</string>
+    <string name="settings_unavailable">この Android 設定画面は利用できません。</string>
+    <string name="scan_again">再スキャン</string>
+    <string name="scanning">ストレージをスキャン中…</string>
+    <string name="scanning_body">共有ストレージとアクセス可能な SD カードを確認しています。スキャンはいつでもキャンセルできます。</string>
+    <string name="hashing_body">ファイルの内容を比較しています。ファイル数が多い場合は数分かかることがあります。</string>
+    <string name="cancel_scan">スキャンを中止</string>
+    <string name="scan_canceled">スキャンを中止しました</string>
+    <string name="scan_canceled_body">いつでも再スキャンできます。</string>
+    <string name="select_all">すべて選択</string>
+    <string name="clear_selection">選択を解除</string>
+    <string name="delete_selected">選択したファイルを削除</string>
+    <string name="review_body">合計 %1$s です。削除するファイルを選択してください。</string>
+    <string name="duplicate_review">残すファイルを含め、重複ファイルは合計 %1$s です。余分なコピーを選択すると、確保できる空き容量が表示されます。</string>
+    <string name="no_matches">該当するファイルがありません</string>
+    <string name="no_matches_body">Android が読み取りを許可した場所に、該当するファイルはありませんでした。</string>
+    <plurals name="skipped_folders">
+        <item quantity="other">%1$d か所を完全にはスキャンできませんでした。</item>
+    </plurals>
+    <plurals name="skipped_files">
+        <item quantity="other">%1$d 個のファイルを最後まで確認できませんでした。</item>
+    </plurals>
+    <string name="size_unknown">サイズ不明</string>
+    <string name="keeper">このファイルを残す</string>
+    <string name="duplicate_group">グループ %1$d</string>
+    <string name="confirm_title">選択したファイルを削除しますか？</string>
+    <string name="confirm_body">選択したファイル（合計 %1$s）を共有ストレージから完全に削除しますか？この操作は元に戻せません。</string>
+    <string name="deleting">ファイルを削除中…</string>
+    <plurals name="deleting_body">
+        <item quantity="other">%2$d 個中 %1$d 個のファイルを処理しました。</item>
+    </plurals>
+    <string name="done">クリーンアップ完了</string>
+    <string name="partial">クリーンアップ結果</string>
+    <plurals name="removed">
+        <item quantity="other">選択した %2$d 個のファイルのうち %1$d 個を削除しました。</item>
+    </plurals>
+    <string name="space_reclaimed">合計 %1$s のファイルを削除しました。</string>
+    <string name="delete_skipped">変更されたファイルや削除できなかったファイルがあります。再スキャンしてストレージの状態を確認してください。</string>
+    <string name="unavailable">ストレージを利用できません</string>
+    <string name="unavailable_body">共有ストレージを読み取れませんでした。ファイルへのアクセス権を確認し、もう一度お試しください。</string>
+    <plurals name="matches">
+        <item quantity="other">%1$d 個のファイルが見つかりました</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="other">%1$d 個のファイルを削除</item>
+    </plurals>
+    <plurals name="select_summary">
+        <item quantity="other">%1$d 個を選択中 · %2$s</item>
+    </plurals>
+    <string name="apps_title">インストール済みのアプリ</string>
+    <string name="apps_loading">インストール済みのアプリを読み込み中…</string>
+    <string name="apps_body">アプリをタップして更新を確認したり、アンインストールしたりできます。キャッシュを削除するには「アプリ情報とキャッシュ」を選び、Android 設定で「ストレージとキャッシュ」→「キャッシュを削除」をタップしてください。</string>
+    <string name="apps_empty">該当するアプリがありません。</string>
+    <string name="apps_error">インストール済みのアプリを読み込めませんでした。このタブを開き直してください。</string>
+    <string name="search_apps">アプリを検索</string>
+    <string name="show_system">システムアプリも表示</string>
+    <string name="usage_details">使用状況の詳細を表示</string>
+    <string name="usage_title">使用状況とストレージの詳細</string>
+    <string name="usage_body">Android 設定で OpenSweep に使用状況へのアクセスを許可すると、各アプリの使用容量と最終使用日が一覧に表示されます。</string>
+    <string name="app_info">アプリ情報とキャッシュ</string>
+    <string name="uninstall">アンインストール</string>
+    <string name="app_update">更新を確認</string>
+    <string name="app_apk">APK %1$s</string>
+    <string name="app_storage">アプリ %1$s · データ %2$s · キャッシュ %3$s</string>
+    <string name="app_recent">最終使用日 · %1$s</string>
+    <string name="app_not_observed">最終使用日不明</string>
+    <string name="system_app">システムアプリ</string>
+    <string name="device_title">デバイスのメンテナンス</string>
+    <string name="device_body">Android 設定を開いて、ストレージ、バッテリー、セキュリティ、システム更新を管理します。</string>
+    <string name="storage_settings">ストレージ設定</string>
+    <string name="battery_settings">バッテリー設定</string>
+    <string name="security_settings">セキュリティ設定</string>
+    <string name="update_settings">システム更新</string>
+    <string name="appearance">外観</string>
+    <string-array name="appearances">
+        <item>システム設定に従う</item>
+        <item>ライト</item>
+        <item>ダーク</item>
+    </string-array>
+    <string name="daily_scan">一時ファイルを毎日スキャン</string>
+    <string name="daily_body">充電中に Android がスキャンを実行し、結果を通知します。ファイルの削除にはアプリ内での確認が必要です。</string>
+    <string name="daily_failed">毎日のスキャンを設定できませんでした。</string>
+    <string name="notification_denied">毎日のスキャン結果を受け取るには、Android 設定で通知を許可してください。</string>
+    <string name="access_missing">ストレージへのアクセスが必要です</string>
+    <string name="access_enabled">すべての共有ファイルにアクセスできます</string>
+    <string name="access_missing_body">すべてのファイルへのアクセスを許可すると、フォルダを個別に選ばずにスマートフォン全体の共有ファイルをスキャンできます。</string>
+    <string name="access_missing_legacy">ストレージへのアクセスを許可すると、スマートフォンとアクセス可能な SD カードの共有ファイルをスキャンできます。</string>
+    <string name="access_enabled_body">写真、動画、ダウンロードしたファイル、ドキュメント、アプリの共有メディアをスキャンできます。アプリの非公開データは引き続き Android が保護します。</string>
+    <string name="grant_all_files">すべてのファイルへのアクセスを許可</string>
+    <string name="grant_storage">ストレージへのアクセスを許可</string>
+    <string name="review_access">ストレージのアクセス権を確認</string>
+    <string name="later">後で</string>
+    <string name="select_extras">余分なコピーを選択</string>
+    <string name="keep_this_copy">代わりにこのファイルを残す</string>
+    <string name="keeper_changed">残すファイルを変更しました。選択内容を確認してください。</string>
+    <string name="keeper_failed">このグループは利用できなくなりました。再スキャンしてください。</string>
+    <plurals name="duplicate_summary">
+        <item quantity="other">余分なコピーは %1$d 個です。%2$s を解放できます。各グループに 1 つずつ残します。</item>
+    </plurals>
+    <plurals name="duplicate_groups">
+        <item quantity="other">重複ファイル %1$d グループ</item>
+    </plurals>
+    <string name="duplicate_group_details">グループ %1$d · %2$d 個 · %3$s 解放可能</string>
+    <string name="duplicate_confirm">選択した余分なコピー %1$d 個（%2$s）を完全に削除しますか？各グループに確認済みのファイルを 1 つずつ残します。この操作は元に戻せません。</string>
+    <string name="scan_details">スキャン詳細</string>
+    <string name="scan_details_body">%2$d 個のフォルダ内の %1$d 個のファイルを確認しました。\n\nスキャンしたストレージ\n%3$s\n\n利用できないストレージ ボリューム %4$d 個\n除外または保護された場所 %5$d か所\n完全に確認できなかったフォルダ %6$d 個、ファイル %7$d 個\n\n共有ストレージのアクセス権では、アプリの非公開データやシステムファイルにはアクセスできません。</string>
+    <string name="no_storage_scanned">読み取り可能なストレージの記録はありません</string>
+    <string name="scan_discovering">確認済みのファイル %1$d 個 · フォルダ %2$d 個\n%3$s</string>
+    <string name="scan_comparing">内容を比較中 · %1$s 読み取り済み\n検出したファイル %2$d 個 · %3$s</string>
+    <string name="scan_partial">読み取れない場所がありました。「スキャン詳細」で対象範囲を確認してください。</string>
+    <string name="app_version">OpenSweep %1$s</string>
+    <string name="deep_cache_title">アプリのキャッシュをさらに削除</string>
+    <string name="deep_cache_body">必要に応じて Shizuku の利用を許可すると、Android に各アプリのキャッシュの削除を依頼できます。削除するキャッシュは Android が決定します。</string>
+    <string name="deep_setup">Shizuku を設定</string>
+    <string name="deep_connect">Shizuku の利用を許可</string>
+    <string name="deep_setup_guide">Shizuku 設定ガイド</string>
+    <string name="deep_not_installed">Shizuku がインストールされていません。</string>
+    <string name="deep_not_running">Shizuku を起動してからこの画面に戻ってください。</string>
+    <string name="deep_needs_permission">Shizuku は起動しています。利用を許可してください。</string>
+    <string name="deep_ready">Shizuku に接続し、許可を取得しました</string>
+    <string name="deep_busy">Android にキャッシュの削除を依頼中…</string>
+    <string name="deep_cache_action">Shizuku でアプリのキャッシュを削除</string>
+    <string name="deep_confirm_title">全アプリのキャッシュを削除しますか？</string>
+    <string name="deep_confirm_body">デバイス上の全アプリを対象に、削除可能なキャッシュの削除を Android に依頼しますか？特定のアプリを除外することはできません。一時コンテンツの再ダウンロードが必要になる場合があります。</string>
+    <string name="deep_confirm_action">キャッシュを削除</string>
+    <string name="deep_finished">キャッシュの削除リクエストの処理が完了しました。空き容量は処理前が %1$s、処理後が %2$s です。他の動作も空き容量に影響します。</string>
+    <string name="deep_timeout">キャッシュの削除リクエストがタイムアウトしました。Android がまだ処理している可能性があります。空き容量を確認してから再試行してください。</string>
+    <string name="deep_failed">キャッシュの削除リクエストを完了できませんでした。Shizuku の起動状態と権限を確認してから再試行してください。</string>
+    <string name="deep_wait">現在のクリーンアップが終わるまでお待ちください。</string>
+    <string name="deep_open_manager">Shizuku を開く</string>
+</resources>

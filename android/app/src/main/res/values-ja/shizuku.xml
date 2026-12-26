@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">キャッシュをさらに削除</string>
+    <string name="shizuku_description">Shizuku の利用を許可すると、Android でスマートフォン全体のアプリのキャッシュを削除できます。すべての非公開ファイルやシステムフォルダにアクセスできるようになるわけではありません。</string>
+    <string name="shizuku_not_installed">Shizuku をインストールして起動すると、より多くのキャッシュを削除できます。</string>
+    <string name="shizuku_not_running">Shizuku を起動し、この画面に戻ってください。スマートフォンの再起動後は Shizuku を起動し直す必要がある場合があります。</string>
+    <string name="shizuku_needs_permission">Shizuku は起動しています。OpenSweep に利用を許可してください。</string>
+    <string name="shizuku_ready">Shizuku を利用できます。</string>
+    <string name="shizuku_working">Android がアプリのキャッシュを削除するのを待っています…</string>
+    <string name="shizuku_connect">Shizuku の利用を許可</string>
+    <string name="shizuku_setup">Shizuku を設定</string>
+    <string name="shizuku_clean">全アプリのキャッシュを削除</string>
+    <string name="shizuku_confirm_title">全アプリのキャッシュを削除しますか？</string>
+    <string name="shizuku_confirm_body">システムが管理する非公開キャッシュを含め、内部ストレージから削除するキャッシュを Android が決定します。全アプリが対象で、個別に除外することはできません。キャッシュされたコンテンツの再ダウンロードが必要になる場合があります。保存されたアカウントやアプリデータは対象外です。</string>
+    <string name="shizuku_completed">Android がキャッシュの削除リクエストを処理しました。すべてのキャッシュが削除されたかどうかは報告されません。</string>
+    <string name="shizuku_space_change">処理中に空き容量が %1$s 増えました。この値はスマートフォンの他の動作にも影響されます。</string>
+    <string name="shizuku_space_unchanged">空き容量の増加は確認できませんでした。Android がキャッシュを残したか、他の動作で容量を使用した可能性があります。</string>
+    <string name="shizuku_error_denied">Shizuku の利用が許可されませんでした。共有ファイルのスキャンと削除は引き続き可能です。</string>
+    <string name="shizuku_error_permission_settings">Shizuku の「許可されたアプリ」で OpenSweep を許可してから、この画面に戻ってください。</string>
+    <string name="shizuku_error_old_version">Shizuku をバージョン 13 以降に更新し、起動してからこの画面に戻ってください。</string>
+    <string name="shizuku_error_unavailable">Shizuku からキャッシュの削除を依頼できませんでした。Shizuku が起動しており、OpenSweep に権限があることを確認してください。</string>
+    <string name="shizuku_error_failed">Android からキャッシュ削除の完了通知がありませんでした。一部のキャッシュは削除済みの可能性があります。</string>
+    <string name="shizuku_error_timeout">キャッシュの削除リクエストがタイムアウトしました。Android が処理を続けている可能性があり、結果は不明です。</string>
+    <string name="shizuku_error_disconnected">Shizuku との接続が切れました。Android が処理を続けている可能性があり、結果は不明です。</string>
+    <string name="shizuku_error_access_timeout">Shizuku の権限に関する応答がありませんでした。「許可されたアプリ」を確認してから再試行してください。</string>
+</resources>
