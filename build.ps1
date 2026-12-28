@@ -1,5 +1,5 @@
 # Builds OpenSweep: dist\OpenSweep.exe (portable) and, if Inno Setup 6 is installed, dist\OpenSweep-Setup.exe
-# Usage: .\build.ps1 [-Version 1.1.0] [-NoInstaller]
+# Usage: .\build.ps1 [-Version 1.5.1] [-NoInstaller]
 param([string]$Version, [switch]$NoInstaller)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot

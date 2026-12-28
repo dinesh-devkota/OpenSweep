@@ -1,0 +1,18 @@
+<Obfuscator>
+  <AssemblySearchPath path="C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF" />
+  <AssemblySearchPath path="C:\Windows\Microsoft.NET\Framework64\v4.0.30319" />
+  <AssemblySearchPath path="C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8" />
+  <Var name="InPath" value="src/OpenSweep/bin/Release/net48" />
+  <Var name="OutPath" value="src/OpenSweep/obj/protected" />
+  <Var name="KeepPublicApi" value="true" />
+  <Var name="HidePrivateApi" value="true" />
+  <Var name="HideStrings" value="false" />
+  <Var name="RenameProperties" value="false" />
+  <Var name="RenameFields" value="false" />
+  <Var name="RenameEvents" value="false" />
+  <Var name="AnalyzeXaml" value="true" />
+  <Module file="$(InPath)/OpenSweep.exe">
+    <SkipNamespace name="OpenSweep.Pages" />
+    <SkipType name="OpenSweep.Core.NativeMethods" skipMethods="true" />
+  </Module>
+</Obfuscator>

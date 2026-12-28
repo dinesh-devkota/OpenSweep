@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SignPath artifact configuration for OpenSweep.
-     Paste this into SignPath: Project "OpenSweep" > Artifact configurations > default.
+     Apply this configuration to the existing signing project before submitting a OpenSweep build.
      The GitHub workflow submits two signing requests, each a ZIP with one exe:
      first OpenSweep.exe, then OpenSweep-Setup.exe (which packages the signed OpenSweep.exe). -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">

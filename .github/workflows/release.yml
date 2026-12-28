@@ -15,7 +15,22 @@ permissions:
   actions: read
 
 jobs:
-  release:
+  android:
+    # A manual release can only sign and publish from the default branch.
+    if: github.event_name == 'push' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    uses: ./.github/workflows/android.yml
+    permissions:
+      contents: read
+    with:
+      release_version: ${{ inputs.version || github.ref_name }}
+
+  windows-build:
+    needs: android
+    permissions:
+      contents: read
+    outputs:
+      artifact: ${{ steps.unsigned_exe.outputs.artifact-id }}
+      version: ${{ steps.version.outputs.version }}
     runs-on: windows-latest
     env:
       SIGNING: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
@@ -26,12 +41,33 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Build portable exe
+      - name: Require Windows regression checks before publishing
         shell: pwsh
+        run: dotnet run --project tests/OpenSweep.RegressionTests/OpenSweep.RegressionTests.csproj -c Release
+
+      - name: Build portable exe
+        id: version
+        shell: pwsh
+        env:
+          RAW_VERSION: ${{ inputs.version || github.ref_name }}
         run: |
-          $v = '${{ inputs.version || github.ref_name }}'.TrimStart('v')
-          "VERSION=$v" >> $env:GITHUB_ENV
+          $v = $env:RAW_VERSION.TrimStart('v')
+          "version=$v" >> $env:GITHUB_OUTPUT
           ./build.ps1 -Version $v -NoInstaller
+
+      - name: Rename internal Windows symbols and verify WPF startup
+        shell: pwsh
+        env:
+          DOTNET_ROLL_FORWARD: Major
+        run: |
+          dotnet tool install Obfuscar.GlobalTool --version 2.2.48 --tool-path "$env:RUNNER_TEMP/obfuscar"
+          if ($LASTEXITCODE) { throw "Obfuscar installation failed" }
+          & "$env:RUNNER_TEMP/obfuscar/obfuscar.console.exe" obfuscar.xml
+          if ($LASTEXITCODE) { throw "Obfuscar failed" }
+          if (!(Select-String -Quiet -Path src/OpenSweep/obj/protected/Mapping.txt -Pattern 'OpenSweep.Core.* ->')) { throw "No core symbols renamed" }
+          powershell.exe -NoProfile -STA -File tools/check-protected.ps1
+          if ($LASTEXITCODE) { throw "Protected Windows startup failed" }
+          Copy-Item src/OpenSweep/obj/protected/OpenSweep.exe dist/OpenSweep.exe -Force
 
       - name: Upload unsigned exe
         id: unsigned_exe
@@ -39,6 +75,86 @@ jobs:
         with:
           name: OpenSweep-unsigned
           path: dist/OpenSweep.exe
+
+  bla-audit:
+    needs: [android, windows-build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-unsigned
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-Android-unsigned
+      - run: python3 tools/bla-audit.py OpenSweep.exe app-release-unsigned.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BLA-release-audits
+          path: bla-reports/*.json
+          if-no-files-found: error
+
+  sign-android:
+    needs: bla-audit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-Android-unsigned
+
+      - name: Sign and verify APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          : "${KEYSTORE_BASE64:?Missing ANDROID_KEYSTORE_BASE64}" "${KEY_ALIAS:?Missing ANDROID_KEY_ALIAS}"
+          : "${STORE_PASSWORD:?Missing ANDROID_KEYSTORE_PASSWORD}" "${KEY_PASSWORD:?Missing ANDROID_KEY_PASSWORD}"
+          umask 077
+          keystore="$(mktemp "$RUNNER_TEMP/android-signing.XXXXXX")"
+          trap 'rm -f -- "$keystore"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          "$signer" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out OpenSweep.apk app-release-unsigned.apk
+          signatures="$("$signer" verify --verbose --print-certs OpenSweep.apk)"
+          printf '%s\n' "$signatures"
+          # Keep updates compatible with the first official release. Forks use their own keys.
+          if [[ "$GITHUB_REPOSITORY_ID" == 1437677562 ]]; then
+            expected=fc792f282be754e0935e89c065c13b32b802667b8ab375cdfc07508afd5d9f78
+            grep -Fxq "Number of signers: 1" <<< "$signatures"
+            grep -Fxq "Signer #1 certificate SHA-256 digest: $expected" <<< "$signatures"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: OpenSweep-Android-release
+          path: OpenSweep.apk
+          if-no-files-found: error
+
+  release:
+    needs: [sign-android, windows-build]
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ needs.windows-build.outputs.version }}
+      SIGNING: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-unsigned
+          path: dist
 
       # Signing steps run once the SignPath variables and secret are configured (see SIGNING.md).
       - name: Sign OpenSweep.exe
@@ -49,7 +165,7 @@ jobs:
           organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
           project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG || 'OpenSweep' }}
           signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
-          github-artifact-id: ${{ steps.unsigned_exe.outputs.artifact-id }}
+          github-artifact-id: ${{ needs.windows-build.outputs.artifact }}
           wait-for-completion: true
           wait-for-completion-timeout-in-seconds: 3600
           output-artifact-directory: signed-exe
@@ -103,22 +219,39 @@ jobs:
           $sig = Get-AuthenticodeSignature dist/OpenSweep-Setup.exe
           if ($sig.Status -ne 'Valid') { throw "Signature check failed: $($sig.Status)" }
 
+      - name: Collect signed Android APK
+        uses: actions/download-artifact@v8
+        with:
+          name: OpenSweep-Android-release
+          path: dist
+
       - name: Publish GitHub release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "v$env:VERSION"
-          $repo = '${{ github.repository }}'
-          $files = 'dist/OpenSweep-Setup.exe', 'dist/OpenSweep.exe'
+          $repo = $env:GITHUB_REPOSITORY
+          $downloads = "https://github.com/$repo/releases/download/$tag"
+          $files = foreach ($suffix in '-Setup.exe', '.exe', '.apk') {
+            $current = "dist/OpenSweep$suffix"
+            $legacy = "dist/SqueakySift$suffix"
+            Copy-Item -LiteralPath $current -Destination $legacy -Force
+            $current
+            $legacy
+          }
           $hashes = $files | ForEach-Object { "SHA-256 ($(Split-Path $_ -Leaf)): ``$((Get-FileHash $_ -Algorithm SHA256).Hash)``" }
-          $signed = if ($env:SIGNING -eq 'true') { 'Digitally signed (free code signing by SignPath.io, certificate by SignPath Foundation).' } else { 'This build is not code-signed. SHA-256 hashes are provided below for download verification.' }
+          $signed = if ($env:SIGNING -eq 'true') { 'The Windows downloads are digitally signed (free code signing by SignPath.io, certificate by SignPath Foundation).' } else { 'The Windows downloads are unsigned.' }
           $changelogPath = "docs/releases/$env:VERSION.md"
-          $changelog = if (Test-Path $changelogPath) { Get-Content $changelogPath -Raw } else { 'Open-source Windows maintenance, cleanup previews, startup management, storage reports, and updates.' }
+          $changelog = if (Test-Path $changelogPath) { Get-Content $changelogPath -Raw }
           $notes = @(
-            "**[Download OpenSweep-Setup.exe](https://github.com/$repo/releases/latest/download/OpenSweep-Setup.exe)**: installer with Start menu shortcut and uninstaller (no admin rights needed).",
+            "**[Download OpenSweep-Setup.exe]($downloads/OpenSweep-Setup.exe)** to install on Windows.",
             '',
-            "**[Download OpenSweep.exe](https://github.com/$repo/releases/latest/download/OpenSweep.exe)**: portable, no install needed.",
+            "**[Download OpenSweep.exe]($downloads/OpenSweep.exe)** to run the portable Windows app.",
+            '',
+            "**[Download OpenSweep.apk]($downloads/OpenSweep.apk)** to install on Android 8.0 or newer.",
+            '',
+            'The SqueakySift filenames contain the same downloads for existing links.',
             '',
             $signed,
             '',
@@ -126,11 +259,19 @@ jobs:
             '',
             "OpenSweep is free. If it helps you, please consider a **[donation via PayPal](https://www.paypal.biz/alinafunddevkota)**.",
             ''
-          ) + $hashes + @('', "See the [code signing policy](https://github.com/$repo#code-signing-policy).") -join "`n"
+          ) + $hashes + @('', "See the [code signing policy](https://github.com/$repo/blob/$tag/SIGNING.md).") -join "`n"
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          Set-Content -LiteralPath $notesFile -Value $notes -Encoding utf8
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) {
+            $publishedCommit = gh api "repos/$repo/commits/$tag" --jq .sha
+            if ($LASTEXITCODE -ne 0 -or $publishedCommit -ne $env:GITHUB_SHA) {
+              throw "The existing release tag points to a different commit."
+            }
             gh release upload $tag @files --clobber
+            if ($LASTEXITCODE -ne 0) { throw "Release asset upload failed." }
+            gh release edit $tag --title "OpenSweep $env:VERSION" --notes-file $notesFile
           } else {
-            gh release create $tag @files --title "OpenSweep $env:VERSION - Windows Care and Maintenance" --notes $notes --target $env:GITHUB_SHA --latest
+            gh release create $tag @files --title "OpenSweep $env:VERSION" --notes-file $notesFile --target $env:GITHUB_SHA --latest
           }
           exit $LASTEXITCODE

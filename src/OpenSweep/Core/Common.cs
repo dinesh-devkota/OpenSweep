@@ -48,6 +48,7 @@ namespace OpenSweep.Core
 
     public static class AppPaths
     {
+        // Existing installations keep their settings, logs and registry backups here.
         public static string DataDir { get; } = Ensure(Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenSweep"));
         public static string BackupDir => Ensure(Path.Combine(DataDir, "Backups"));

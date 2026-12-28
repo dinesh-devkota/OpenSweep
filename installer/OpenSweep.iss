@@ -1,12 +1,12 @@
 ; OpenSweep Setup – per-user installer (no administrator rights needed).
-; Build: ISCC.exe /DAppVersion=1.1.0 installer\OpenSweep.iss   (expects dist\OpenSweep.exe)
+; Build: ISCC.exe /DAppVersion=1.5.1 installer\OpenSweep.iss   (expects dist\OpenSweep.exe)
 
 #ifndef AppVersion
-  #define AppVersion "1.2.0"
+  #define AppVersion "1.5.1"
 #endif
 
 [Setup]
-; Keep this AppId: SelfInstaller.cs looks for "{AppId}_is1" to detect a Setup install.
+; Keep this AppId: SelfInstaller looks for "{AppId}_is1" to detect a Setup install.
 AppId={{6E2B4F1A-3C7D-4E8B-9A15-0F5D2C8B7A31}
 AppName=OpenSweep
 AppVersion={#AppVersion}
@@ -20,6 +20,7 @@ VersionInfoVersion={#AppVersion}
 VersionInfoProductName=OpenSweep
 VersionInfoDescription=OpenSweep Setup
 PrivilegesRequired=lowest
+; Retain the installed target so existing schedules and taskbar pins continue to work.
 DefaultDirName={autopf}\OpenSweep
 DisableDirPage=yes
 DisableProgramGroupPage=yes
@@ -41,7 +42,7 @@ MinVersion=10.0
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; GroupDescription: "Shortcuts:"
 
 [Files]
-Source: "..\dist\OpenSweep.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\OpenSweep.exe"; DestDir: "{app}"; DestName: "OpenSweep.exe"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\OpenSweep"; Filename: "{app}\OpenSweep.exe"; Comment: "Review cleanup, manage startup and keep Windows up to date"
@@ -54,11 +55,31 @@ Filename: "{app}\OpenSweep.exe"; Description: "Launch OpenSweep"; Flags: nowait 
 Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /TN ""OpenSweep Auto Clean"" /F"; Flags: runhidden; RunOnceId: "RemoveTask"
 
 [Code]
+procedure RemoveLegacyShortcut(Path: String);
+var
+  Shell, Shortcut: Variant;
+begin
+  if not FileExists(Path) then Exit;
+  try
+    Shell := CreateOleObject('WScript.Shell');
+    Shortcut := Shell.CreateShortcut(Path);
+    if CompareText(Shortcut.TargetPath, ExpandConstant('{app}\OpenSweep.exe')) = 0 then
+      DeleteFile(Path);
+  except
+    Log('Could not inspect former shortcut: ' + Path);
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   // Remove the entry written by the app's built-in "Install" button so Installed apps lists OpenSweep only once.
   if CurStep = ssPostInstall then
+  begin
+    // New shortcuts are in place. Retire the previous release's Start menu and desktop names.
+    RemoveLegacyShortcut(ExpandConstant('{autoprograms}\SqueakySift.lnk'));
+    RemoveLegacyShortcut(ExpandConstant('{autodesktop}\SqueakySift.lnk'));
     RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\OpenSweep');
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
