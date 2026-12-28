@@ -1,0 +1,9 @@
+<resources>
+    <string name="scan_notification_channel">Revisión del almacenamiento</string>
+    <string name="scan_notification_title">Hay archivos para revisar</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">Se encontró %d archivo temporal o de metadatos. Toca para repetir el análisis y revisar los resultados.</item>
+        <item quantity="many">Archivos temporales o de metadatos encontrados · %d. Toca para repetir el análisis y revisar los resultados.</item>
+        <item quantity="other">Se encontraron %d archivos temporales o de metadatos. Toca para repetir el análisis y revisar los resultados.</item>
+    </plurals>
+</resources>

@@ -42,8 +42,59 @@ namespace OpenSweep.Core
             return u == 0 ? $"{bytes} B" : $"{v:0.#} {Units[u]}";
         }
 
-        public static string Count(long n, string singular, string plural = null) =>
-            $"{n:N0} {(n == 1 ? singular : plural ?? singular + "s")}";
+        public static string Count(long n, string singular, string plural = null)
+        {
+            // Translate the entire count so word order and measure words can vary by language.
+            switch (singular)
+            {
+                case "file": return n == 1
+                    ? Loc.F("File2", n)
+                    : Loc.F("Files2", n);
+                case "folder": return n == 1
+                    ? Loc.F("Folder2", n)
+                    : Loc.F("Folders2", n);
+                case "group": return n == 1
+                    ? Loc.F("Group", n)
+                    : Loc.F("Groups", n);
+                case "item": return n == 1
+                    ? Loc.F("Item2", n)
+                    : Loc.F("Items", n);
+                case "selected item": return n == 1
+                    ? Loc.F("SelectedItem", n)
+                    : Loc.F("SelectedItems", n);
+                case "selected category": return n == 1
+                    ? Loc.F("SelectedCategory", n)
+                    : Loc.F("SelectedCategories", n);
+                case "selected duplicate file": return n == 1
+                    ? Loc.F("SelectedDuplicateFile", n)
+                    : Loc.F("SelectedDuplicateFiles", n);
+                case "entry": return n == 1
+                    ? Loc.F("Entry", n)
+                    : Loc.F("Entries", n);
+                case "startup entry": return n == 1
+                    ? Loc.F("StartupEntry", n)
+                    : Loc.F("StartupEntries", n);
+                case "visible entry": return n == 1
+                    ? Loc.F("VisibleEntry", n)
+                    : Loc.F("VisibleEntries", n);
+                case "update": return n == 1
+                    ? Loc.F("Update2", n)
+                    : Loc.F("Updates2", n);
+                case "program": return n == 1
+                    ? Loc.F("Program2", n)
+                    : Loc.F("Programs", n);
+                case "issue": return n == 1
+                    ? Loc.F("Issue", n)
+                    : Loc.F("Issues", n);
+                case "restore point": return n == 1
+                    ? Loc.F("RestorePoint", n)
+                    : Loc.F("RestorePoints", n);
+                case "backup": return n == 1
+                    ? Loc.F("Backup", n)
+                    : Loc.F("Backups", n);
+            }
+            return $"{n:N0} {(n == 1 ? singular : plural ?? singular + "s")}";
+        }
     }
 
     public static class AppPaths

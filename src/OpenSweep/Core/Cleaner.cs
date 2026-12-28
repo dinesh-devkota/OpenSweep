@@ -61,12 +61,13 @@ namespace OpenSweep.Core
         bool _hasResult;
         public bool HasResult { get => _hasResult; set { Set(ref _hasResult, value); Raise(nameof(SizeText)); } }
 
+        public bool HasWarning { get; internal set; }
         string _status = "";
         public string Status { get => _status; set => Set(ref _status, value); }
 
         public string SizeText => HasResult && Bytes > 0 ? Fmt.Bytes(Bytes) : "";
-        public string Tip => Description + (NeedsAdmin ? "  (needs administrator)" : "") +
-                             (IsPrivacy ? "  (privacy: may sign you out or remove history)" : "");
+        public string Tip => Description + (NeedsAdmin ? Loc.T("NeedsAdministrator") : "") +
+                             (IsPrivacy ? Loc.T("PrivacyMaySignYouOutOrRemove") : "");
         public bool IsBlockedByAdmin => NeedsAdmin && !Elevation.IsAdmin;
         public bool CanRun => !IsBlockedByAdmin;
         public bool IsAppRunning => Processes.Any(p => { try { return Process.GetProcessesByName(p).Length > 0; } catch { return false; } });
@@ -79,7 +80,7 @@ namespace OpenSweep.Core
         public string ResultDetail { get; internal set; }
         public void ResetResult()
         {
-            Bytes = 0; Files = 0; HasResult = false; Status = "";
+            Bytes = 0; Files = 0; HasResult = false; HasWarning = false; Status = "";
             Failures = 0; Skipped = 0; WasCancelled = false; HadError = false; CountsKnown = true; ResultDetail = null;
         }
     }
@@ -168,19 +169,19 @@ namespace OpenSweep.Core
                     case CleanKind.DnsCache:
                         t.CountsKnown = false;
                         if (delete && !NativeMethods.DnsFlushResolverCache())
-                            throw new InvalidOperationException("Windows could not flush the DNS cache.");
-                        note = delete ? "Flushed" : "Will be flushed";
+                            throw new InvalidOperationException(Loc.T("WindowsCouldNotFlushTheDNSCache"));
+                        note = delete ? Loc.T("Flushed") : Loc.T("WillBeFlushed");
                         break;
                     case CleanKind.Clipboard:
                         t.CountsKnown = false;
                         if (delete) System.Windows.Application.Current?.Dispatcher.Invoke(() => System.Windows.Clipboard.Clear());
-                        note = delete ? "Cleared" : "Will be cleared";
+                        note = delete ? Loc.T("Cleared") : Loc.T("WillBeCleared");
                         break;
                     case CleanKind.DeliveryOptimization:
                         if (HasExcludedCachePath(DeliveryOptimizationPath))
                         {
                             t.Skipped++;
-                            note = "Skipped: excluded cache folders";
+                            note = Loc.T("SkippedExcludedCacheFolders");
                         }
                         else
                             CleanDeliveryOptimization(delete, t, ct);
@@ -193,25 +194,26 @@ namespace OpenSweep.Core
             catch (OperationCanceledException)
             {
                 item.WasCancelled = true;
-                note = delete ? $"Cancelled · removed {Fmt.Count(t.Files, "file")}" : "Analysis cancelled";
+                note = delete ? $"Cancelled · removed {Fmt.Count(t.Files, "file")}" : Loc.T("AnalysisCancelled2");
                 throw;
             }
             catch (Exception ex)
             {
                 item.HadError = true; t.Failed++;
-                note = "Error: " + ex.Message; t.Detail = ex.Message;
+                note = Loc.T("Error") + ex.Message; t.Detail = ex.Message;
                 Log.Write($"{item.Id}: {ex}");
             }
             finally
             {
                 // An interrupted item may already have changed files: retain its actual partial totals.
                 item.Bytes = t.Bytes; item.Files = t.Files; item.Failures = t.Failed; item.Skipped = t.Skipped;
+                item.HasWarning = item.HadError || item.WasCancelled || t.Failed > 0 || t.Skipped > 0;
                 item.CountsKnown = t.CountsKnown;
                 item.ResultDetail = t.Detail;
                 item.HasResult = true;
                 item.Status = note ?? (delete
                     ? $"Removed {Fmt.Count(t.Files, "file")}" + (t.Failed > 0 ? $" · {t.Failed:N0} failed" : "") + (t.Skipped > 0 ? $" · {t.Skipped:N0} skipped" : "")
-                    : (t.Files > 0 ? Fmt.Count(t.Files, "file") : "Nothing to clean"));
+                    : (t.Files > 0 ? Fmt.Count(t.Files, "file") : Loc.T("NothingToClean")));
             }
         }
 
@@ -393,7 +395,7 @@ namespace OpenSweep.Core
             t.CountsKnown = false;
             int code = ProcessRunner.RunAsync(ps, "-NoProfile -NonInteractive -Command \"$ErrorActionPreference = 'Stop'; Delete-DeliveryOptimizationCache -Force\"", null, ct)
                 .GetAwaiter().GetResult();
-            if (code != 0) throw new InvalidOperationException("Windows could not clear the Delivery Optimization cache.");
+            if (code != 0) throw new InvalidOperationException(Loc.T("WindowsCouldNotClearTheDeliveryOptimization"));
             var after = new CleanTotals();
             ProcessRule(FileRule.Contents(dir), false, after, ct);
             t.Bytes = Math.Max(0, before.Bytes - after.Bytes);

@@ -38,4 +38,7 @@
     <Resource Include="Assets\OpenSweep.ico" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Languages/*.xml" WithCulture="false" LogicalName="OpenSweep.Languages.%(Filename).xml" />
+  </ItemGroup>
 </Project>

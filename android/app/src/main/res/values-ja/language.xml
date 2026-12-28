@@ -1,0 +1,5 @@
+<resources>
+    <string name="language">言語</string>
+    <string name="language_setting">言語 · %1$s</string>
+    <string name="language_system">システム設定に従う</string>
+</resources>

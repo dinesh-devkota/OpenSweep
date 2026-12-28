@@ -31,6 +31,21 @@ namespace OpenSweep.Core
             AppSettings.Current.Save();
         }
 
+        /// <summary>Called while idle, before recreating pages in the new language.</summary>
+        public void RefreshLanguage()
+        {
+            // Preserve selections by stable item id. Rebuild translated labels lazily.
+            if (_groups != null)
+            {
+                SaveChecked();
+                _groups = null;
+            }
+            RegistryScanned = AppUpdatesChecked = WinUpdatesChecked = false;
+            RegistryIssues.Clear();
+            AppUpdates.Clear();
+            WinUpdates.Clear();
+        }
+
         public void ResetCheckedToDefaults()
         {
             foreach (var i in AllItems) i.IsChecked = i.DefaultOn && !i.IsBlockedByAdmin;

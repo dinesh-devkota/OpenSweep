@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">Limpieza avanzada de cachés</string>
+    <string name="shizuku_description">Si autorizas el uso de Shizuku, Android podrá limpiar las cachés de las apps del teléfono. Esto no da acceso a todos los archivos privados ni a todas las carpetas del sistema.</string>
+    <string name="shizuku_not_installed">Instala e inicia Shizuku para activar la limpieza avanzada de cachés.</string>
+    <string name="shizuku_not_running">Inicia Shizuku y vuelve a esta pantalla. Es posible que debas iniciarlo de nuevo después de reiniciar el teléfono.</string>
+    <string name="shizuku_needs_permission">Shizuku está en ejecución. Permite que OpenSweep lo use.</string>
+    <string name="shizuku_ready">El acceso a Shizuku está listo.</string>
+    <string name="shizuku_working">Esperando a que Android limpie las cachés…</string>
+    <string name="shizuku_connect">Autorizar el uso de Shizuku</string>
+    <string name="shizuku_setup">Configurar Shizuku</string>
+    <string name="shizuku_clean">Limpiar cachés de todas las apps</string>
+    <string name="shizuku_confirm_title">¿Limpiar las cachés de todas las apps?</string>
+    <string name="shizuku_confirm_body">Android decidirá qué cachés eliminar del almacenamiento interno, incluidas las cachés privadas que gestiona. La solicitud afecta a todas las apps y no permite excluir ninguna. Es posible que las apps tengan que volver a descargar el contenido en caché. Las cuentas guardadas y los datos de las apps quedan fuera de esta operación.</string>
+    <string name="shizuku_completed">Android ha terminado de procesar la solicitud. No indica si se han eliminado todas las cachés.</string>
+    <string name="shizuku_space_change">El espacio disponible aumentó en %1$s durante la operación. Otras actividades del teléfono también pueden afectar a esta cifra.</string>
+    <string name="shizuku_space_unchanged">No se ha detectado un aumento del espacio disponible. Puede que Android haya conservado las cachés o que otra actividad haya ocupado espacio.</string>
+    <string name="shizuku_error_denied">No se ha permitido el acceso a Shizuku. Puedes seguir analizando y eliminando archivos compartidos.</string>
+    <string name="shizuku_error_permission_settings">Permite el acceso a OpenSweep en «Aplicaciones autorizadas» de Shizuku y vuelve a esta pantalla.</string>
+    <string name="shizuku_error_old_version">Actualiza Shizuku a la versión 13 o posterior, inícialo y vuelve a esta pantalla.</string>
+    <string name="shizuku_error_unavailable">Shizuku no pudo iniciar la limpieza. Comprueba que se esté ejecutando y que OpenSweep tenga autorización.</string>
+    <string name="shizuku_error_failed">Android no confirmó que la limpieza hubiera terminado. Es posible que ya se hayan eliminado algunas cachés.</string>
+    <string name="shizuku_error_timeout">Se agotó el tiempo de espera. Android podría completar la solicitud, pero se desconoce el resultado.</string>
+    <string name="shizuku_error_disconnected">Se interrumpió la conexión con Shizuku. Android podría completar la solicitud, pero se desconoce el resultado.</string>
+    <string name="shizuku_error_access_timeout">No se recibió respuesta a la solicitud de acceso a Shizuku. Revisa «Aplicaciones autorizadas» y vuelve a intentarlo.</string>
+</resources>

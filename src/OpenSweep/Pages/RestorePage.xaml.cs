@@ -27,7 +27,7 @@ namespace OpenSweep.Pages
         public RestorePage()
         {
             InitializeComponent();
-            DescriptionBox.Text = "OpenSweep restore point";
+            DescriptionBox.Text = Loc.T("OpenSweepRestorePoint");
             AdminNote.Visibility = Elevation.IsAdmin ? Visibility.Collapsed : Visibility.Visible;
             CreateButton.IsEnabled = Elevation.IsAdmin;
         }
@@ -42,24 +42,25 @@ namespace OpenSweep.Pages
         {
             if (!Elevation.IsAdmin)
             {
-                PointsText.Text = "Restart OpenSweep as administrator to see and create restore points. “Open System Restore…” works either way.";
+                PointsText.Text = Loc.T("RestartOpenSweepAsAdministratorToSeeAnd");
                 return;
             }
             if (_loading) return;
             _loading = true;
-            PointsText.Text = "Loading restore points…";
+            PointsText.Text = Loc.T("LoadingRestorePoints");
             try
             {
                 var list = await Task.Run(() => SystemRestore.List());
                 PointsGrid.ItemsSource = list;
                 PointsText.Text = list.Count == 0
-                    ? "There are no restore points yet. If System Protection is off, turn it on in System Protection settings."
-                    : Fmt.Count(list.Count, "restore point") + ". To roll back to one, use “Open System Restore…”.";
+                    ? Loc.T("ThereAreNoRestorePointsYetIf")
+                    : Loc.F("ToRollBackToOneUseOpen",
+                        Fmt.Count(list.Count, "restore point"));
             }
             catch (Exception ex)
             {
                 Log.Write("Restore point list failed: " + ex.Message);
-                PointsText.Text = "Couldn't read the restore points: " + ex.Message;
+                PointsText.Text = Loc.F("CouldnTReadTheRestorePoints", ex.Message);
             }
             finally { _loading = false; }
         }
@@ -69,13 +70,13 @@ namespace OpenSweep.Pages
             if (_creating) return;
             if (!Elevation.IsAdmin) { Elevate_Click(sender, e); return; }
             var desc = DescriptionBox.Text.Trim();
-            if (desc.Length == 0) desc = "OpenSweep restore point";
+            if (desc.Length == 0) desc = Loc.T("OpenSweepRestorePoint");
 
             using var history = MaintenanceHistory.Begin("Create system restore point");
             _creating = true;
             CreateButton.IsEnabled = false;
             CreateProgress.Visibility = Visibility.Visible;
-            PointsText.Text = "Creating a restore point – this can take a minute…";
+            PointsText.Text = Loc.T("CreatingARestorePointThisCanTake");
             string error;
             try
             {
@@ -117,14 +118,14 @@ namespace OpenSweep.Pages
                 .ToList();
             BackupsGrid.ItemsSource = rows;
             BackupsText.Text = rows.Count == 0
-                ? "None yet – OpenSweep saves one automatically before every registry fix and removed entry."
-                : Fmt.Count(rows.Count, "backup") + " · saved automatically before registry changes";
+                ? Loc.T("NoneYetOpenSweepSavesOneAutomaticallyBefore")
+                : Loc.F("SavedAutomaticallyBeforeRegistryChanges", Fmt.Count(rows.Count, "backup"));
         }
 
         BackupRow SelectedBackup()
         {
             if (BackupsGrid.SelectedItem is BackupRow b) return b;
-            Ui.Info("Select a backup in the list first.");
+            Ui.Info(Loc.T("SelectABackupInTheListFirst"));
             return null;
         }
 
@@ -136,7 +137,7 @@ namespace OpenSweep.Pages
             var path = b.Path;
             if (!Ui.ConfirmWarn($"Put back the registry entries saved in “{name}”?\n\n" +
                                 "Every key and value in the backup is written back. Windows may ask for administrator permission.",
-                                "Restore registry backup")) return;
+                                Loc.T("RestoreRegistryBackup"))) return;
             using var history = MaintenanceHistory.Begin("Registry backup import");
             try
             {
@@ -168,7 +169,7 @@ namespace OpenSweep.Pages
             var b = SelectedBackup();
             if (b == null) return;
             try { Process.Start("notepad.exe", $"\"{b.Path}\""); }
-            catch (Exception ex) { Ui.Error("Could not open the backup:\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.F("CouldNotOpenTheBackup", ex.Message)); }
         }
 
         void OpenBackups_Click(object sender, RoutedEventArgs e) => ShellOps.ShowInExplorer(AppPaths.BackupDir);

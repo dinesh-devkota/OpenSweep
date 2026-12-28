@@ -23,7 +23,7 @@ namespace OpenSweep.Core
         public string KeyPath { get; set; }
         /// <summary>MSI product code when the program was installed by Windows Installer.</summary>
         public string ProductCode { get; set; }
-        public string Scope => Hive == "HKCU" ? "Current user" : KeyPath.IndexOf("WOW6432Node", StringComparison.OrdinalIgnoreCase) >= 0 ? "All users (32-bit)" : "All users";
+        public string Scope => Hive == "HKCU" ? Loc.T("CurrentUser") : KeyPath.IndexOf("WOW6432Node", StringComparison.OrdinalIgnoreCase) >= 0 ? Loc.T("AllUsers32Bit") : Loc.T("AllUsers");
     }
 
     public static class InstalledPrograms

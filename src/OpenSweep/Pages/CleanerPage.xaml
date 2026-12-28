@@ -10,12 +10,12 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <TextBlock Style="{StaticResource H1}" Text="Custom clean"/>
+            <TextBlock Style="{StaticResource H1}" Text="{StaticResource Strings.CustomClean}"/>
             <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,20"
-                       Text="Choose what to clean and preview the space you can reclaim. Run Cleaner permanently deletes the selected junk."/>
+                       Text="{StaticResource Strings.ChooseWhatToCleanAndPreviewThe}"/>
             <Border x:Name="AdminNote" Style="{StaticResource WarnBanner}" Margin="0,0,0,12" Visibility="Collapsed">
                 <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Warn}"
-                           Text="Greyed-out system items need administrator rights. Use “Restart as administrator” at the top to include them."/>
+                           Text="{StaticResource Strings.GreyedOutSystemItemsNeedAdministratorRights}"/>
             </Border>
         </StackPanel>
 
@@ -28,11 +28,11 @@
 
             <Border Style="{StaticResource Card}" Padding="16,18,10,12">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Eyebrow}" Text="What to clean" Margin="4,0,0,16"/>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Eyebrow}" Text="{StaticResource Strings.WhatToClean}" Margin="4,0,0,16"/>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,12,0,0">
-                        <Button Style="{StaticResource LinkButton}" Content="Select all" Click="All_Click"/>
-                        <Button Style="{StaticResource LinkButton}" Content="Select none" Click="None_Click" Margin="10,0,0,0"/>
-                        <Button Style="{StaticResource LinkButton}" Content="Defaults" Click="Defaults_Click" Margin="10,0,0,0"/>
+                        <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SelectAll}" Click="All_Click"/>
+                        <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.SelectNone}" Click="None_Click" Margin="10,0,0,0"/>
+                        <Button Style="{StaticResource LinkButton}" Content="{StaticResource Strings.Defaults}" Click="Defaults_Click" Margin="10,0,0,0"/>
                     </StackPanel>
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="2,0,6,0">
                         <ItemsControl x:Name="GroupList">
@@ -68,20 +68,20 @@
             <Border Grid.Column="2" Style="{StaticResource Card}">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,18">
-                        <TextBlock x:Name="SummaryTitle" Style="{StaticResource H2}" FontSize="19" TextWrapping="Wrap" Text="Ready to analyze"/>
+                        <TextBlock x:Name="SummaryTitle" Style="{StaticResource H2}" FontSize="19" TextWrapping="Wrap" Text="{StaticResource Strings.ReadyToAnalyze}"/>
                         <TextBlock x:Name="SummaryText" Style="{StaticResource Sub}" Margin="0,4,0,0"
-                                   Text="Analyze your selection to review files and reclaimable space."/>
+                                   Text="{StaticResource Strings.AnalyzeYourSelectionToReviewFilesAnd}"/>
                         <ProgressBar x:Name="Progress" Margin="0,12,0,0" Maximum="100" Visibility="Collapsed"/>
                         <TextBlock x:Name="CurrentText" Style="{StaticResource Sub}" Margin="0,6,0,0" FontSize="12.5"/>
                     </StackPanel>
                     <Grid ClipToBounds="True">
                     <DataGrid x:Name="ResultsGrid" MinColumnWidth="70">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Section" Binding="{Binding Group}" Width="150"/>
-                            <DataGridTextColumn Header="Item" Binding="{Binding Name}" Width="*"/>
-                            <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" SortMemberPath="Bytes" Width="90"/>
-                            <DataGridTextColumn Header="Files" Binding="{Binding Files}" Width="70"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="160"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Section}" Binding="{Binding Group}" Width="150"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Item}" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Size}" Binding="{Binding SizeText}" SortMemberPath="Bytes" Width="90"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Files}" Binding="{Binding Files}" Width="70"/>
+                            <DataGridTextColumn Header="{StaticResource Strings.Status}" Binding="{Binding Status}" Width="160"/>
                         </DataGrid.Columns>
                     </DataGrid>
                     <StackPanel IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20,44,20,16" MaxWidth="320">
@@ -98,8 +98,8 @@
                         <Border Width="36" Height="36" CornerRadius="{StaticResource SurfaceRadius}" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center" Margin="0,0,0,14">
                             <TextBlock Text="&#xEA99;" Style="{StaticResource Glyph}" FontSize="18" Foreground="{DynamicResource AccentDark}" HorizontalAlignment="Center"/>
                         </Border>
-                        <TextBlock Text="Analysis results" Style="{StaticResource H2}" TextAlignment="Center" TextWrapping="Wrap"/>
-                        <TextBlock Text="Your analysis results will appear here. Nothing is removed during analysis." Style="{StaticResource Sub}" TextAlignment="Center" Margin="0,6,0,0"/>
+                        <TextBlock Text="{StaticResource Strings.AnalysisResults}" Style="{StaticResource H2}" TextAlignment="Center" TextWrapping="Wrap"/>
+                        <TextBlock Text="{StaticResource Strings.YourAnalysisResultsWillAppearHereNothing}" Style="{StaticResource Sub}" TextAlignment="Center" Margin="0,6,0,0"/>
                     </StackPanel>
                     </Grid>
                 </DockPanel>
@@ -110,12 +110,12 @@
             <Grid>
                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                 <CheckBox x:Name="OldTempBox" VerticalAlignment="Center" Click="OldTemp_Click" Margin="0,0,0,12">
-                    <TextBlock Text="Only delete temporary files older than 24 hours" TextWrapping="Wrap"/>
+                    <TextBlock Text="{StaticResource Strings.OnlyDeleteTemporaryFilesOlderThan24}" TextWrapping="Wrap"/>
                 </CheckBox>
                 <WrapPanel Grid.Row="1" HorizontalAlignment="Right">
-                    <Button x:Name="CancelButton" Content="Cancel" Click="Cancel_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
-                    <Button x:Name="AnalyzeButton" Content="Analyze" Padding="24,10" Click="Analyze_Click" Margin="0,0,10,0"/>
-                    <Button x:Name="RunButton" Style="{StaticResource BigButton}" Content="Run Cleaner" Click="Run_Click" Margin="0"/>
+                    <Button x:Name="CancelButton" Content="{StaticResource Strings.Cancel}" Click="Cancel_Click" Margin="0,0,10,0" Visibility="Collapsed"/>
+                    <Button x:Name="AnalyzeButton" Content="{StaticResource Strings.Analyze}" Padding="24,10" Click="Analyze_Click" Margin="0,0,10,0"/>
+                    <Button x:Name="RunButton" Style="{StaticResource BigButton}" Content="{StaticResource Strings.RunCleaner}" Click="Run_Click" Margin="0"/>
                 </WrapPanel>
             </Grid>
         </Border>

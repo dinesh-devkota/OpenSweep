@@ -23,7 +23,7 @@ namespace OpenSweep.Core
             MaintenanceOperation history = null, string source = "Manual")
         {
             if (!RunGate.Wait(0, ct))
-                throw new InvalidOperationException("Another cleanup or analysis is already running. Wait for it to finish or cancel it first.");
+                throw new InvalidOperationException(Loc.T("AnotherCleanupOrAnalysisIsAlreadyRunning"));
             try
             {
                 // Do not pass ct to Task.Run: the delegate must execute to release the gate,

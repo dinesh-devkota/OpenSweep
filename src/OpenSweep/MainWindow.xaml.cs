@@ -25,6 +25,8 @@ namespace OpenSweep
         {
             _lifetimeToken = _lifetime.Token;
             Instance = this;
+            // The release startup check constructs this window without running App.OnStartup.
+            App.ApplyLanguage(AppSettings.Current.Language);
             InitializeComponent();
             // Keep the initial window inside the working area on smaller displays.
             MinWidth = Math.Min(MinWidth, SystemParameters.WorkArea.Width);
@@ -35,13 +37,8 @@ namespace OpenSweep
             foreach (var rb in NavPanel.Children.OfType<RadioButton>().Concat(new[] { NavOptions }))
                 _nav[(string)rb.CommandParameter] = rb;
 
-            var v = typeof(MainWindow).Assembly.GetName().Version;
-            VersionText.Text = $"Version {v.Major}.{v.Minor}.{v.Build}  ·  MIT License";
-            if (Elevation.IsAdmin)
-            {
-                AdminBadge.Visibility = Visibility.Visible;
-                Title += " (Administrator)";
-            }
+            RefreshLabels();
+            if (Elevation.IsAdmin) AdminBadge.Visibility = Visibility.Visible;
             else ElevateButton.Visibility = Visibility.Visible;
 
             Loaded += OnLoaded;
@@ -53,6 +50,27 @@ namespace OpenSweep
             var start = i >= 0 && i + 1 < args.Length && _nav.ContainsKey(args[i + 1].ToLowerInvariant())
                 ? args[i + 1].ToLowerInvariant() : "health";
             Navigate(start);
+        }
+
+        void RefreshLabels()
+        {
+            FlowDirection = Loc.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            Language = System.Windows.Markup.XmlLanguage.GetLanguage(Loc.Current);
+            var v = typeof(MainWindow).Assembly.GetName().Version;
+            VersionText.Text = Loc.F("VersionMITLicense", v.Major, v.Minor, v.Build);
+            Title = "OpenSweep" + (Elevation.IsAdmin ? Loc.T("Administrator2") : "");
+        }
+
+        // Only the active settings page and window use live resources. Rebuild other
+        // pages on demand so grids, filters and cached results never mix languages.
+        public void ChangeLanguage(string preference)
+        {
+            App.ApplyLanguage(preference);
+            AppState.Instance.RefreshLanguage();
+            foreach (var key in _pages.Keys.Where(k => k != "options").ToList()) _pages.Remove(key);
+            RefreshLabels();
+            SummaryText.Text = SystemInfo.Summary;
+            SummaryText.ToolTip = SystemInfo.Summary;
         }
 
         async void OnLoaded(object sender, RoutedEventArgs e)

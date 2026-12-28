@@ -1,0 +1,7 @@
+<resources>
+    <string name="scan_notification_channel">저장공간 확인</string>
+    <string name="scan_notification_title">확인할 파일이 있습니다</string>
+    <plurals name="scan_notification_files">
+        <item quantity="other">임시 파일 또는 메타데이터 파일 %d개를 찾았습니다. 탭하여 다시 검사하고 결과를 확인하세요.</item>
+    </plurals>
+</resources>

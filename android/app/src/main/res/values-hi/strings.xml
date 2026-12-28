@@ -1,0 +1,165 @@
+<resources>
+    <string name="app_name">OpenSweep</string>
+    <string name="storage">स्टोरेज</string>
+    <string name="apps">ऐप्लिकेशन</string>
+    <string name="device">डिवाइस</string>
+    <string name="storage_title">फ़ोन साफ़ करें</string>
+    <string name="storage_free">इंटरनल स्टोरेज में %2$s में से %1$s उपलब्ध</string>
+    <string name="storage_unavailable">स्टोरेज की जानकारी उपलब्ध नहीं है।</string>
+    <string name="storage_scope">शेयर किए गए इंटरनल स्टोरेज और उपलब्ध एसडी कार्ड स्कैन करें। Android ऐप्लिकेशन का निजी डेटा और सिस्टम फ़ाइलें सुरक्षित रखता है।</string>
+    <string name="junk">अस्थायी फ़ाइलें</string>
+    <string name="junk_description">शेयर किए गए स्टोरेज में .tmp, Thumbs.db और .DS_Store फ़ाइलें देखें।</string>
+    <string name="clear_shared_cache">ऐप्लिकेशन का साझा कैश मिटाएँ</string>
+    <string name="shared_cache_description">Android से साझा स्टोरेज में ऐप्लिकेशन का बाहरी कैश मिटाने के लिए कहें। Android पुष्टि माँगेगा। निजी कैश के लिए ऐप्लिकेशन टैब खोलें।</string>
+    <string name="shared_cache_cleared">ऐप्लिकेशन का साझा कैश मिटा दिया गया।</string>
+    <string name="shared_cache_failed">Android साझा कैश नहीं मिटा सका। फिर कोशिश करें या ऐप्लिकेशन टैब में हर ऐप का कैश अलग से देखें।</string>
+    <string name="manage_app_caches">ऐप्लिकेशन का कैश मैनेज करें</string>
+    <string name="manual_cache_description">Android के इस वर्शन में हर ऐप की कैश सेटिंग खोलने के लिए ऐप्लिकेशन टैब पर जाएँ।</string>
+    <string name="cache_access_body">बाहरी कैश मिटाने का विकल्प देने से पहले Android को फ़ाइलों का ऐक्सेस चाहिए। अगली स्क्रीन पर अनुमति दें, फिर Android के संवाद में सफ़ाई की पुष्टि करें।</string>
+    <string name="large">बड़ी फ़ाइलें</string>
+    <string name="large_description">कम से कम 100 MiB की फ़ाइलें ढूँढें और चुनें कि क्या हटाना है।</string>
+    <string name="duplicates">डुप्लीकेट फ़ाइलें</string>
+    <string name="duplicates_description">साझा स्टोरेज में एक जैसी फ़ोटो, वीडियो और दूसरी फ़ाइलें ढूँढें। हर समूह में एक कॉपी रखें और बाकी चुनें।</string>
+    <string name="access_title">साझा स्टोरेज का पूरा ऐक्सेस दें</string>
+    <string name="access_body">अगली Android स्क्रीन पर OpenSweep को सभी साझा फ़ाइलें मैनेज करने दें। इनमें फ़ोटो, वीडियो, डाउनलोड, दस्तावेज़, ऐप्लिकेशन का साझा मीडिया और उपलब्ध एसडी कार्ड शामिल हैं। Android ऐप्लिकेशन का निजी डेटा और सिस्टम फ़ाइलें सुरक्षित रखता है। आपकी पुष्टि के बिना कुछ नहीं मिटेगा।</string>
+    <string name="allow_access">जारी रखें</string>
+    <string name="access_denied">फ़ाइलों का ऐक्सेस नहीं मिला। अनुमति देने के लिए कार्रवाई दोहराएँ।</string>
+    <string name="settings_unavailable">Android की यह सेटिंग उपलब्ध नहीं है।</string>
+    <string name="scan_again">फिर स्कैन करें</string>
+    <string name="scanning">स्टोरेज स्कैन हो रहा है…</string>
+    <string name="scanning_body">साझा स्टोरेज और उपलब्ध एसडी कार्ड जाँचे जा रहे हैं। आप स्कैन रद्द कर सकते हैं।</string>
+    <string name="hashing_body">फ़ाइलों की सामग्री की तुलना हो रही है। बड़े संग्रह में कुछ मिनट लग सकते हैं।</string>
+    <string name="cancel_scan">स्कैन रद्द करें</string>
+    <string name="scan_canceled">स्कैन रद्द हुआ</string>
+    <string name="scan_canceled_body">तैयार होने पर फिर स्कैन करें।</string>
+    <string name="select_all">सभी चुनें</string>
+    <string name="clear_selection">चयन हटाएँ</string>
+    <string name="delete_selected">चुनी गई फ़ाइलें मिटाएँ</string>
+    <string name="review_body">%1$s मिले। वे फ़ाइलें चुनें जिन्हें मिटाना है।</string>
+    <string name="duplicate_review">सुरक्षित कॉपियों समेत डुप्लीकेट समूहों का कुल आकार %1$s है। कितनी जगह खाली हो सकती है, यह देखने के लिए अतिरिक्त कॉपियाँ चुनें।</string>
+    <string name="no_matches">कोई नतीजा नहीं</string>
+    <string name="no_matches_body">Android ने जिन जगहों को पढ़ने की अनुमति दी है, वहाँ मेल खाती फ़ाइलें नहीं मिलीं।</string>
+    <plurals name="skipped_folders">
+        <item quantity="one">%1$d जगह पूरी तरह स्कैन नहीं हो सकी।</item>
+        <item quantity="other">%1$d जगहें पूरी तरह स्कैन नहीं हो सकीं।</item>
+    </plurals>
+    <plurals name="skipped_files">
+        <item quantity="one">%1$d फ़ाइल की पूरी जाँच नहीं हो सकी।</item>
+        <item quantity="other">%1$d फ़ाइलों की पूरी जाँच नहीं हो सकी।</item>
+    </plurals>
+    <string name="size_unknown">आकार अज्ञात</string>
+    <string name="keeper">यह कॉपी रखी जाएगी</string>
+    <string name="duplicate_group">समूह %1$d</string>
+    <string name="confirm_title">चुनी गई फ़ाइलें मिटाएँ?</string>
+    <string name="confirm_body">साझा स्टोरेज से %1$s हमेशा के लिए मिटाएँ? यह कार्रवाई वापस नहीं ली जा सकती।</string>
+    <string name="deleting">फ़ाइलें मिटाई जा रही हैं…</string>
+    <plurals name="deleting_body">
+        <item quantity="one">%2$d में से %1$d फ़ाइल संसाधित हुई।</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें संसाधित हुईं।</item>
+    </plurals>
+    <string name="done">सफ़ाई पूरी हुई</string>
+    <string name="partial">सफ़ाई के नतीजे</string>
+    <plurals name="removed">
+        <item quantity="one">चुनी गई %2$d में से %1$d फ़ाइल मिटाई गई।</item>
+        <item quantity="other">चुनी गई %2$d में से %1$d फ़ाइलें मिटाई गईं।</item>
+    </plurals>
+    <string name="space_reclaimed">%1$s हटाया गया।</string>
+    <string name="delete_skipped">कुछ फ़ाइलें बदल गईं या मिटाई नहीं जा सकीं। स्टोरेज देखने के लिए फिर स्कैन करें।</string>
+    <string name="unavailable">स्टोरेज उपलब्ध नहीं है</string>
+    <string name="unavailable_body">साझा स्टोरेज पढ़ा नहीं जा सका। फ़ाइलों का ऐक्सेस जाँचकर फिर कोशिश करें।</string>
+    <plurals name="matches">
+        <item quantity="one">%1$d फ़ाइल मिली</item>
+        <item quantity="other">%1$d फ़ाइलें मिलीं</item>
+    </plurals>
+    <plurals name="delete_files">
+        <item quantity="one">%1$d फ़ाइल मिटाएँ</item>
+        <item quantity="other">%1$d फ़ाइलें मिटाएँ</item>
+    </plurals>
+    <plurals name="select_summary">
+        <item quantity="one">%1$d फ़ाइल चुनी गई · %2$s</item>
+        <item quantity="other">%1$d फ़ाइलें चुनी गईं · %2$s</item>
+    </plurals>
+    <string name="apps_title">इंस्टॉल किए गए ऐप्लिकेशन</string>
+    <string name="apps_loading">इंस्टॉल किए गए ऐप्लिकेशन लोड हो रहे हैं…</string>
+    <string name="apps_body">अपडेट देखने या अनइंस्टॉल करने के लिए ऐप पर टैप करें। कैश मिटाने के लिए ऐप की जानकारी और कैश चुनें, फिर Android सेटिंग में स्टोरेज और कैश → कैश मिटाएँ चुनें।</string>
+    <string name="apps_empty">इस सूची के लिए कोई ऐप नहीं मिला।</string>
+    <string name="apps_error">इंस्टॉल किए गए ऐप लोड नहीं हो सके। फिर कोशिश करने के लिए यह टैब दोबारा खोलें।</string>
+    <string name="search_apps">ऐप्लिकेशन खोजें</string>
+    <string name="show_system">सिस्टम ऐप भी दिखाएँ</string>
+    <string name="usage_details">इस्तेमाल की जानकारी चालू करें</string>
+    <string name="usage_title">इस्तेमाल और स्टोरेज की जानकारी</string>
+    <string name="usage_body">Android में इस्तेमाल का ऐक्सेस देने पर सूची में ऐप का आकार और हाल के इस्तेमाल की जानकारी दिखेगी। इसे सेटिंग में इस ऐप के लिए चालू करें।</string>
+    <string name="app_info">ऐप की जानकारी और कैश</string>
+    <string name="uninstall">अनइंस्टॉल करें</string>
+    <string name="app_update">अपडेट जाँचें</string>
+    <string name="app_apk">APK %1$s</string>
+    <string name="app_storage">ऐप %1$s · डेटा %2$s · कैश %3$s</string>
+    <string name="app_recent">पिछला इस्तेमाल: %1$s</string>
+    <string name="app_not_observed">पिछले इस्तेमाल की जानकारी नहीं है</string>
+    <string name="system_app">सिस्टम ऐप</string>
+    <string name="device_title">डिवाइस की देखभाल</string>
+    <string name="device_body">स्टोरेज, बैटरी, सुरक्षा और अपडेट मैनेज करने के लिए Android सेटिंग खोलें।</string>
+    <string name="storage_settings">स्टोरेज सेटिंग</string>
+    <string name="battery_settings">बैटरी सेटिंग</string>
+    <string name="security_settings">सुरक्षा सेटिंग</string>
+    <string name="update_settings">सिस्टम अपडेट</string>
+    <string name="appearance">दिखावट</string>
+    <string-array name="appearances">
+        <item>सिस्टम के अनुसार</item>
+        <item>हल्का</item>
+        <item>गहरा</item>
+    </string-array>
+    <string name="daily_scan">अस्थायी फ़ाइलों का रोज़ाना स्कैन</string>
+    <string name="daily_body">चार्ज होते समय Android स्कैन करता है और नतीजे देखने की सूचना भेजता है। फ़ाइलें मिटाने के लिए ऐप में पुष्टि करनी होगी।</string>
+    <string name="daily_failed">रोज़ाना स्कैन का समय तय नहीं हो सका।</string>
+    <string name="notification_denied">रोज़ाना स्कैन के अलर्ट के लिए Android सेटिंग में सूचनाओं की अनुमति दें।</string>
+    <string name="access_missing">स्टोरेज का ऐक्सेस चाहिए</string>
+    <string name="access_enabled">साझा स्टोरेज का पूरा ऐक्सेस चालू है</string>
+    <string name="access_missing_body">सिर्फ़ एक फ़ोल्डर की जगह पूरा फ़ोन स्कैन करने के लिए Android में सभी फ़ाइलों का ऐक्सेस दें।</string>
+    <string name="access_missing_legacy">फ़ोन और उपलब्ध एसडी कार्ड की साझा फ़ाइलें स्कैन करने के लिए स्टोरेज का ऐक्सेस दें।</string>
+    <string name="access_enabled_body">फ़ोटो, वीडियो, डाउनलोड, दस्तावेज़ और ऐप का साझा मीडिया स्कैन किया जा सकता है। Android निजी ऐप डेटा सुरक्षित रखता है।</string>
+    <string name="grant_all_files">सभी फ़ाइलों का ऐक्सेस दें</string>
+    <string name="grant_storage">स्टोरेज का ऐक्सेस दें</string>
+    <string name="review_access">स्टोरेज का ऐक्सेस जाँचें</string>
+    <string name="later">अभी नहीं</string>
+    <string name="select_extras">अतिरिक्त कॉपियाँ चुनें</string>
+    <string name="keep_this_copy">इसके बजाय यह कॉपी रखें</string>
+    <string name="keeper_changed">रखी जाने वाली कॉपी बदल गई। अपना चयन जाँचें।</string>
+    <string name="keeper_failed">यह समूह अब उपलब्ध नहीं है। फिर स्कैन करें।</string>
+    <plurals name="duplicate_summary">
+        <item quantity="one">%1$d अतिरिक्त कॉपी · %2$s हटाया जा सकता है। हर समूह में एक कॉपी सुरक्षित है।</item>
+        <item quantity="other">%1$d अतिरिक्त कॉपियाँ · %2$s हटाया जा सकता है। हर समूह में एक कॉपी सुरक्षित है।</item>
+    </plurals>
+    <plurals name="duplicate_groups">
+        <item quantity="one">डुप्लीकेट का %1$d समूह</item>
+        <item quantity="other">डुप्लीकेट के %1$d समूह</item>
+    </plurals>
+    <string name="duplicate_group_details">समूह %1$d · %2$d कॉपियाँ · %3$s हटाया जा सकता है</string>
+    <string name="duplicate_confirm">चुनी गई %1$d अतिरिक्त कॉपियाँ (%2$s) हमेशा के लिए मिटाएँ? हर समूह में एक जाँची हुई कॉपी रहेगी। यह कार्रवाई वापस नहीं ली जा सकती।</string>
+    <string name="scan_details">स्कैन की जानकारी</string>
+    <string name="scan_details_body">%2$d फ़ोल्डर में %1$d फ़ाइलें जाँची गईं।\n\nस्कैन किया गया स्टोरेज:\n%3$s\n\nअनुपलब्ध स्टोरेज वॉल्यूम: %4$d।\nछोड़ी गई या सुरक्षित जगहें: %5$d।\n%6$d फ़ोल्डर और %7$d फ़ाइलों की पूरी जाँच नहीं हो सकी।\n\nनिजी ऐप डेटा और सिस्टम फ़ाइलें साझा स्टोरेज के ऐक्सेस में शामिल नहीं हैं।</string>
+    <string name="no_storage_scanned">पढ़ने योग्य स्टोरेज दर्ज नहीं है</string>
+    <string name="scan_discovering">%1$d फ़ाइलें जाँची गईं · %2$d फ़ोल्डर\n%3$s</string>
+    <string name="scan_comparing">सामग्री की तुलना जारी है · %1$s पढ़ा गया\n%2$d फ़ाइलें मिलीं · %3$s</string>
+    <string name="scan_partial">कुछ जगहें पढ़ी नहीं जा सकीं। दायरा देखने के लिए स्कैन की जानकारी खोलें।</string>
+    <string name="app_version">OpenSweep %1$s</string>
+    <string name="deep_cache_title">ऐप कैश की गहरी सफ़ाई</string>
+    <string name="deep_cache_body">Shizuku का वैकल्पिक ऐक्सेस देकर आप Android से ऐप कैश घटाने को कह सकते हैं। Android तय करता है कि कौन सा कैश हटाया जाए।</string>
+    <string name="deep_setup">Shizuku सेट अप करें</string>
+    <string name="deep_connect">Shizuku को अनुमति दें</string>
+    <string name="deep_setup_guide">Shizuku सेटअप गाइड</string>
+    <string name="deep_not_installed">Shizuku इंस्टॉल नहीं है।</string>
+    <string name="deep_not_running">पहले Shizuku शुरू करें, फिर यहाँ लौटें।</string>
+    <string name="deep_needs_permission">Shizuku चल रहा है। आपकी अनुमति चाहिए।</string>
+    <string name="deep_ready">Shizuku जुड़ा है और अनुमति मिली है</string>
+    <string name="deep_busy">Android से ऐप कैश घटाने का अनुरोध किया जा रहा है…</string>
+    <string name="deep_cache_action">Shizuku से ऐप कैश घटाएँ</string>
+    <string name="deep_confirm_title">सभी ऐप का कैश घटाएँ?</string>
+    <string name="deep_confirm_body">Android से पूरे डिवाइस पर हटाए जा सकने वाले ऐप कैश को साफ़ करने के लिए कहें? किसी एक ऐप को अलग नहीं रखा जा सकता। ऐप अस्थायी सामग्री फिर डाउनलोड कर सकते हैं।</string>
+    <string name="deep_confirm_action">ऐप कैश घटाएँ</string>
+    <string name="deep_finished">अनुरोध पूरा हुआ। पहले %1$s और बाद में %2$s जगह उपलब्ध थी। डिवाइस की अन्य गतिविधियाँ भी इस बदलाव को प्रभावित कर सकती हैं।</string>
+    <string name="deep_timeout">अनुरोध का समय खत्म हुआ। Android अब भी काम कर सकता है। फिर कोशिश करने से पहले खाली जगह जाँचें।</string>
+    <string name="deep_failed">अनुरोध पूरा नहीं हुआ। Shizuku और इसकी अनुमति जाँचकर फिर कोशिश करें।</string>
+    <string name="deep_wait">मौजूदा सफ़ाई पूरी होने तक प्रतीक्षा करें।</string>
+    <string name="deep_open_manager">Shizuku खोलें</string>
+</resources>

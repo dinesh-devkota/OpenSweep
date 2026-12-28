@@ -99,6 +99,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void attachBaseContext(Context base) {
+        base = AppLanguage.current(base).applyTo(base);
         String preference = base.getSharedPreferences("appearance", MODE_PRIVATE).getString("mode", "system");
         if (!preference.equals("system")) {
             Configuration configuration = new Configuration(base.getResources().getConfiguration());
@@ -617,7 +618,8 @@ public final class MainActivity extends Activity {
         if (session.working()) return;
         showDialog(new AlertDialog.Builder(this).setTitle(file.name)
                 .setMessage(getString(R.string.file_details_body, file.absolutePath, size(file.size),
-                        DateFormat.getDateTimeInstance().format(new Date(file.modifiedMillis))))
+                        DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.DEFAULT, displayLocale())
+                                .format(new Date(file.modifiedMillis))))
                 .setPositiveButton(R.string.open_file, (d, w) -> previews.open(this, file))
                 .setNeutralButton(R.string.protect_folder, (d, w) -> {
                     String folder = new File(file.absolutePath).getParent();
@@ -906,6 +908,9 @@ public final class MainActivity extends Activity {
         findViewById(R.id.security_settings).setOnClickListener(v -> showSettingsResult(AndroidTools.securitySettings(this)));
         findViewById(R.id.update_settings).setOnClickListener(v -> showSettingsResult(AndroidTools.systemUpdateSettings(this)));
         findViewById(R.id.appearance).setOnClickListener(v -> chooseAppearance());
+        Button language = findViewById(R.id.language);
+        language.setText(getString(R.string.language_setting, getString(AppLanguage.current(this).label)));
+        language.setOnClickListener(v -> chooseLanguage());
         try {
             String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
             ((TextView) findViewById(R.id.app_version)).setText(getString(R.string.app_version, version));
@@ -935,6 +940,24 @@ public final class MainActivity extends Activity {
                     d.dismiss();
                     recreate();
                 }));
+    }
+
+    private void chooseLanguage() {
+        AppLanguage[] languages = AppLanguage.values();
+        AppLanguage current = AppLanguage.current(this);
+        String[] labels = new String[languages.length];
+        for (int i = 0; i < languages.length; i++) labels[i] = getString(languages[i].label);
+        showDialog(new AlertDialog.Builder(this).setTitle(R.string.language)
+                .setSingleChoiceItems(labels, current.ordinal(), (d, which) -> {
+                    d.dismiss();
+                    if (languages[which] == current) return;
+                    languages[which].save(this);
+                    recreate();
+                }).setNegativeButton(android.R.string.cancel, null));
+    }
+
+    private Locale displayLocale() {
+        return getResources().getConfiguration().getLocales().get(0);
     }
 
     private void showSettingsResult(boolean opened) {
@@ -1026,7 +1049,8 @@ public final class MainActivity extends Activity {
                     toast(R.string.keeper_changed);
                 } else toast(R.string.keeper_failed);
             });
-            String details = size(file.size) + " · " + DateFormat.getDateInstance().format(new Date(file.modifiedMillis));
+            String details = size(file.size) + " · " + DateFormat.getDateInstance(DateFormat.DEFAULT, displayLocale())
+                    .format(new Date(file.modifiedMillis));
             if (file.duplicateGroup != null) details += " · " + getString(R.string.duplicate_group, session.groups.get(file.duplicateGroup));
             if (file.keeper) details += " · " + getString(R.string.keeper);
             check.setText(detailLabel(file.name, details + "\n" + file.path));
@@ -1058,7 +1082,8 @@ public final class MainActivity extends Activity {
             InstalledApps.Entry app = getItem(position);
             String details = app.packageName + "\n" + getString(R.string.app_apk, size(app.apkBytes));
             if (app.dataBytes >= 0) details += "\n" + getString(R.string.app_storage, size(app.appBytes), size(app.dataBytes), size(app.cacheBytes));
-            if (app.lastUsedMs > 0) details += "\n" + getString(R.string.app_recent, DateFormat.getDateInstance().format(new Date(app.lastUsedMs)));
+            if (app.lastUsedMs > 0) details += "\n" + getString(R.string.app_recent,
+                    DateFormat.getDateInstance(DateFormat.DEFAULT, displayLocale()).format(new Date(app.lastUsedMs)));
             else if (usageAvailable) details += "\n" + getString(R.string.app_not_observed);
             if (app.system) details += "\n" + getString(R.string.system_app);
             ((TextView) row).setText(detailLabel(app.label, details));

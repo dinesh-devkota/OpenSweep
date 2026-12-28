@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">Pembersihan cache menyeluruh</string>
+    <string name="shizuku_description">Akses opsional Shizuku memungkinkan Android mengurangi cache aplikasi di seluruh ponsel. Akses ini tidak membuka semua file pribadi atau folder sistem.</string>
+    <string name="shizuku_not_installed">Instal dan jalankan Shizuku untuk mengaktifkan pembersihan cache menyeluruh.</string>
+    <string name="shizuku_not_running">Jalankan Shizuku lalu kembali ke sini. Anda mungkin perlu menjalankannya lagi setelah ponsel dimulai ulang.</string>
+    <string name="shizuku_needs_permission">Shizuku berjalan. Izinkan OpenSweep menggunakannya.</string>
+    <string name="shizuku_ready">Akses Shizuku siap.</string>
+    <string name="shizuku_working">Menunggu Android mengurangi cache aplikasi…</string>
+    <string name="shizuku_connect">Izinkan akses Shizuku</string>
+    <string name="shizuku_setup">Siapkan Shizuku</string>
+    <string name="shizuku_clean">Kurangi cache semua aplikasi</string>
+    <string name="shizuku_confirm_title">Kurangi cache di semua aplikasi?</string>
+    <string name="shizuku_confirm_body">Android memilih cache aplikasi yang akan dihapus dari penyimpanan internal, termasuk cache pribadi yang dikelolanya. Permintaan ini berlaku untuk semua aplikasi tanpa pengecualian per aplikasi. Aplikasi mungkin perlu mengunduh ulang konten cache. Akun tersimpan dan data aplikasi bukan sasaran operasi ini.</string>
+    <string name="shizuku_completed">Android selesai memproses permintaan, tetapi tidak melaporkan apakah setiap cache telah dihapus.</string>
+    <string name="shizuku_space_change">Ruang tersedia bertambah %1$s selama permintaan. Aktivitas ponsel lainnya juga dapat memengaruhi nilai ini.</string>
+    <string name="shizuku_space_unchanged">Tidak terdeteksi penambahan ruang. Android mungkin mempertahankan cache atau aktivitas ponsel lainnya menggunakan ruang.</string>
+    <string name="shizuku_error_denied">Akses Shizuku ditolak. Anda tetap bisa memindai dan menghapus file bersama.</string>
+    <string name="shizuku_error_permission_settings">Izinkan OpenSweep di layar Aplikasi yang diizinkan di Shizuku, lalu kembali ke sini.</string>
+    <string name="shizuku_error_old_version">Update Shizuku ke versi 13 atau lebih baru, jalankan, lalu kembali ke sini.</string>
+    <string name="shizuku_error_unavailable">Shizuku tidak dapat memulai permintaan. Pastikan Shizuku berjalan dan OpenSweep diizinkan.</string>
+    <string name="shizuku_error_failed">Android tidak mengonfirmasi penyelesaian permintaan. Beberapa cache mungkin sudah dikurangi.</string>
+    <string name="shizuku_error_timeout">Waktu permintaan habis. Android mungkin masih menyelesaikan pekerjaan yang diminta. Hasil belum diketahui.</string>
+    <string name="shizuku_error_disconnected">Koneksi Shizuku terputus. Android mungkin masih menyelesaikan pekerjaan yang diminta. Hasil belum diketahui.</string>
+    <string name="shizuku_error_access_timeout">Belum ada keputusan akses Shizuku. Periksa layar Aplikasi yang diizinkan, lalu coba lagi.</string>
+</resources>

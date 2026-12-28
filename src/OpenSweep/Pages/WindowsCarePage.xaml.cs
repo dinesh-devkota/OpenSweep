@@ -33,15 +33,14 @@ namespace OpenSweep.Pages
             _refreshing = true;
             RefreshButton.IsEnabled = CopyButton.IsEnabled = SaveButton.IsEnabled = false;
             RefreshProgress.Visibility = Visibility.Visible;
-            SnapshotStatus.Text = "Reading system details…";
+            SnapshotStatus.Text = Loc.T("ReadingSystemDetails");
             ReportStatus.Text = "";
             try
             {
                 await SystemInfo.EnsureLoadedAsync();
                 _snapshot = await Task.Run(() => WindowsCareDiagnostics.Capture());
                 SnapshotValues.DataContext = _snapshot;
-                SnapshotStatus.Text = "Read at " + _snapshot.CapturedAt.LocalDateTime.ToString("g") +
-                    ". Unavailable values could not be read. Refresh to try again.";
+                SnapshotStatus.Text = Loc.F("ReadAtUnavailableValuesCouldNotBe", _snapshot.CapturedAt.LocalDateTime.ToString("g"));
             }
             catch (Exception ex)
             {
@@ -49,8 +48,8 @@ namespace OpenSweep.Pages
                 Log.Write("Windows care snapshot failed: " + ex.GetType().Name);
                 SnapshotValues.DataContext = _snapshot ?? new WindowsCareSnapshot(DateTimeOffset.Now, null, null, null, null, null);
                 SnapshotStatus.Text = _snapshot == null
-                    ? "System details could not be read. Try Refresh again."
-                    : "Refresh could not finish. The previous snapshot is still shown.";
+                    ? Loc.T("SystemDetailsCouldNotBeReadTry")
+                    : Loc.T("RefreshCouldNotFinishThePreviousSnapshot");
             }
             finally
             {
@@ -67,12 +66,12 @@ namespace OpenSweep.Pages
             try
             {
                 Clipboard.SetText(_snapshot.ToReport());
-                ReportStatus.Text = "Report copied. It includes only the system details shown above.";
+                ReportStatus.Text = Loc.T("ReportCopiedItIncludesOnlyTheSystem");
             }
             catch (Exception ex)
             {
                 Log.Write("Copying Windows care report failed: " + ex.GetType().Name);
-                Ui.Warn("The report could not be copied. Another app may be using the clipboard; try again.");
+                Ui.Warn(Loc.T("TheReportCouldNotBeCopiedAnother"));
             }
         }
 
@@ -81,8 +80,8 @@ namespace OpenSweep.Pages
             if (_refreshing || _snapshot == null) return;
             var dialog = new SaveFileDialog
             {
-                Title = "Save Windows care report",
-                Filter = "Text report (*.txt)|*.txt",
+                Title = Loc.T("SaveWindowsCareReport"),
+                Filter = Loc.T("TextReportTxtTxt"),
                 DefaultExt = ".txt",
                 AddExtension = true,
                 OverwritePrompt = true,
@@ -92,12 +91,12 @@ namespace OpenSweep.Pages
             try
             {
                 File.WriteAllText(dialog.FileName, _snapshot.ToReport(), new UTF8Encoding(false));
-                ReportStatus.Text = "Report saved to the location you selected.";
+                ReportStatus.Text = Loc.T("ReportSavedToTheLocationYouSelected");
             }
             catch (Exception ex)
             {
                 Log.Write("Saving Windows care report failed: " + ex.GetType().Name);
-                Ui.Error("The report could not be saved. Check that the location is writable, then try again.");
+                Ui.Error(Loc.T("TheReportCouldNotBeSavedCheck"));
             }
         }
 

@@ -28,7 +28,7 @@ namespace OpenSweep.Pages
                     "Yes – close them now (save your work first) and clean\n" +
                     "No – skip their items this time\n" +
                     "Cancel – don't clean",
-                    MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, "Programs are running");
+                    MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, Loc.T("ProgramsAreRunning"));
                 if (answer == MessageBoxResult.Cancel)
                 {
                     foreach (var item in items) history?.AddItem(CleanupHistory.NotRun(item, true, "Cancelled before cleanup while reviewing running apps."));

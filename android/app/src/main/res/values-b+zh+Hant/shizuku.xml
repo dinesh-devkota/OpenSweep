@@ -1,0 +1,25 @@
+<resources>
+    <string name="shizuku_title">深度清理快取</string>
+    <string name="shizuku_description">你可以選擇授權使用 Shizuku，讓 Android 清除手機上各應用程式的快取。這項授權不會開放所有私有檔案和系統資料夾的存取權。</string>
+    <string name="shizuku_not_installed">安裝並啟動 Shizuku 即可使用深度快取清理功能。</string>
+    <string name="shizuku_not_running">請啟動 Shizuku 後返回這個畫面。手機重新開機後，可能需要重新啟動 Shizuku。</string>
+    <string name="shizuku_needs_permission">Shizuku 正在執行。請允許 OpenSweep 使用 Shizuku。</string>
+    <string name="shizuku_ready">已取得 Shizuku 存取權。</string>
+    <string name="shizuku_working">正在等候 Android 清除應用程式快取…</string>
+    <string name="shizuku_connect">授權使用 Shizuku</string>
+    <string name="shizuku_setup">設定 Shizuku</string>
+    <string name="shizuku_clean">清除所有應用程式的快取</string>
+    <string name="shizuku_confirm_title">要清除所有應用程式的快取嗎？</string>
+    <string name="shizuku_confirm_body">Android 會決定清除內部儲存空間中的哪些應用程式快取，範圍包含系統管理的私有快取。這項要求適用於所有應用程式，無法排除個別應用程式。應用程式可能需要重新下載快取內容。清理範圍不含已儲存的帳戶和應用程式資料。</string>
+    <string name="shizuku_completed">Android 已處理完快取清理要求。系統不會回報是否清除了所有快取。</string>
+    <string name="shizuku_space_change">處理要求期間，可用空間增加了 %1$s。手機上的其他活動也會影響這個數值。</string>
+    <string name="shizuku_space_unchanged">未偵測到可用空間增加。Android 可能保留了快取，也可能是手機上的其他活動占用了空間。</string>
+    <string name="shizuku_error_denied">未取得 Shizuku 存取權。你仍可掃描和刪除共用檔案。</string>
+    <string name="shizuku_error_permission_settings">請在 Shizuku 的「已授權應用程式」畫面允許 OpenSweep 存取，再返回這裡。</string>
+    <string name="shizuku_error_old_version">請將 Shizuku 更新至 13 以上版本，啟動後返回這個畫面。</string>
+    <string name="shizuku_error_unavailable">Shizuku 無法提出快取清理要求。請確認 Shizuku 正在執行且已授權 OpenSweep。</string>
+    <string name="shizuku_error_failed">Android 未確認快取清理已完成。部分快取可能已清除。</string>
+    <string name="shizuku_error_timeout">快取清理要求已逾時。Android 可能仍會完成已送出的要求，結果不明。</string>
+    <string name="shizuku_error_disconnected">與 Shizuku 的連線已中斷。Android 可能仍會完成已送出的要求，結果不明。</string>
+    <string name="shizuku_error_access_timeout">未收到 Shizuku 的授權結果。請檢查 Shizuku 的「已授權應用程式」畫面後再試一次。</string>
+</resources>

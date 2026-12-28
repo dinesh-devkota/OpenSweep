@@ -7,6 +7,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.job.JobParameters;
 import android.app.job.JobService;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -65,17 +66,18 @@ public final class ScanJobService extends JobService {
     private void notifyReview(int found) {
         NotificationManager manager = getSystemService(NotificationManager.class);
         if (manager == null || !DailyScanScheduler.canNotify(this)) return;
+        Context localized = AppLanguage.current(this).applyTo(this);
         manager.createNotificationChannel(new NotificationChannel(DailyScanScheduler.CHANNEL_ID,
-                getString(R.string.scan_notification_channel), NotificationManager.IMPORTANCE_DEFAULT));
+                localized.getString(R.string.scan_notification_channel), NotificationManager.IMPORTANCE_DEFAULT));
         Intent open = new Intent(this, MainActivity.class)
                 .putExtra("scan_mode", "JUNK")
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent review = PendingIntent.getActivity(this, NOTIFICATION_ID, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        Notification notification = new Notification.Builder(this, DailyScanScheduler.CHANNEL_ID)
+        Notification notification = new Notification.Builder(localized, DailyScanScheduler.CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_menu_search)
-                .setContentTitle(getString(R.string.scan_notification_title))
-                .setContentText(getResources().getQuantityString(
+                .setContentTitle(localized.getString(R.string.scan_notification_title))
+                .setContentText(localized.getResources().getQuantityString(
                         R.plurals.scan_notification_files, found, found))
                 .setContentIntent(review)
                 .setAutoCancel(true)

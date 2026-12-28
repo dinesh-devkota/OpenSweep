@@ -1,0 +1,5 @@
+<resources>
+    <string name="language">語言</string>
+    <string name="language_setting">語言 · %1$s</string>
+    <string name="language_system">跟隨系統</string>
+</resources>

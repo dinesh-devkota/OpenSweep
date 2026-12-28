@@ -5,9 +5,9 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="30,28">
             <StackPanel Margin="0,0,0,24">
-                <TextBlock Style="{StaticResource H1}" Text="Maintenance overview"/>
+                <TextBlock Style="{StaticResource H1}" Text="{StaticResource Strings.MaintenanceOverview}"/>
                 <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0"
-                           Text="Review cleaning, updates, startup apps, and disk space."/>
+                           Text="{StaticResource Strings.ReviewCleaningUpdatesStartupAppsAndDisk}"/>
             </StackPanel>
 
             <Border Background="{DynamicResource HeroBg}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="{StaticResource SurfaceRadius}" Padding="22">
@@ -26,7 +26,7 @@
                             <TextBlock x:Name="StateGlyph" Style="{StaticResource Glyph}" FontSize="22" HorizontalAlignment="Center"/>
                         </Border>
                         <StackPanel Grid.Column="1">
-                            <TextBlock Text="Read-only scan" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource HeroSub}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{StaticResource Strings.ReadOnlyScan}" FontSize="12" FontWeight="Normal" Foreground="{DynamicResource HeroSub}" Margin="0,0,0,8"/>
                             <TextBlock x:Name="StateTitle" FontFamily="{StaticResource HeadingFont}" FontSize="26" FontWeight="Normal" Foreground="{DynamicResource HeroText}" TextWrapping="Wrap"/>
                             <TextBlock x:Name="StateText" Foreground="{DynamicResource HeroSub}" FontSize="14" LineHeight="21" TextWrapping="Wrap" Margin="0,10,0,0"/>
                         </StackPanel>
@@ -37,22 +37,22 @@
                                    TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
                     <WrapPanel Grid.Row="2" Margin="0,18,0,0">
-                        <Button x:Name="ScanButton" AutomationProperties.Name="Scan PC" FocusVisualStyle="{StaticResource OnDarkFocus}" Style="{StaticResource BigButton}" Click="Scan_Click" Margin="0,0,10,4">
+                        <Button x:Name="ScanButton" AutomationProperties.Name="{StaticResource Strings.ScanPC}" FocusVisualStyle="{StaticResource OnDarkFocus}" Style="{StaticResource BigButton}" Click="Scan_Click" Margin="0,0,10,4">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE721;" Style="{StaticResource Glyph}" FontSize="15" Margin="0,0,9,0"/>
-                                <TextBlock Text="Scan PC"/>
+                                <TextBlock Text="{StaticResource Strings.ScanPC}"/>
                             </StackPanel>
                         </Button>
-                        <Button x:Name="ReviewCleanupButton" FocusVisualStyle="{StaticResource OnDarkFocus}" Content="Review cleanup" Click="ReviewCleanup_Click" Margin="0,0,10,4"
+                        <Button x:Name="ReviewCleanupButton" FocusVisualStyle="{StaticResource OnDarkFocus}" Content="{StaticResource Strings.ReviewCleanup}" Click="ReviewCleanup_Click" Margin="0,0,10,4"
                                 Background="{DynamicResource HeroBadge}" BorderBrush="{DynamicResource HeroBadge}" Foreground="{DynamicResource HeroText}" Padding="20,11"/>
-                        <Button x:Name="CancelButton" FocusVisualStyle="{StaticResource OnDarkFocus}" Content="Cancel local scan" ToolTip="Stops cleanup and startup scanning. Update checks may continue on their own pages." Click="Cancel_Click" Visibility="Collapsed" Margin="0,0,0,4"
+                        <Button x:Name="CancelButton" FocusVisualStyle="{StaticResource OnDarkFocus}" Content="{StaticResource Strings.CancelLocalScan}" ToolTip="{StaticResource Strings.StopsCleanupAndStartupScanningUpdateChecks}" Click="Cancel_Click" Visibility="Collapsed" Margin="0,0,0,4"
                                 Background="{DynamicResource HeroBadge}" BorderBrush="{DynamicResource HeroBadge}" Foreground="{DynamicResource HeroText}" Padding="20,11"/>
                     </WrapPanel>
                 </Grid>
             </Border>
 
             <DockPanel Margin="0,28,0,16">
-                <TextBlock Style="{StaticResource H2}" Text="Checks" FontSize="18"/>
+                <TextBlock Style="{StaticResource H2}" Text="{StaticResource Strings.Checks}" FontSize="18"/>
             </DockPanel>
             <ItemsControl x:Name="CardsList" Margin="0,0,-14,0" Focusable="False">
                 <ItemsControl.ItemsPanel>
@@ -96,7 +96,7 @@
                         <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="&#xE73E;" Style="{StaticResource Glyph}" Foreground="{DynamicResource AccentDark}" Margin="0,0,12,0"/>
-                    <TextBlock Grid.Column="1" Text="Cleanup is optional. Review the selected categories and their consequences before deleting files."
+                    <TextBlock Grid.Column="1" Text="{StaticResource Strings.CleanupIsOptionalReviewTheSelectedCategories}"
                                Style="{StaticResource Sub}" FontSize="12"/>
                 </Grid>
             </Border>

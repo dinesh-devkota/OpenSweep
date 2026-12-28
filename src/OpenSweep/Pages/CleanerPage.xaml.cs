@@ -42,8 +42,8 @@ namespace OpenSweep.Pages
         async void Run_Click(object sender, RoutedEventArgs e)
         {
             var count = AppState.Instance.CheckedItems.Count;
-            if (count == 0) { Ui.Info("Select at least one item to clean."); return; }
-            if (!Ui.ConfirmWarn($"Run Cleaner permanently deletes the junk found in {Fmt.Count(count, "selected item")}.\n\nContinue?", "Run Cleaner"))
+            if (count == 0) { Ui.Info(Loc.T("SelectAtLeastOneItemToClean")); return; }
+            if (!Ui.ConfirmWarn(Loc.F("RunCleanerPermanentlyDeletesTheJunkFound", Fmt.Count(count, "selected item")), Loc.T("RunCleaner")))
                 return;
             await RunAsync(true);
         }
@@ -52,7 +52,7 @@ namespace OpenSweep.Pages
         {
             if (_cts != null) return;
             var items = AppState.Instance.CheckedItems;
-            if (items.Count == 0) { Ui.Info("Select at least one item first."); return; }
+            if (items.Count == 0) { Ui.Info(Loc.T("SelectAtLeastOneItemFirst")); return; }
             AppState.Instance.SaveChecked();
             _cts = new CancellationTokenSource();
             var ct = _cts.Token;
@@ -82,7 +82,7 @@ namespace OpenSweep.Pages
                     }
                     ct.ThrowIfCancellationRequested();
                     _results.Clear();
-                    SummaryTitle.Text = clean ? "Cleaning…" : "Analyzing…";
+                    SummaryTitle.Text = clean ? Loc.T("Cleaning") : Loc.T("Analyzing");
                     SummaryText.Text = "";
                     int done = 0;
                     long runningBytes = 0;
@@ -90,13 +90,13 @@ namespace OpenSweep.Pages
                     {
                         if (!p.Done)
                         {
-                            CurrentText.Text = (clean ? "Cleaning: " : "Analyzing: ") + p.Item.Group + " – " + p.Item.Name;
+                            CurrentText.Text = (clean ? Loc.T("Cleaning2") : Loc.T("Analyzing2")) + p.Item.Group + " – " + p.Item.Name;
                             return;
                         }
                         done++;
                         runningBytes += p.Item.Bytes;
                         Progress.Value = done * 100.0 / items.Count;
-                        SummaryText.Text = $"{done} of {items.Count} items · {Fmt.Bytes(runningBytes)} so far";
+                        SummaryText.Text = Loc.F("OfItemsSoFar", done, items.Count, Fmt.Bytes(runningBytes));
                         _results.Add(p.Item);
                     });
                     // RunAsync may reject another active scan synchronously. Do not count its results as ours.
@@ -123,7 +123,7 @@ namespace OpenSweep.Pages
                         history.Complete(MaintenanceOutcome.Failed, "Cleanup could not start.");
                     }
                     Log.Write("Cleaner failed: " + ex);
-                    Ui.Error("The cleaner stopped because of an error:\n" + ex.Message);
+                    Ui.Error(Loc.T("TheCleanerStoppedBecauseOfAnError") + ex.Message);
                 }
                 finally
                 {
@@ -148,7 +148,7 @@ namespace OpenSweep.Pages
             }
             else
             {
-                SummaryTitle.Text = (failed ? "Analysis stopped – " : cancelled ? "Analysis cancelled – " : "") + Fmt.Bytes(bytes) + " of file data found";
+                SummaryTitle.Text = (failed ? Loc.T("AnalysisStopped") : cancelled ? Loc.T("AnalysisCancelled") : "") + Fmt.Bytes(bytes) + " of file data found";
                 SummaryText.Text = $"{Fmt.Count(files, "file")} in {Fmt.Count(finished.Count, "item")} · analysis took {took}. " +
                                    "Click Run Cleaner to remove them.";
             }
@@ -158,7 +158,7 @@ namespace OpenSweep.Pages
         {
             _cts?.Cancel();
             CancelButton.IsEnabled = false;
-            CurrentText.Text = "Stopping…";
+            CurrentText.Text = Loc.T("Stopping");
         }
 
         void All_Click(object sender, RoutedEventArgs e)

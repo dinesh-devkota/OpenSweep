@@ -1,0 +1,9 @@
+<resources>
+    <string name="scan_notification_channel">Revisão de armazenamento</string>
+    <string name="scan_notification_title">Arquivos prontos para revisão</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">%d arquivo temporário ou de metadados encontrado. Toque para revisar uma nova verificação.</item>
+        <item quantity="many">Arquivos temporários ou de metadados encontrados · %d. Toque para revisar uma nova verificação.</item>
+        <item quantity="other">%d arquivos temporários ou de metadados encontrados. Toque para revisar uma nova verificação.</item>
+    </plurals>
+</resources>

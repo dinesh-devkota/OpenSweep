@@ -29,7 +29,7 @@ namespace OpenSweep.Core
 
         static string CreateCore(string description)
         {
-            if (!Elevation.IsAdmin) return "Administrator rights are required to create a restore point.";
+            if (!Elevation.IsAdmin) return Loc.T("AdministratorRightsAreRequiredToCreateA");
             RegistryKey key = null;
             object oldFreq = null;
             RegistryValueKind oldKind = RegistryValueKind.DWord;
@@ -62,12 +62,12 @@ namespace OpenSweep.Core
                         long rv = Convert.ToInt64(result?["ReturnValue"] ?? 1L);
                         if (rv == 0) { Log.Write("Restore point created: " + description); return null; }
                         return rv == 1058 || rv == 0x80070422
-                            ? "System Protection is turned off. Turn it on for your system drive in System Protection settings."
-                            : $"Could not create a restore point (error 0x{rv:X}). Make sure System Protection is turned on.";
+                            ? Loc.T("SystemProtectionIsTurnedOffTurnIt")
+                            : Loc.F("CouldNotCreateARestorePointError", rv);
                     }
                 }
             }
-            catch (Exception ex) { return "Could not create a restore point: " + ex.Message; }
+            catch (Exception ex) { return Loc.F("CouldNotCreateARestorePoint", ex.Message); }
             finally
             {
                 try
@@ -108,15 +108,15 @@ namespace OpenSweep.Core
         {
             switch (t)
             {
-                case 0: return "App install";
-                case 1: return "App uninstall";
-                case 6: return "Restore";
-                case 7: return "System checkpoint";
-                case 10: return "Driver install";
-                case 12: return "Settings change";
-                case 13: return "Cancelled operation";
-                case 18: return "Windows Update";
-                default: return "System";
+                case 0: return Loc.T("AppInstall");
+                case 1: return Loc.T("AppUninstall");
+                case 6: return Loc.T("Restore");
+                case 7: return Loc.T("SystemCheckpoint");
+                case 10: return Loc.T("DriverInstall");
+                case 12: return Loc.T("SettingsChange");
+                case 13: return Loc.T("CancelledOperation");
+                case 18: return Loc.T("WindowsUpdate");
+                default: return Loc.T("System");
             }
         }
 

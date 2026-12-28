@@ -1,0 +1,7 @@
+<resources>
+    <string name="scan_notification_channel">ストレージの確認</string>
+    <string name="scan_notification_title">確認できるファイルがあります</string>
+    <plurals name="scan_notification_files">
+        <item quantity="other">一時ファイルまたはメタデータ ファイルが %d 個見つかりました。タップすると再スキャンして結果を表示します。</item>
+    </plurals>
+</resources>

@@ -61,7 +61,7 @@ namespace OpenSweep.Core
             ct.ThrowIfCancellationRequested();
             // A partial or failed search must not become a misleading "Windows is up to date" result.
             if ((int)result.ResultCode != 2)
-                throw new InvalidOperationException("Windows Update did not complete the search successfully. Please try again.");
+                throw new InvalidOperationException(Loc.T("WindowsUpdateDidNotCompleteTheSearch"));
             var list = new List<WinUpdate>();
             foreach (dynamic u in result.Updates)
             {
@@ -79,7 +79,7 @@ namespace OpenSweep.Core
                     Revision = (int)u.Identity.RevisionNumber,
                     Title = (string)u.Title,
                     Kb = string.Join(", ", kbs),
-                    Category = driver ? "Driver" : category ?? "Update",
+                    Category = driver ? Loc.T("Driver") : category ?? Loc.T("Update"),
                     Size = Convert.ToInt64(u.MaxDownloadSize),
                     IsDriver = driver,
                     IsOptional = optional,
@@ -143,12 +143,12 @@ namespace OpenSweep.Core
         {
             switch ((uint)hr)
             {
-                case 0x80240044: return "administrator rights are required";
-                case 0x8024402C: case 0x80072EE7: case 0x80072EFD: return "cannot reach the update server (check network/proxy)";
-                case 0x80240016: return "another installation is in progress";
-                case 0x8024001E: return "the Windows Update service is shutting down";
-                case 0x80070422: return "the Windows Update service is disabled";
-                default: return $"error 0x{hr:X8}";
+                case 0x80240044: return Loc.T("AdministratorRightsAreRequired");
+                case 0x8024402C: case 0x80072EE7: case 0x80072EFD: return Loc.T("CannotReachTheUpdateServerCheckNetwork");
+                case 0x80240016: return Loc.T("AnotherInstallationIsInProgress");
+                case 0x8024001E: return Loc.T("TheWindowsUpdateServiceIsShuttingDown");
+                case 0x80070422: return Loc.T("TheWindowsUpdateServiceIsDisabled");
+                default: return Loc.F("Error0x", hr);
             }
         }
 

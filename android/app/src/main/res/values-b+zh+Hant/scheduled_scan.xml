@@ -1,0 +1,7 @@
+<resources>
+    <string name="scan_notification_channel">儲存空間檢查</string>
+    <string name="scan_notification_title">有檔案待查看</string>
+    <plurals name="scan_notification_files">
+        <item quantity="other">找到 %d 個暫存檔或中繼資料檔案。輕觸即可重新掃描並查看結果。</item>
+    </plurals>
+</resources>

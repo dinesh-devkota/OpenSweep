@@ -26,6 +26,11 @@ android {
         }
     }
 
+    // Every language in the offline picker must be available in bundle installs too.
+    bundle {
+        language { enableSplit = false }
+    }
+
     buildFeatures {
         aidl true
     }

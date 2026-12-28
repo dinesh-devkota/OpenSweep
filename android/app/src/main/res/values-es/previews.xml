@@ -1,0 +1,7 @@
+<resources>
+    <string name="preview_open">Vista previa</string>
+    <string name="preview_unavailable">El archivo ha cambiado o la vista previa no está disponible. Repite el análisis para actualizar los resultados.</string>
+    <string name="preview_no_app">No hay ninguna app disponible para previsualizar este archivo.</string>
+    <string name="preview_unsupported">Puedes previsualizar fotos, vídeos, audio, PDF y archivos de texto.</string>
+    <string name="preview_open_with">Abrir vista previa con</string>
+</resources>

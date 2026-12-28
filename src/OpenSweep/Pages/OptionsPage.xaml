@@ -5,8 +5,8 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="28,24,28,28">
             <StackPanel Margin="0,0,0,24">
-                <TextBlock Style="{StaticResource H1}" Text="Settings"/>
-                <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0" Text="Preferences are saved automatically. Use Apply to update a cleaning schedule."/>
+                <TextBlock Style="{StaticResource H1}" Text="{DynamicResource Strings.Settings}"/>
+                <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0" Text="{DynamicResource Strings.PreferencesAreSavedAutomaticallyUseApplyTo}"/>
             </StackPanel>
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,20">
@@ -16,10 +16,26 @@
                             <TextBlock Text="&#xE790;" Style="{StaticResource Glyph}" FontSize="19" Foreground="{DynamicResource AccentDark}" HorizontalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="Appearance" Style="{StaticResource H2}"/>
-                            <TextBlock Style="{StaticResource Sub}" Text="Choose light, dark, or follow Windows." Margin="0,4,0,0"/>
+                            <TextBlock Text="{DynamicResource Strings.Appearance}" Style="{StaticResource H2}"/>
+                            <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource Strings.ChooseLightDarkOrFollowWindows}" Margin="0,4,0,0"/>
                         </StackPanel>
                     </DockPanel>
+                    <Border Background="{DynamicResource SurfaceAlt}" CornerRadius="{StaticResource SurfaceRadius}" Padding="16" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Text="{DynamicResource Strings.Language}"/>
+                                <TextBlock Text="{DynamicResource Strings.ChangeTheDisplayLanguagePreviousScanResults}"
+                                           Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                            <ComboBox x:Name="LanguageBox" Grid.Column="1" Width="224" VerticalAlignment="Center"
+                                      MaxDropDownHeight="360" SelectionChanged="Language_Changed"
+                                      AutomationProperties.Name="{DynamicResource Strings.Language}"/>
+                        </Grid>
+                    </Border>
                     <Border Background="{DynamicResource SurfaceAlt}" CornerRadius="{StaticResource SurfaceRadius}" Padding="16">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -27,14 +43,14 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock Text="App theme" FontWeight="Normal"/>
-                                <TextBlock Style="{StaticResource Sub}" Text="System follows your Windows appearance." Margin="0,4,0,0"/>
+                                <TextBlock Text="{DynamicResource Strings.AppTheme}" FontWeight="Normal" TextWrapping="Wrap"/>
+                                <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource Strings.SystemFollowsYourWindowsAppearance}" Margin="0,4,0,0"/>
                             </StackPanel>
-                            <ComboBox x:Name="ThemeBox" Grid.Column="1" Width="190" VerticalAlignment="Center"
-                                      SelectionChanged="Theme_Changed" AutomationProperties.Name="App theme">
-                                <ComboBoxItem Tag="System" Content="System default"/>
-                                <ComboBoxItem Tag="Light" Content="Light"/>
-                                <ComboBoxItem Tag="Dark" Content="Dark"/>
+                            <ComboBox x:Name="ThemeBox" Grid.Column="1" Width="224" VerticalAlignment="Center"
+                                      SelectionChanged="Theme_Changed" AutomationProperties.Name="{DynamicResource Strings.AppTheme}">
+                                <ComboBoxItem Tag="System" Content="{DynamicResource Strings.SystemDefault}"/>
+                                <ComboBoxItem Tag="Light" Content="{DynamicResource Strings.Light}"/>
+                                <ComboBoxItem Tag="Dark" Content="{DynamicResource Strings.Dark}"/>
                             </ComboBox>
                         </Grid>
                     </Border>
@@ -43,34 +59,34 @@
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,20">
                 <StackPanel>
-                    <TextBlock Text="Cleaning preferences" Style="{StaticResource H2}"/>
-                    <TextBlock Style="{StaticResource Sub}" Text="Choose how OpenSweep handles files and running apps." Margin="0,6,0,20"/>
-                    <CheckBox x:Name="OldTempBox" Click="Setting_Click" AutomationProperties.Name="Keep recent temporary files">
+                    <TextBlock Text="{DynamicResource Strings.CleaningPreferences}" Style="{StaticResource H2}"/>
+                    <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource Strings.ChooseHowOpenSweepHandlesFilesAndRunning}" Margin="0,6,0,20"/>
+                    <CheckBox x:Name="OldTempBox" Click="Setting_Click" AutomationProperties.Name="{DynamicResource Strings.KeepRecentTemporaryFiles}">
                         <StackPanel>
-                            <TextBlock Text="Keep recent temporary files" FontWeight="Normal" TextWrapping="Wrap"/>
-                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Only delete temporary files older than 24 hours, leaving files in active use alone."/>
+                            <TextBlock Text="{DynamicResource Strings.KeepRecentTemporaryFiles}" FontWeight="Normal" TextWrapping="Wrap"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{DynamicResource Strings.OnlyDeleteTemporaryFilesOlderThan242}"/>
                         </StackPanel>
                     </CheckBox>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,16"/>
-                    <CheckBox x:Name="CloseAppsBox" Click="Setting_Click" AutomationProperties.Name="Close apps automatically">
+                    <CheckBox x:Name="CloseAppsBox" Click="Setting_Click" AutomationProperties.Name="{DynamicResource Strings.CloseAppsAutomatically}">
                         <StackPanel>
-                            <TextBlock Text="Close apps automatically" FontWeight="Normal" TextWrapping="Wrap"/>
-                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Close running browsers and apps without asking when cleaning needs access. Otherwise, scheduled cleaning skips them."/>
+                            <TextBlock Text="{DynamicResource Strings.CloseAppsAutomatically}" FontWeight="Normal" TextWrapping="Wrap"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{DynamicResource Strings.CloseRunningBrowsersAndAppsWithoutAsking}"/>
                         </StackPanel>
                     </CheckBox>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,20"/>
-                    <TextBlock Text="Excluded folders" FontWeight="Normal"/>
-                    <TextBlock Style="{StaticResource Sub}" Text="Cleaning and duplicate scans never touch files inside these folders." Margin="0,6,0,12"/>
+                    <TextBlock Text="{DynamicResource Strings.ExcludedFolders}" FontWeight="Normal"/>
+                    <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource Strings.CleaningAndDuplicateScansNeverTouchFiles}" Margin="0,6,0,12"/>
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right" Margin="12,0,0,0">
-                            <Button Content="Add folder…" Click="AddExclusion_Click" Margin="0,0,0,8"/>
-                            <Button Content="Remove" Click="RemoveExclusion_Click" Margin="0"/>
+                            <Button Content="{DynamicResource Strings.AddFolder}" Click="AddExclusion_Click" Margin="0,0,0,8"/>
+                            <Button Content="{DynamicResource Strings.Remove}" Click="RemoveExclusion_Click" Margin="0"/>
                         </StackPanel>
                         <Grid>
                             <ListBox x:Name="ExclusionsList" Height="120" SelectionMode="Extended" BorderBrush="{DynamicResource ControlBorder}"
-                                     MouseDoubleClick="Exclusion_DoubleClick" ToolTip="Double-click a folder to open it" AutomationProperties.Name="Excluded folders"/>
+                                     MouseDoubleClick="Exclusion_DoubleClick" ToolTip="{DynamicResource Strings.DoubleClickAFolderToOpenIt}" AutomationProperties.Name="{DynamicResource Strings.ExcludedFolders}"/>
                             <TextBlock x:Name="ExclusionsEmpty" Style="{StaticResource Sub}" Margin="16,14" IsHitTestVisible="False"
-                                       Text="No excluded folders yet."/>
+                                       Text="{DynamicResource Strings.NoExcludedFoldersYet}"/>
                         </Grid>
                     </DockPanel>
                 </StackPanel>
@@ -78,32 +94,32 @@
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,20">
                 <StackPanel>
-                    <TextBlock Text="Registry and updates" Style="{StaticResource H2}" Margin="0,0,0,20"/>
-                    <CheckBox x:Name="RestorePointBox" Click="Setting_Click" AutomationProperties.Name="Create a restore point before registry fixes">
+                    <TextBlock Text="{DynamicResource Strings.RegistryAndUpdates}" Style="{StaticResource H2}" Margin="0,0,0,20"/>
+                    <CheckBox x:Name="RestorePointBox" Click="Setting_Click" AutomationProperties.Name="{DynamicResource Strings.CreateARestorePointBeforeRegistryFixes}">
                         <StackPanel>
-                            <TextBlock Text="Create a restore point before registry fixes" FontWeight="Normal" TextWrapping="Wrap"/>
-                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Requires administrator access. A registry backup is always saved before any fix."/>
+                            <TextBlock Text="{DynamicResource Strings.CreateARestorePointBeforeRegistryFixes}" FontWeight="Normal" TextWrapping="Wrap"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{DynamicResource Strings.RequiresAdministratorAccessARegistryBackupIs}"/>
                         </StackPanel>
                     </CheckBox>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,16"/>
-                    <CheckBox x:Name="SilentBox" Click="Setting_Click" AutomationProperties.Name="Install app updates silently">
+                    <CheckBox x:Name="SilentBox" Click="Setting_Click" AutomationProperties.Name="{DynamicResource Strings.InstallAppUpdatesSilently}">
                         <StackPanel>
-                            <TextBlock Text="Install app updates silently" FontWeight="Normal" TextWrapping="Wrap"/>
-                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Keep supported update installers in the background."/>
+                            <TextBlock Text="{DynamicResource Strings.InstallAppUpdatesSilently}" FontWeight="Normal" TextWrapping="Wrap"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{DynamicResource Strings.KeepSupportedUpdateInstallersInTheBackground}"/>
                         </StackPanel>
                     </CheckBox>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,16"/>
-                    <CheckBox x:Name="UnknownBox" Click="Setting_Click" AutomationProperties.Name="Include apps with unknown versions">
+                    <CheckBox x:Name="UnknownBox" Click="Setting_Click" AutomationProperties.Name="{DynamicResource Strings.IncludeAppsWithUnknownVersions}">
                         <StackPanel>
-                            <TextBlock Text="Include apps with unknown versions" FontWeight="Normal" TextWrapping="Wrap"/>
-                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Show available updates even when the installed version cannot be detected."/>
+                            <TextBlock Text="{DynamicResource Strings.IncludeAppsWithUnknownVersions}" FontWeight="Normal" TextWrapping="Wrap"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{DynamicResource Strings.ShowAvailableUpdatesEvenWhenTheInstalled}"/>
                         </StackPanel>
                     </CheckBox>
                     <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Margin="0,16"/>
-                    <CheckBox x:Name="OnlineBox" Click="Setting_Click" AutomationProperties.Name="Check Microsoft directly for Windows updates">
+                    <CheckBox x:Name="OnlineBox" Click="Setting_Click" AutomationProperties.Name="{DynamicResource Strings.CheckMicrosoftDirectlyForWindowsUpdates}">
                         <StackPanel>
-                            <TextBlock Text="Check Microsoft directly for Windows updates" FontWeight="Normal" TextWrapping="Wrap"/>
-                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="Search Microsoft's servers instead of a company update server."/>
+                            <TextBlock Text="{DynamicResource Strings.CheckMicrosoftDirectlyForWindowsUpdates}" FontWeight="Normal" TextWrapping="Wrap"/>
+                            <TextBlock Style="{StaticResource Sub}" Margin="0,4,0,0" Text="{DynamicResource Strings.SearchMicrosoftSServersInsteadOfA}"/>
                         </StackPanel>
                     </CheckBox>
                 </StackPanel>
@@ -111,28 +127,28 @@
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,20">
                 <StackPanel>
-                    <TextBlock Text="Scheduled cleaning" Style="{StaticResource H2}"/>
+                    <TextBlock Text="{DynamicResource Strings.ScheduledCleaning}" Style="{StaticResource H2}"/>
                     <TextBlock Style="{StaticResource Sub}" Margin="0,6,0,20"
-                               Text="Automatically clean the items selected in Custom Clean. Runs quietly through Windows Task Scheduler and saves results to the log."/>
+                               Text="{DynamicResource Strings.AutomaticallyCleanTheItemsSelectedInCustom}"/>
                     <WrapPanel>
                         <StackPanel Margin="0,0,16,12">
-                            <TextBlock Text="Frequency" FontWeight="Normal" Margin="0,0,0,8"/>
-                            <ComboBox x:Name="ScheduleBox" Width="210" VerticalContentAlignment="Center" AutomationProperties.Name="Cleaning frequency">
-                                <ComboBoxItem Tag="Off" Content="Off"/>
-                                <ComboBoxItem Tag="Daily" Content="Every day"/>
-                                <ComboBoxItem Tag="Weekly" Content="Every week (Sunday)"/>
+                            <TextBlock Text="{DynamicResource Strings.Frequency}" FontWeight="Normal" Margin="0,0,0,8"/>
+                            <ComboBox x:Name="ScheduleBox" Width="210" VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource Strings.CleaningFrequency}">
+                                <ComboBoxItem Tag="Off" Content="{DynamicResource Strings.Off}"/>
+                                <ComboBoxItem Tag="Daily" Content="{DynamicResource Strings.EveryDay}"/>
+                                <ComboBoxItem Tag="Weekly" Content="{DynamicResource Strings.EveryWeekSunday}"/>
                             </ComboBox>
                         </StackPanel>
                         <StackPanel Margin="0,0,16,12">
-                            <TextBlock Text="Time" FontWeight="Normal" Margin="0,0,0,8"/>
-                            <TextBox x:Name="TimeBox" Width="94" MaxLength="5" ToolTip="24-hour time, for example 13:30" AutomationProperties.Name="Cleaning time in 24-hour format"/>
+                            <TextBlock Text="{DynamicResource Strings.Time}" FontWeight="Normal" Margin="0,0,0,8"/>
+                            <TextBox x:Name="TimeBox" Width="94" MaxLength="5" ToolTip="{DynamicResource Strings.Text24HourTimeForExample1330}" AutomationProperties.Name="{DynamicResource Strings.CleaningTimeIn24HourFormat}"/>
                         </StackPanel>
-                        <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Content="Apply" Click="ApplySchedule_Click"
+                        <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Content="{DynamicResource Strings.Apply}" Click="ApplySchedule_Click"
                                 VerticalAlignment="Bottom" Margin="0,0,0,12"/>
                     </WrapPanel>
                     <TextBlock x:Name="ScheduleStatus" Style="{StaticResource Sub}" Margin="0,4,0,0"/>
                     <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0"
-                               Text="To include tasks that require administrator rights, set the schedule while running OpenSweep as administrator."/>
+                               Text="{DynamicResource Strings.ToIncludeTasksThatRequireAdministratorRights}"/>
                     <Border x:Name="ScheduleHint" Style="{StaticResource InfoBanner}" Margin="0,16,0,0">
                         <TextBlock x:Name="ScheduleHintText" TextWrapping="Wrap"/>
                     </Border>
@@ -141,35 +157,35 @@
 
             <Border Style="{StaticResource Card}" Margin="0,0,0,20">
                 <StackPanel>
-                    <TextBlock Text="Installation and data" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                    <TextBlock Text="{DynamicResource Strings.InstallationAndData}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
                     <TextBlock x:Name="InstallStatus" Style="{StaticResource Sub}"/>
                     <TextBlock x:Name="DataText" Style="{StaticResource Sub}" Margin="0,8,0,0"/>
-                    <CheckBox x:Name="DesktopBox" Content="Add a desktop shortcut" IsChecked="True" Margin="0,18,0,0"/>
+                    <CheckBox x:Name="DesktopBox" Content="{DynamicResource Strings.AddADesktopShortcut}" IsChecked="True" Margin="0,18,0,0"/>
                     <WrapPanel Margin="0,18,0,0">
-                        <Button x:Name="InstallButton" Style="{StaticResource PrimaryButton}" Content="Install" Click="Install_Click" Margin="0,0,10,8"/>
-                        <Button x:Name="UninstallButton" Content="Uninstall…" Click="Uninstall_Click" Margin="0,0,10,8"/>
-                        <Button Content="Open data folder" Click="DataFolder_Click" Margin="0,0,10,8"/>
-                        <Button Content="Open log folder" Click="LogFolder_Click" Margin="0,0,0,8"/>
+                        <Button x:Name="InstallButton" Style="{StaticResource PrimaryButton}" Content="{DynamicResource Strings.Install}" Click="Install_Click" Margin="0,0,10,8"/>
+                        <Button x:Name="UninstallButton" Content="{DynamicResource Strings.Uninstall}" Click="Uninstall_Click" Margin="0,0,10,8"/>
+                        <Button Content="{DynamicResource Strings.OpenDataFolder}" Click="DataFolder_Click" Margin="0,0,10,8"/>
+                        <Button Content="{DynamicResource Strings.OpenLogFolder}" Click="LogFolder_Click" Margin="0,0,0,8"/>
                     </WrapPanel>
                 </StackPanel>
             </Border>
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource Eyebrow}" Text="About OpenSweep" Margin="0,0,0,10"/>
+                    <TextBlock Style="{StaticResource Eyebrow}" Text="{DynamicResource Strings.AboutOpenSweep}" Margin="0,0,0,10"/>
                     <TextBlock x:Name="VersionText" Style="{StaticResource H2}" Margin="0,0,0,8"/>
-                    <TextBlock Style="{StaticResource Sub}" Text="Free, open-source Windows maintenance with cleanup previews, startup management, storage reports, and updates. Available under the MIT License."/>
+                    <TextBlock Style="{StaticResource Sub}" Text="{DynamicResource Strings.FreeOpenSourceWindowsMaintenanceWithCleanup}"/>
                     <TextBlock Style="{StaticResource Sub}" Margin="0,8,0,0"
-                               Text="An independent project, not affiliated with CCleaner, Piriform or Gen Digital."/>
+                               Text="{DynamicResource Strings.AnIndependentProjectNotAffiliatedWithCCleaner}"/>
                     <TextBlock x:Name="SystemText" Style="{StaticResource Sub}" Margin="0,12,0,0"/>
                     <WrapPanel Margin="0,20,0,0">
-                        <Button Content="View license" Click="License_Click" Margin="0,0,10,8"/>
-                        <Button Content="Website" Click="Website_Click" Margin="0,0,10,8"/>
+                        <Button Content="{DynamicResource Strings.ViewLicense}" Click="License_Click" Margin="0,0,10,8"/>
+                        <Button Content="{DynamicResource Strings.Website}" Click="Website_Click" Margin="0,0,10,8"/>
                         <Button Click="Donate_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,0,8"
-                                ToolTip="OpenSweep is free. If it helps you, a small donation keeps it going.">
+                                ToolTip="{DynamicResource Strings.OpenSweepIsFreeIfItHelpsYou}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xEB51;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource AccentForeground}"/>
-                                <TextBlock Text="Donate" Margin="8,0,0,0"/>
+                                <TextBlock Text="{DynamicResource Strings.Donate}" Margin="8,0,0,0"/>
                             </StackPanel>
                         </Button>
                     </WrapPanel>

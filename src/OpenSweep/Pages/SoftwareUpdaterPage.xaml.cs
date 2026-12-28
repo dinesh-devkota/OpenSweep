@@ -57,14 +57,14 @@ namespace OpenSweep.Pages
             }
             else if (!Winget.IsAvailable)
             {
-                StateTitle.Text = "Windows Package Manager is missing";
-                StateText.Text = "Install App Installer from the Microsoft Store to enable software updates.";
+                StateTitle.Text = Loc.T("WindowsPackageManagerIsMissing");
+                StateText.Text = Loc.T("InstallAppInstallerFromTheMicrosoftStore2");
             }
             else if (!AppState.Instance.AppUpdatesChecked)
             {
-                StateTitle.Text = _checkCancelled ? "Update check cancelled" : _checkError != null ? "Couldn't check for updates" : "Not checked yet";
-                StateText.Text = _checkCancelled ? "No results from the cancelled check can be installed. Check again when ready."
-                    : _checkError ?? "Click Check for Updates.";
+                StateTitle.Text = _checkCancelled ? Loc.T("UpdateCheckCancelled") : _checkError != null ? Loc.T("CouldnTCheckForUpdates") : Loc.T("NotCheckedYet");
+                StateText.Text = _checkCancelled ? Loc.T("NoResultsFromTheCancelledCheckCan")
+                    : _checkError ?? Loc.T("ClickCheckForUpdates");
             }
             else if (RestartRequired)
             {
@@ -79,13 +79,13 @@ namespace OpenSweep.Pages
             }
             else if (Pending == 0)
             {
-                StateTitle.Text = "No updates listed";
-                StateText.Text = "The last Windows Package Manager check listed no newer versions for the apps it reports.";
+                StateTitle.Text = Loc.T("NoUpdatesListed");
+                StateText.Text = Loc.T("TheLastWindowsPackageManagerCheckListed2");
             }
             else
             {
-                StateTitle.Text = Fmt.Count(Pending, "update") + " available";
-                StateText.Text = "Untick anything you don't want to update, then click Update selected.";
+                StateTitle.Text = Fmt.Count(Pending, "update") + Loc.T("Available2");
+                StateText.Text = Loc.T("UntickAnythingYouDonTWantTo");
             }
         }
 
@@ -134,8 +134,8 @@ namespace OpenSweep.Pages
             _cts = new CancellationTokenSource();
             var token = _cts.Token;
             SetRunning(true);
-            StateTitle.Text = "Checking for updates…";
-            StateText.Text = "Asking Windows Package Manager which installed programs have newer versions.";
+            StateTitle.Text = Loc.T("CheckingForUpdates");
+            StateText.Text = Loc.T("AskingWindowsPackageManagerWhichInstalledPrograms");
             using (var history = MaintenanceHistory.Begin("Check application updates"))
             using (Ui.Busy())
             {
@@ -188,13 +188,13 @@ namespace OpenSweep.Pages
             }
             if (!AppState.Instance.AppUpdatesChecked)
             {
-                Ui.Info("Complete a successful update check before choosing programs to install.");
+                Ui.Info(Loc.T("CompleteASuccessfulUpdateCheckBeforeChoosing"));
                 return;
             }
             var apps = AppState.Instance.AppUpdates.Where(a => retryFailed ? a.CanRetry
                 : a.IsChecked && a.Outcome != UpdateOutcome.Succeeded && a.Outcome != UpdateOutcome.Unknown && !a.RestartRequired).ToList();
-            if (apps.Count == 0) { Ui.Info(retryFailed ? "There are no failed updates eligible for retry." : "Tick the programs you want to update first."); return; }
-            if (!Ui.Confirm($"{(retryFailed ? "Retry" : "Update")} {Fmt.Count(apps.Count, "program")}?\n\nSave your work first. Installers may close apps or request administrator permission. Cancel remaining lets the current installer finish and skips the rest.", "Update programs")) return;
+            if (apps.Count == 0) { Ui.Info(retryFailed ? "There are no failed updates eligible for retry." : Loc.T("TickTheProgramsYouWantToUpdate")); return; }
+            if (!Ui.Confirm($"{(retryFailed ? "Retry" : "Update")} {Fmt.Count(apps.Count, "program")}?\n\nSave your work first. Installers may close apps or request administrator permission. Cancel remaining lets the current installer finish and skips the rest.", Loc.T("UpdatePrograms"))) return;
 
             _cts = new CancellationTokenSource();
             var token = _cts.Token;

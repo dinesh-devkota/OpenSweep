@@ -1,0 +1,9 @@
+<resources>
+    <string name="scan_notification_channel">Vérification du stockage</string>
+    <string name="scan_notification_title">Fichiers à vérifier</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">%d fichier temporaire ou de métadonnées trouvé. Touchez pour relancer l’analyse et consulter les résultats.</item>
+        <item quantity="many">Fichiers temporaires ou de métadonnées trouvés · %d. Touchez pour relancer l’analyse et consulter les résultats.</item>
+        <item quantity="other">%d fichiers temporaires ou de métadonnées trouvés. Touchez pour relancer l’analyse et consulter les résultats.</item>
+    </plurals>
+</resources>

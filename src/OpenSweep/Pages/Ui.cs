@@ -53,9 +53,11 @@ namespace OpenSweep.Pages
         public static MessageBoxResult Show(string text, MessageBoxButton buttons, MessageBoxImage icon, string title = "OpenSweep")
         {
             var owner = Owner;
+            var options = Loc.IsRightToLeft
+                ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : MessageBoxOptions.None;
             return owner != null
-                ? MessageBox.Show(owner, text, title, buttons, icon)
-                : MessageBox.Show(text, title, buttons, icon);
+                ? MessageBox.Show(owner, text, title, buttons, icon, MessageBoxResult.None, options)
+                : MessageBox.Show(text, title, buttons, icon, MessageBoxResult.None, options);
         }
 
         public static bool Confirm(string text, string title = "OpenSweep") =>

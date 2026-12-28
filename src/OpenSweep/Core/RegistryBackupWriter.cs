@@ -18,7 +18,7 @@ namespace OpenSweep.Core
             if (exportKey == null) throw new ArgumentNullException(nameof(exportKey));
             var keys = fullKeys.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (keys.Count == 0 || keys.Any(string.IsNullOrWhiteSpace))
-                throw new ArgumentException("At least one registry key is required for a backup.", nameof(fullKeys));
+                throw new ArgumentException(Loc.T("AtLeastOneRegistryKeyIsRequired"), nameof(fullKeys));
 
             var backup = new StringBuilder(Header + "\r\n");
             foreach (var key in keys)
@@ -28,7 +28,7 @@ namespace OpenSweep.Core
                 {
                     int code = exportKey(key, temporaryExport);
                     if (code != 0 || !File.Exists(temporaryExport))
-                        throw new IOException($"Could not back up {key} (registry export exit code {code}). No entries were changed.");
+                        throw new IOException(Loc.F("CouldNotBackUpRegistryExportExit", key, code));
 
                     var text = File.ReadAllText(temporaryExport, Encoding.Unicode);
                     int newline = text.IndexOf('\n');
@@ -42,7 +42,7 @@ namespace OpenSweep.Core
                     bool containsKey = body.Split('\n').Any(line =>
                         line.TrimEnd('\r').Equals(section, StringComparison.OrdinalIgnoreCase));
                     if (!firstLine.TrimEnd('\r').Equals(Header, StringComparison.Ordinal) || !containsKey)
-                        throw new IOException($"The backup of {key} is incomplete or invalid. No entries were changed.");
+                        throw new IOException(Loc.F("TheBackupOfIsIncompleteOrInvalid", key));
                     backup.Append("\r\n").Append(body).Append("\r\n");
                 }
                 finally { try { File.Delete(temporaryExport); } catch { } }

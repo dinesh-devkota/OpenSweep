@@ -17,12 +17,13 @@ namespace OpenSweep.Core
         public string ValueName { get; set; }
 
         public string FullKey => Hive + "\\" + KeyPath;
-        public string Location => ValueName == null ? FullKey : $"{FullKey}  \u203A  {(ValueName.Length == 0 ? "(Default)" : ValueName)}";
+        public string Location => ValueName == null ? FullKey : $"{FullKey}  \u203A  {(ValueName.Length == 0 ? Loc.T("Default") : ValueName)}";
         public bool NeedsAdmin => Hive == "HKLM";
 
         bool _checked = true;
         public bool IsChecked { get => _checked; set => Set(ref _checked, value); }
 
+        public bool IsFixed { get; internal set; }
         string _status = "";
         public string Status { get => _status; set => Set(ref _status, value); }
     }
@@ -50,22 +51,22 @@ namespace OpenSweep.Core
                 try { a(); } catch (Exception ex) { Log.Write($"Registry scan '{name}': {ex.Message}"); }
             }
 
-            Step("Missing shared DLLs", () =>
+            Step(Loc.T("MissingSharedDLLs"), () =>
             {
                 foreach (var k in new[] { $@"SOFTWARE\{CV}\SharedDLLs", $@"SOFTWARE\WOW6432Node\{CV}\SharedDLLs" })
-                    ValueNamesAsPaths(list, "HKLM", k, "Missing shared DLL", "Shared DLL no longer exists");
+                    ValueNamesAsPaths(list, "HKLM", k, Loc.T("MissingSharedDLL"), Loc.T("SharedDLLNoLongerExists"));
             });
-            Step("Application paths", () =>
+            Step(Loc.T("ApplicationPaths"), () =>
             {
                 foreach (var (hive, k) in new[] { ("HKLM", $@"SOFTWARE\{CV}\App Paths"), ("HKLM", $@"SOFTWARE\WOW6432Node\{CV}\App Paths"), ("HKCU", $@"Software\{CV}\App Paths") })
                     ForEachSubKey(hive, k, (name, sub) =>
                     {
                         var target = sub.GetValue("") as string;
                         if (PathCheck.IsDefinitelyMissing(target))
-                            Add(list, "Application paths", $"Program not found: {target}", hive, $@"{k}\{name}", null);
+                            Add(list, Loc.T("ApplicationPaths"), Loc.F("ProgramNotFound", target), hive, $@"{k}\{name}", null);
                     });
             });
-            Step("Obsolete software", () =>
+            Step(Loc.T("ObsoleteSoftware"), () =>
             {
                 foreach (var (hive, k) in new[] { ("HKLM", $@"SOFTWARE\{CV}\Uninstall"), ("HKLM", $@"SOFTWARE\WOW6432Node\{CV}\Uninstall"), ("HKCU", $@"Software\{CV}\Uninstall") })
                     ForEachSubKey(hive, k, (name, sub) =>
@@ -79,10 +80,10 @@ namespace OpenSweep.Core
                         if (!PathCheck.IsDefinitelyMissing(exe)) return;
                         var loc = sub.GetValue("InstallLocation") as string;
                         if (!string.IsNullOrWhiteSpace(loc) && !PathCheck.IsDefinitelyMissing(loc)) return;
-                        Add(list, "Obsolete software", $"'{display}' is no longer installed (uninstaller missing)", hive, $@"{k}\{name}", null);
+                        Add(list, Loc.T("ObsoleteSoftware"), Loc.F("IsNoLongerInstalledUninstallerMissing", display), hive, $@"{k}\{name}", null);
                     });
             });
-            Step("Startup entries", () =>
+            Step(Loc.T("StartupEntries2"), () =>
             {
                 foreach (var (hive, k) in new[] { ("HKCU", $@"Software\{CV}\Run"), ("HKLM", $@"SOFTWARE\{CV}\Run"), ("HKLM", $@"SOFTWARE\WOW6432Node\{CV}\Run") })
                     using (var key = Open(hive, k))
@@ -92,13 +93,13 @@ namespace OpenSweep.Core
                         {
                             var exe = CommandLine.ExePath(key.GetValue(v) as string);
                             if (PathCheck.IsDefinitelyMissing(exe))
-                                Add(list, "Startup entries", $"Startup program not found: {exe}", hive, k, v);
+                                Add(list, Loc.T("StartupEntries2"), Loc.F("StartupProgramNotFound", exe), hive, k, v);
                         }
                     }
             });
-            Step("Installer folders", () =>
-                ValueNamesAsPaths(list, "HKLM", $@"SOFTWARE\{CV}\Installer\Folders", "Installer folders", "Folder no longer exists"));
-            Step("Fonts", () =>
+            Step(Loc.T("InstallerFolders"), () =>
+                ValueNamesAsPaths(list, "HKLM", $@"SOFTWARE\{CV}\Installer\Folders", Loc.T("InstallerFolders"), Loc.T("FolderNoLongerExists")));
+            Step(Loc.T("Fonts"), () =>
             {
                 foreach (var (hive, k) in new[] { ("HKLM", @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"), ("HKCU", @"Software\Microsoft\Windows NT\CurrentVersion\Fonts") })
                     using (var key = Open(hive, k))
@@ -110,11 +111,11 @@ namespace OpenSweep.Core
                             if (string.IsNullOrWhiteSpace(file) || file.IndexOfAny(Path.GetInvalidPathChars()) >= 0) continue;
                             var full = Path.IsPathRooted(file) ? file : Path.Combine(Win, "Fonts", file);
                             if (PathCheck.IsDefinitelyMissing(full))
-                                Add(list, "Fonts", $"Font file not found: {full}", hive, k, v);
+                                Add(list, Loc.T("Fonts"), Loc.F("FontFileNotFound", full), hive, k, v);
                         }
                     }
             });
-            Step("Help files", () =>
+            Step(Loc.T("HelpFiles"), () =>
             {
                 foreach (var k in new[] { @"SOFTWARE\Microsoft\Windows\Help", @"SOFTWARE\WOW6432Node\Microsoft\Windows\Help" })
                     using (var key = Open("HKLM", k))
@@ -127,11 +128,11 @@ namespace OpenSweep.Core
                             if (folder.IndexOfAny(Path.GetInvalidPathChars()) >= 0 || v.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;
                             var full = Path.Combine(folder, v);
                             if (PathCheck.IsDefinitelyMissing(full))
-                                Add(list, "Help files", $"Help file not found: {full}", "HKLM", k, v);
+                                Add(list, Loc.T("HelpFiles"), Loc.F("HelpFileNotFound", full), "HKLM", k, v);
                         }
                     }
             });
-            Step("MUI cache", () =>
+            Step(Loc.T("MUICache"), () =>
             {
                 const string k = @"Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache";
                 using (var key = Open("HKCU", k))
@@ -151,7 +152,7 @@ namespace OpenSweep.Core
                             if (i > 0) path = v.Substring(0, i + 4);
                         }
                         if (PathCheck.IsDefinitelyMissing(path))
-                            Add(list, "MUI cache", $"Cached name of a removed program: {path}", "HKCU", k, v);
+                            Add(list, Loc.T("MUICache"), Loc.F("CachedNameOfARemovedProgram", path), "HKCU", k, v);
                     }
                 }
             });
@@ -168,7 +169,7 @@ namespace OpenSweep.Core
                 if (key == null) return;
                 foreach (var v in key.GetValueNames())
                     if (PathCheck.IsDefinitelyMissing(v))
-                        Add(list, cat, $"{problem}: {v}", hive, keyPath, v);
+                        Add(list, cat, Loc.F("Text", problem, v), hive, keyPath, v);
             }
         }
 
@@ -191,11 +192,11 @@ namespace OpenSweep.Core
         /// <summary>Backs up every affected key to a .reg file, then removes the selected issues. Returns the backup path.</summary>
         public static string Fix(IList<RegistryIssue> issues, IProgress<string> progress = null)
         {
-            progress?.Report("Backing up registry…");
+            progress?.Report(Loc.T("BackingUpRegistry"));
             var backup = RegistryBackup.Export(issues.Select(i => i.FullKey), "registry-fix");
             foreach (var i in issues)
             {
-                progress?.Report("Fixing " + i.Location);
+                progress?.Report(Loc.F("Fixing", i.Location));
                 try
                 {
                     using (var b = RegistryScanner.Base(i.Hive))
@@ -210,11 +211,12 @@ namespace OpenSweep.Core
                             using (var k = b.OpenSubKey(i.KeyPath, true))
                                 k?.DeleteValue(i.ValueName, false);
                     }
-                    i.Status = "Fixed";
+                    i.IsFixed = true;
+                    i.Status = Loc.T("Fixed");
                 }
-                catch (Exception ex) { i.Status = "Failed: " + ex.Message; }
+                catch (Exception ex) { i.IsFixed = false; i.Status = Loc.F("Failed2", ex.Message); }
             }
-            Log.Write($"Registry: fixed {issues.Count(i => i.Status == "Fixed")} of {issues.Count}; backup {backup}");
+            Log.Write($"Registry: fixed {issues.Count(i => i.IsFixed)} of {issues.Count}; backup {backup}");
             return backup;
         }
     }

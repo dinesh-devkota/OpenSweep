@@ -34,7 +34,7 @@ namespace OpenSweep.Core
         public string ContentHash { get; set; }
         public List<DupFile> Files { get; } = new List<DupFile>();
         public long Wasted => Size * (Files.Count - 1);
-        public string Label => $"Group {Number:000}  ·  {Files.Count} identical files  ·  {Fmt.Bytes(Size)} each";
+        public string Label => Loc.F("GroupIdenticalFilesEach", Number, Files.Count, Fmt.Bytes(Size));
     }
 
     /// <summary>Owns the read handles that keep verified copies stable during recycling.</summary>
@@ -58,7 +58,7 @@ namespace OpenSweep.Core
                 if (!_pathChecks[file]())
                 {
                     Files.Remove(file);
-                    Skipped[file] = "Skipped – a file path changed during verification. Search again";
+                    Skipped[file] = Loc.T("SkippedAFilePathChangedDuringVerification");
                 }
         }
         public void Dispose()
@@ -129,7 +129,7 @@ namespace OpenSweep.Core
                     }
                     catch { }
                 }
-                Report($"Scanning… {scanned:N0} files · {dir.FullName}");
+                Report(Loc.F("ScanningFiles", scanned, dir.FullName));
                 DirectoryInfo[] subs;
                 try { subs = dir.GetDirectories(); } catch { return; }
                 foreach (var sub in subs) Enumerate(sub);
@@ -164,7 +164,7 @@ namespace OpenSweep.Core
                         }
                     }
                     done += kv.Value.Count;
-                    Report($"Comparing files… {done * 100 / Math.Max(1, total)}%");
+                    Report(Loc.F("ComparingFiles", done * 100 / Math.Max(1, total)));
                 }
             }
             int n = 1;
@@ -252,14 +252,14 @@ namespace OpenSweep.Core
                         }
                         if (keeper == null)
                         {
-                            foreach (var file in marked) plan.Skipped[file] = "Skipped – the kept copy is missing, changed or in use";
+                            foreach (var file in marked) plan.Skipped[file] = Loc.T("SkippedTheKeptCopyIsMissingChanged");
                             continue;
                         }
                         plan.Hold(keeper);
                         foreach (var file in marked)
                         {
                             var stream = OpenVerified(file, group.ContentHash, true, sha, ct);
-                            if (stream == null) plan.Skipped[file] = "Skipped – this file changed or is no longer safe to remove";
+                            if (stream == null) plan.Skipped[file] = Loc.T("SkippedThisFileChangedOrIsNo");
                             else plan.Add(file, stream, keptFile, keeper);
                         }
                     }

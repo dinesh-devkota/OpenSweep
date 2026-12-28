@@ -56,9 +56,9 @@ namespace OpenSweep.Pages
             }
             else if (!AppState.Instance.WinUpdatesChecked)
             {
-                StateTitle.Text = _checkCancelled ? "Update check cancelled" : _checkError != null ? "Couldn't check for updates" : "Not checked yet";
-                StateText.Text = _checkCancelled ? "Results from the cancelled check were discarded. Check again when ready."
-                    : _checkError ?? "Click Check for Updates. Searching can take a few minutes.";
+                StateTitle.Text = _checkCancelled ? Loc.T("UpdateCheckCancelled") : _checkError != null ? Loc.T("CouldnTCheckForUpdates") : Loc.T("NotCheckedYet");
+                StateText.Text = _checkCancelled ? Loc.T("ResultsFromTheCancelledCheckWereDiscarded")
+                    : _checkError ?? Loc.T("ClickCheckForUpdatesSearchingCanTake");
             }
             else if (RestartRequired)
             {
@@ -73,16 +73,16 @@ namespace OpenSweep.Pages
             }
             else if (Pending == 0)
             {
-                StateTitle.Text = "No updates listed";
-                StateText.Text = "The last successful Windows Update check listed no pending updates.";
+                StateTitle.Text = Loc.T("NoUpdatesListed");
+                StateText.Text = Loc.T("TheLastSuccessfulWindowsUpdateCheckListed");
             }
             else
             {
                 var optional = AppState.Instance.WinUpdates.Count(u => u.IsOptional);
-                StateTitle.Text = Fmt.Count(Pending, "update") + " available";
+                StateTitle.Text = Fmt.Count(Pending, "update") + Loc.T("Available2");
                 StateText.Text = optional > 0
-                    ? $"{optional} of them are optional (drivers or previews) and not selected by default."
-                    : "Click Install selected to download and install them.";
+                    ? Loc.F("OfThemAreOptionalDriversOrPreviews", optional)
+                    : Loc.T("ClickInstallSelectedToDownloadAndInstall");
             }
         }
 
@@ -128,8 +128,8 @@ namespace OpenSweep.Pages
             _cts = new CancellationTokenSource();
             var token = _cts.Token;
             SetRunning(true, cancellable: true);
-            StateTitle.Text = "Checking for updates…";
-            StateText.Text = "Windows Update is searching. Cancel discards the results after the current Windows search returns.";
+            StateTitle.Text = Loc.T("CheckingForUpdates");
+            StateText.Text = Loc.T("WindowsUpdateIsSearchingCancelDiscardsThe");
             using (var history = MaintenanceHistory.Begin("Check Windows updates"))
             using (Ui.Busy())
             {
@@ -148,7 +148,7 @@ namespace OpenSweep.Pages
                     history.Complete(MaintenanceOutcome.Completed, $"Listed {list.Count} Windows updates. No updates were installed.");
                 }
                 catch (OperationCanceledException) { _checkCancelled = true; history.Complete(MaintenanceOutcome.Cancelled, "Windows update check cancelled; results discarded."); }
-                catch (COMException ex) { _checkError = "Windows Update: " + WindowsUpdateService.Describe(ex.HResult); history.Complete(MaintenanceOutcome.Failed, _checkError); }
+                catch (COMException ex) { _checkError = Loc.T("WindowsUpdate2") + WindowsUpdateService.Describe(ex.HResult); history.Complete(MaintenanceOutcome.Failed, _checkError); }
                 catch (Exception ex) { _checkError = ex.Message; history.Complete(MaintenanceOutcome.Failed, _checkError); }
                 finally
                 {
@@ -179,22 +179,22 @@ namespace OpenSweep.Pages
             }
             if (!AppState.Instance.WinUpdatesChecked)
             {
-                Ui.Info("Complete a successful Windows Update check before choosing updates to install.");
+                Ui.Info(Loc.T("CompleteASuccessfulWindowsUpdateCheckBefore"));
                 return;
             }
             var updates = AppState.Instance.WinUpdates.Where(u => retryFailed ? u.CanRetry
                 : u.IsChecked && u.Outcome != UpdateOutcome.Succeeded && u.Outcome != UpdateOutcome.Unknown && !u.RestartRequired).ToList();
-            if (updates.Count == 0) { Ui.Info(retryFailed ? "There are no failed Windows updates eligible for retry." : "Tick the updates you want to install first."); return; }
+            if (updates.Count == 0) { Ui.Info(retryFailed ? "There are no failed Windows updates eligible for retry." : Loc.T("TickTheUpdatesYouWantToInstall")); return; }
             if (!Elevation.IsAdmin)
             {
-                if (Ui.Confirm("Installing Windows updates needs administrator rights.\n\nRestart OpenSweep as administrator now?"))
+                if (Ui.Confirm(Loc.T("InstallingWindowsUpdatesNeedsAdministratorRightsRestart")))
                     MainWindow.Instance?.RestartElevated();
                 return;
             }
             var size = updates.Sum(u => u.Size);
             if (!Ui.Confirm($"{(retryFailed ? "Retry" : "Download and install")} {Fmt.Count(updates.Count, "update")}" +
                 (size > 0 ? $" (up to {Fmt.Bytes(size)})" : "") +
-                "?\n\nCancel remaining waits for the current Windows download or installation to finish, then stops. Already completed changes are kept.", "Install updates")) return;
+                "?\n\nCancel remaining waits for the current Windows download or installation to finish, then stops. Already completed changes are kept.", Loc.T("InstallUpdates"))) return;
 
             _cts = new CancellationTokenSource();
             var token = _cts.Token;
@@ -295,7 +295,7 @@ namespace OpenSweep.Pages
                 StateTitle.Text = _activeUpdate?.Phase == UpdatePhase.Downloading ? "Waiting for the current download" : "Waiting for the current Windows operation";
                 StateText.Text = "Remaining updates will be skipped after the current phase returns. An active installation is allowed to finish.";
             }
-            else StateText.Text = "Cancel requested. Waiting for the current Windows search to return before discarding its results.";
+            else StateText.Text = Loc.T("CancelRequestedWaitingForTheCurrentWindows");
         }
 
         void Restart_Click(object sender, RoutedEventArgs e)
@@ -305,13 +305,13 @@ namespace OpenSweep.Pages
                 Ui.Warn("Wait for the active operation to finish and confirm any unreported installer completion before restarting.");
                 return;
             }
-            if (!Ui.ConfirmWarn("Restart the PC in 10 seconds?\n\nSave your work and close your programs first.", "Restart")) return;
+            if (!Ui.ConfirmWarn(Loc.T("RestartThePCIn10SecondsSave"), Loc.T("Restart"))) return;
             try
             {
                 Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "shutdown.exe"),
                     "/r /t 10 /c \"Restarting to finish installing updates\"") { UseShellExecute = false, CreateNoWindow = true });
             }
-            catch (Exception ex) { Ui.Error("Could not restart:\n" + ex.Message); }
+            catch (Exception ex) { Ui.Error(Loc.T("CouldNotRestart") + ex.Message); }
         }
 
         void All_Click(object sender, RoutedEventArgs e)

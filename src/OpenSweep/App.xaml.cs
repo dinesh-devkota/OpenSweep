@@ -19,6 +19,7 @@ namespace OpenSweep
             var args = e.Args.Select(a => a.Trim().ToLowerInvariant()).ToArray();
             if (args.Contains("/auto") || args.Contains("/install") || args.Contains("/uninstall"))
             {
+                Loc.Apply(AppSettings.Current.Language);
                 ShutdownMode = ShutdownMode.OnExplicitShutdown;
                 try
                 {
@@ -38,6 +39,13 @@ namespace OpenSweep
             window.Show();
         }
 
+        internal static void ApplyLanguage(string preference)
+        {
+            Loc.Apply(preference);
+            foreach (var entry in Loc.Strings)
+                Current.Resources["Strings." + entry.Key] = entry.Value;
+        }
+
         protected override void OnExit(ExitEventArgs e)
         {
             AppSettings.Current.Save();
@@ -47,40 +55,39 @@ namespace OpenSweep
         static void RunInstall()
         {
             var r = MessageBox.Show(
-                "Install OpenSweep for the current user?\n\nIt will be copied to:\n" + SelfInstaller.InstallDir +
-                "\n\nYes – install and add a desktop shortcut\nNo – install with a Start menu shortcut only\nCancel – don't install",
-                "Install OpenSweep", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+                Loc.T("InstallOpenSweepForTheCurrentUserIt") + SelfInstaller.InstallDir +
+                Loc.T("YesInstallAndAddADesktopShortcut"),
+                Loc.T("InstallOpenSweep"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
             if (r == MessageBoxResult.Cancel) return;
             try
             {
                 var scheduleError = SelfInstaller.InstallAsync(r == MessageBoxResult.Yes).GetAwaiter().GetResult();
-                var message = "OpenSweep is installed. You can start it from the Start menu.";
+                var message = Loc.T("OpenSweepIsInstalledYouCanStartIt");
                 if (scheduleError != null)
-                    message += "\n\nIts cleaning schedule could not be updated. Keep the portable copy in place until you reapply the schedule in Settings:\n\n" + scheduleError;
-                MessageBox.Show(message, "Install OpenSweep", MessageBoxButton.OK,
+                    message += Loc.T("ItsCleaningScheduleCouldNotBeUpdated") + scheduleError;
+                MessageBox.Show(message, Loc.T("InstallOpenSweep"), MessageBoxButton.OK,
                     scheduleError == null ? MessageBoxImage.Information : MessageBoxImage.Warning);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Installation failed: " + ex.Message, "Install OpenSweep", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(Loc.T("InstallationFailed") + ex.Message, Loc.T("InstallOpenSweep"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         static void RunUninstall()
         {
             var r = MessageBox.Show(
-                "Remove OpenSweep from this PC?\n\nYes – remove the app and its settings, logs and registry backups\n" +
-                "No – remove the app but keep settings and backups\nCancel – keep OpenSweep",
-                "Uninstall OpenSweep", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
+                Loc.T("RemoveOpenSweepFromThisPCYesRemove"),
+                Loc.T("UninstallOpenSweep"), MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
             if (r == MessageBoxResult.Cancel) return;
             SelfInstaller.Uninstall(r == MessageBoxResult.Yes);
-            MessageBox.Show("OpenSweep has been removed.", "Uninstall OpenSweep", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(Loc.T("OpenSweepHasBeenRemoved"), Loc.T("UninstallOpenSweep"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         void OnUiException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             Log.Write("UI error: " + e.Exception);
-            MessageBox.Show("Something went wrong:\n\n" + e.Exception.Message + "\n\nDetails were written to the log in:\n" + AppPaths.LogDir,
+            MessageBox.Show(Loc.T("SomethingWentWrong") + e.Exception.Message + Loc.T("DetailsWereWrittenToTheLogIn") + AppPaths.LogDir,
                 "OpenSweep", MessageBoxButton.OK, MessageBoxImage.Warning);
             e.Handled = true;
         }

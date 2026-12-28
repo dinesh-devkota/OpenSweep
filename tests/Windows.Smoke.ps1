@@ -101,6 +101,7 @@ finally { [IO.File]::Delete($deleteFixture) }
 # Use a plain WPF Application, so production App.OnStartup and command-line actions do not run.
 $application = [Windows.Application]::new()
 $application.ShutdownMode = [Windows.ShutdownMode]::OnExplicitShutdown
+$assembly.GetType("OpenSweep.App").GetMethod("ApplyLanguage", [Reflection.BindingFlags]"Static,NonPublic").Invoke($null, [object[]]@("en"))
 $pages = @('HistoryPage', 'SelfUpdatePage', 'SoftwareUpdaterPage', 'WindowsUpdatePage')
 $stage = 'initializing application resources'
 try {

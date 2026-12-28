@@ -1,0 +1,8 @@
+<resources>
+    <string name="scan_notification_channel">स्टोरेज की समीक्षा</string>
+    <string name="scan_notification_title">फ़ाइलें समीक्षा के लिए तैयार हैं</string>
+    <plurals name="scan_notification_files">
+        <item quantity="one">%d अस्थायी या मेटाडेटा फ़ाइल मिली। नया स्कैन देखने के लिए टैप करें।</item>
+        <item quantity="other">%d अस्थायी या मेटाडेटा फ़ाइलें मिलीं। नया स्कैन देखने के लिए टैप करें।</item>
+    </plurals>
+</resources>
