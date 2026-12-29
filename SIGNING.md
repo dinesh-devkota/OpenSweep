@@ -65,7 +65,11 @@ In **Settings → Secrets and variables → Actions**, also set `ANDROID_KEY_ALI
 
 Before signing, a separate read-only GitHub Actions job runs bla-agents 3.10.21 on copies of the unsigned Windows executable and every root classes*.dex file in the unsigned Android APK. Download BLA-release-audits from the release workflow to review the JSON reports. The job checks format recognition and matching SHA-256 hashes. Missing bytecode, a failed audit or a digest mismatch stops publication.
 
-Exposure scores are informational. BLA can report UNPROTECTED because this integration does not obfuscate releases or inject decoys. The signing jobs download the original build artifacts independently. The audit job has no signing credentials.
+The audit job has no signing credentials and downloads the staged Windows executable and unsigned APK independently. It checks format recognition and SHA-256 consistency. Android uses R8 for release symbol renaming and optimization. Its DEX files are audited without modification.
+
+Windows releases additionally stage a BLA 3.10.21 balanced .NET overlay after Obfuscar and before signing. The staging script checks the input and output digests, requires structural verification, and refuses to overwrite an existing staging output. The workflow then checks WPF startup on the staged executable. The BLA-windows-staging-report artifact records the sizes and hashes before signing. A failed stage or startup check stops the release.
+
+The BLA .NET shield appends decoy data to the PE file. It does not encrypt or hide the original CLR metadata, and the overlay can be removed. Structural verification does not establish full runtime equivalence. BLA cannot prevent cloning this public MIT-licensed source repository. Android APKs receive R8 protection and BLA auditing only.
 
 To reproduce locally with Python 3 and Node 24, run the following from a temporary output directory using paths to the script and artifacts.
 
@@ -73,6 +77,17 @@ To reproduce locally with Python 3 and Node 24, run the following from a tempora
 
 ## Release symbol renaming
 
-Android release builds use R8 with optimization. Keep the Shizuku service and binder entry points stable. Windows release jobs use Obfuscar 2.2.48 to rename internal symbols while preserving public APIs, WPF pages, binding names and native interop. The pipeline loads the renamed application resources and main window before packaging. Both jobs check that application symbols changed before sending their outputs to the isolated BLA audit. BLA remains informational about exposure. Signing consumes the protected build outputs. Mapping files stay on the build runners.
+Android release builds use R8 with optimization. Keep the Shizuku service and binder entry points stable. Windows release jobs use Obfuscar 2.2.48 to rename internal symbols while preserving public APIs, WPF pages, binding names and native interop. The pipeline loads the renamed application resources and main window before packaging. Both jobs check that application symbols changed before sending their outputs to the isolated BLA audit. Windows CI also exercises the Obfuscar and BLA staging steps without publishing. Signing consumes the protected build outputs. Mapping files stay on the build runners.
 
-For local Windows reproduction run build.ps1 -NoInstaller, then obfuscar.console obfuscar.xml from the repository root with the pinned tool and .NET Framework 4.8 installed. The protected executable is under src/OpenSweep/obj/protected. Run tools/check-protected.ps1 with Windows PowerShell in STA mode.
+For local Windows reproduction run build.ps1 -NoInstaller, then tools/prepare-protected-windows.ps1 from the repository root with .NET Framework 4.8, the .NET SDK, Python and Node.js 24 installed. The script installs the pinned Obfuscar tool to a temporary directory, stages BLA output and checks WPF startup.
+
+## Local BLA staging
+
+On Windows with Python 3, Node.js 24, .NET Framework 4.8 and Obfuscar installed, build and rename the unsigned executable as described above. From the repository root, use fresh output paths.
+
+```powershell
+python tools/bla-protect-windows.py src/OpenSweep/obj/protected/OpenSweep.exe src/OpenSweep/obj/bla/OpenSweep.exe src/OpenSweep/obj/bla/report.json
+powershell.exe -NoProfile -STA -File tools/check-protected.ps1 -BinaryPath src/OpenSweep/obj/bla/OpenSweep.exe
+```
+
+Only sign the staged executable after the startup check succeeds. Run the application smoke tests on Windows before distributing a release.

@@ -1,6 +1,7 @@
+param([string]$BinaryPath = 'src/OpenSweep/obj/protected/OpenSweep.exe')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework
-$binary = (Resolve-Path 'src/OpenSweep/obj/protected/OpenSweep.exe').Path
+$binary = (Resolve-Path -LiteralPath $BinaryPath).Path
 $assembly = [Reflection.Assembly]::LoadFrom($binary)
 [System.Windows.Application]::ResourceAssembly = $assembly
 $app = New-Object OpenSweep.App

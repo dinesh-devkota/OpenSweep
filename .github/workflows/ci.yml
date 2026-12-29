@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
+      - name: Test BLA staging safeguards
+        run: python -m unittest discover -s tests/bla -v
       - name: Run managed regression checks
         run: dotnet run --project tests/OpenSweep.RegressionTests/OpenSweep.RegressionTests.csproj -c Release
       - name: Build Windows application
@@ -31,6 +33,15 @@ jobs:
         if: runner.os == 'Windows'
         shell: powershell
         run: ./tests/Windows.Smoke.ps1
+      - uses: actions/setup-node@v5
+        if: runner.os == 'Windows'
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify protected Windows release build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tools/prepare-protected-windows.ps1 -ToolDirectory "$env:RUNNER_TEMP/obfuscar"
       - name: Upload Windows preview application
         if: runner.os == 'Windows'
         uses: actions/upload-artifact@v7

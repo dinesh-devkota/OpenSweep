@@ -12,3 +12,7 @@ artifacts/
 /android/**/build/
 *.jks
 *.keystore
+
+# Python tooling
+__pycache__/
+*.py[cod]

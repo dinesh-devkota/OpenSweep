@@ -55,19 +55,22 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           ./build.ps1 -Version $v -NoInstaller
 
-      - name: Rename internal Windows symbols and verify WPF startup
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare and verify protected Windows executable
         shell: pwsh
-        env:
-          DOTNET_ROLL_FORWARD: Major
         run: |
-          dotnet tool install Obfuscar.GlobalTool --version 2.2.48 --tool-path "$env:RUNNER_TEMP/obfuscar"
-          if ($LASTEXITCODE) { throw "Obfuscar installation failed" }
-          & "$env:RUNNER_TEMP/obfuscar/obfuscar.console.exe" obfuscar.xml
-          if ($LASTEXITCODE) { throw "Obfuscar failed" }
-          if (!(Select-String -Quiet -Path src/OpenSweep/obj/protected/Mapping.txt -Pattern 'OpenSweep.Core.* ->')) { throw "No core symbols renamed" }
-          powershell.exe -NoProfile -STA -File tools/check-protected.ps1
-          if ($LASTEXITCODE) { throw "Protected Windows startup failed" }
-          Copy-Item src/OpenSweep/obj/protected/OpenSweep.exe dist/OpenSweep.exe -Force
+          ./tools/prepare-protected-windows.ps1 -ToolDirectory "$env:RUNNER_TEMP/obfuscar"
+          Copy-Item src/OpenSweep/obj/bla/OpenSweep.exe dist/OpenSweep.exe -Force
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BLA-windows-staging-report
+          path: src/OpenSweep/obj/bla/report.json
+          if-no-files-found: error
 
       - name: Upload unsigned exe
         id: unsigned_exe
